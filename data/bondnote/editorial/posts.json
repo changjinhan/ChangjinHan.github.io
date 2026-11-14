@@ -21652,5 +21652,2431 @@
         ]
       }
     ]
+  },
+  "2026-10-30": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "채권 AI의 성능은 부채·피드·재고·production 연결부에서 갈린다",
+    "intro": "오늘의 다섯 자료는 AI가 채권시장에 들어오는 경로를 서로 다른 층에서 보여준다. 데이터센터 부채가 신용시장으로 번지는 구조, 호가 피드가 만드는 가짜 자기흥분, 재고를 포함한 시장조성 목적, 그리고 대형 퀀트사의 분석·배포 흐름을 연결해 본다.",
+    "closing": "예측모형 하나의 정확도만 높여서는 이 연결부를 통과할 수 없다. 한국 데스크의 우선순위는 발행·은행 익스포저, 사건정의, 체결수요, 재고 페널티와 배포 후 피드백을 같은 실험계약에 넣는 일이다. 공개자료가 말하지 않는 비밀전략과 P&L은 그대로 미확인으로 남겨야 한다.",
+    "headings": [
+      "Building AI on credit: structures and spillovers",
+      "Event definition and the branching ratio: Hawkes estimates of price-change clustering in the consolidated quote feed",
+      "Optimal Order Placement under a State-Dependent Hawkes Process Limit Order Book model",
+      "Inside Citadel Securities: Technology, Scale and Execution",
+      "Quant Research for Trading"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-10-30-1",
+        "question": "AI 인프라 투자 확대는 어떤 부채구조를 거쳐 국채·회사채시장으로 파급되는가?",
+        "summary": "BIS는 AI 인프라 투자의 더 많은 부분이 장기부채와 복잡한 부외구조로 조달된다고 설명한다. 대형기업의 장기약정은 프로젝트채권의 신용도를 보강해 기관자금을 끌어들이고 은행은 기구와 투자자 양쪽에 노출된다. AI 금융 뉴스일의 국채·투자등급채 반응은 작고 짧았지만 지속발행의 효과는 열려 있다. <!-- F1 F2 -->",
+        "parts": [
+          "AI 데이터센터 투자가 늘면 기술기업의 현금지출만 커지는가? BIS는 장기부채와 부외구조의 사용이 늘고 있다고 본다. 대형 기술기업의 구매·임차 약정이 프로젝트기구의 신용도를 보강하고, 기관투자가가 채권을 사며, 은행은 프로젝트기구와 채권 보유자 모두에게 대출할 수 있다. <!-- F1 -->",
+          "이 구조에서는 표면 발행사만 봐서는 위험집중을 알기 어렵다. 약정을 제공한 기술기업, 특수목적기구, 대주단과 구조화채권 투자자가 같은 투자주기에 연결되기 때문이다. BIS가 살핀 AI 금융 뉴스일의 미국 국채·투자등급채 파급은 작고 짧았지만, 현재 속도의 발행이 지속되면 결과가 달라질 수 있다고 유보한다. <!-- F2 -->",
+          "관측된 단기 파급이 작았다는 사실은 장기 공급효과가 없다는 증거가 아니다. 뉴스창은 가격반응을 보고, 지속발행은 딜러 재고·기관자금 배분·은행 익스포저를 통해 천천히 나타날 수 있다. 국내에서는 글로벌 발행일과 데이터센터 계약을 분리하고 보증·임차약정까지 넣은 연결망이 단순 발행액보다 스프레드를 잘 설명하는지 검증해야 한다. <!-- F1 F2 -->"
+        ],
+        "idea": "글로벌 AI 투자발표·데이터센터 계약·회사채 발행일을 사건일로 만들고 미 국채, 달러 투자등급채와 국내 반도체·전력·통신 회사채의 누적 비정상 스프레드를 측정한다. 보증·임차약정·은행대출을 포함한 연결망 모형과 발행액만 쓴 모형의 설명력·예측오차를 비교한다.",
+        "caveat": "BIS Bulletin의 공식 요약과 2026년 뉴스일 관측이다. 단기 가격반응은 인과적 장기공급효과나 개별 프로젝트의 부도확률을 식별하지 않으며, 구조별 손실률도 공개하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "AI 인프라 투자의 조달에서 장기부채와 복잡한 부외구조의 비중이 커지고 있다.",
+            "quote": "long-term debt",
+            "location": "BIS Bulletin 140, Key takeaways, 27 October 2026, accessed 2026-10-30",
+            "url": "https://www.bis.org/publications/bulletin-140-building-ai-credit--structures-and-spillovers",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "2026년 AI 금융 뉴스일의 국채·투자등급채 파급은 작고 짧았지만 지속발행이 이어지면 달라질 수 있다.",
+            "quote": "spillovers to US Treasury and investment-grade bond markets were small and short-lived, but sustained issuance at the current pace could change this",
+            "location": "BIS Bulletin 140, Key takeaways, 27 October 2026, accessed 2026-10-30",
+            "url": "https://www.bis.org/publications/bulletin-140-building-ai-credit--structures-and-spillovers",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-30-2",
+        "question": "통합호가 피드의 사건정의가 Hawkes 자기흥분성 추정을 얼마나 왜곡하는가?",
+        "summary": "미국 주식 여덟 종목의 290거래일에서 대형 틱 종목 NBBO 변화의 약 절반은 잠금·소진호가가 일 밀리초 안에 해소되는 과정이었다. 일 밀리초 이상 지속된 중간가격만 사건으로 두자 초단기 성분이 사라졌고, 전체 종목-월에서 원시사건의 일 초 내 커널질량은 정제사건보다 3.1배 컸다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "한 번의 가격이동이 통합피드에서는 왜 두 번 움직인 것처럼 보일까? 여러 거래소의 호가가 서로 다른 지연으로 합쳐지면 잠금호가나 소진 뒤 벌어진 호가가 아주 짧게 나타난다. 논문은 미국 주식 여덟 종목의 열네 달, 290거래일을 이용해 원시 NBBO 변화와 일 밀리초 이상 지속된 중간가격 변화를 비교했다. <!-- F1 F2 -->",
+          "대형 틱 종목에서 NBBO 변화의 약 절반이 이런 짧은 상태였다. 정제사건에서는 일 밀리초 이하 Hawkes 성분이 사라졌고, 전체 종목-월에서 원시사건 모형의 일 초 내 커널질량은 정제사건보다 3.1배 컸다. 통합피드의 갱신과정을 모델이 새로운 주문흐름의 자기흥분으로 읽은 결과다. <!-- F2 F3 -->",
+          "분기비율이 높다는 이유만으로 참가자의 전략적 군집이나 시장내생성을 단정할 수 없다. 사건정의가 달라지면 주문독성, 체결 후 markout과 충격 label도 달라진다. 국내에서는 직접피드와 수신시각을 함께 보존해 원시·지속·체결확인 사건열을 만들고, 세 정의에서 집행모형의 비용예측이 얼마나 안정적인지 비교해야 한다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "국채선물·전자국고채의 원시 호가변화, 1밀리초 지속 변화, 체결확인 변화로 세 사건열을 만든다. Hawkes 커널질량, 분기비율, 다음 체결시간과 1초·10초 markout을 비교하고 거래소시각·수신시각 재구성에서도 순위가 유지되는지 평가한다.",
+        "caveat": "미국 다중거래소 주식과 TAQ 통합피드의 결과다. 국내 채권·선물의 시장구조와 피드 조립방식은 다르며, 정제규칙이 실제 가격발견을 완전히 복원한다고 보장하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "실증표본은 열네 달의 290거래일이다.",
+            "quote": "leaving 290 days in the fourteen months fitted",
+            "location": "arXiv 2610.36317v1, Section 6.1 Data, 26 October 2026, accessed 2026-10-30",
+            "url": "https://arxiv.org/html/2610.36317v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "대형 틱 종목에서는 NBBO 변화의 약 절반이 잠금호가나 소진호가였다.",
+            "quote": "half of NBBO changes",
+            "location": "arXiv 2610.36317v1, Abstract, 26 October 2026, accessed 2026-10-30",
+            "url": "https://arxiv.org/html/2610.36317v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "112개 종목-월에서 원시사건의 1초 내 커널질량은 정제사건의 3.1배였다.",
+            "quote": "3.1 times the clean kernel mass within one second",
+            "location": "arXiv 2610.36317v1, Section 6.2.2 and Table 8, 26 October 2026, accessed 2026-10-30",
+            "url": "https://arxiv.org/html/2610.36317v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-30-3",
+        "question": "상태의존 주문도착과 체결수요를 결합하면 시장조성 호가는 고정 틱보다 나아지는가?",
+        "summary": "상태의존 Hawkes 주문도착, 호가거리별 선형 체결수요와 재고 페널티를 동적계획법으로 결합했다. MSFT LOBSTER 다섯 거래일 모의에서 적응형 호가는 고정 한 틱·세 틱보다 높은 합산 최종자산을 냈지만 고정 두 틱에는 뒤졌다. 비교 자산에는 기말 재고 페널티가 빠져 위험조정 우위는 확인되지 않았다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "시장조성자는 주문이 몰릴 때와 조용할 때 같은 거리에 호가해야 할까? 논문은 주문도착을 호가잔량 상태에 따라 달라지는 Hawkes 과정으로 만들고, 시장가 주문 수와 체결량을 잇는 선형 수요함수를 붙였다. 동적계획법은 이 도착확률·체결수요와 기말 재고 페널티를 이용해 매수·매도 호가거리를 따로 정한다. <!-- F1 -->",
+          "MSFT LOBSTER의 다섯 거래일을 재생한 결과 적응형 전략은 고정 한 틱과 세 틱보다 높은 합산 최종자산을 기록했지만, 표본의 최고값은 고정 두 틱이었다. 적응형 호가도 상당 기간 두 번째 호가단계에 머물렀다. 주문이 많아질수록 더 넓은 호가의 단위수익과 낮아지는 체결수요 사이에서 두 틱이 유리했던 표본이다. <!-- F1 F2 -->",
+          "표의 최종자산은 종가에 재고를 청산한 값이며 최적화 목적의 이차 재고 페널티를 제외한다. 그러므로 적응형 전략이 위험조정 목적에서 우월한지는 이 비교로 알 수 없다. 실제 queue position과 시장충격도 빠져 있다. 국내 replay에서는 최종자산, 최대 금리민감도, 보유시간과 사전 고정한 재고비용을 같은 표에 올려야 한다. <!-- F2 F3 -->"
+        ],
+        "idea": "국채선물 호가·체결 replay에서 고정 1·2·3틱과 적응형 호가를 동일 주문열·수요함수로 비교한다. 최종자산, 최대 DV01, 재고 보유시간, 체결률, 역선택 markout과 재고 페널티 포함 목적을 금통위·입찰·선물롤 holdout별로 평가한다.",
+        "caveat": "2014년 MSFT 한 종목의 다섯 거래일을 사용한 모의실험이다. 실제 queue position, hidden liquidity와 자신의 시장충격을 재현하지 않으며 최종자산 비교는 재고 페널티를 제외한다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "실험은 MSFT LOBSTER의 2014년 11월 3일부터 7일까지 다섯 거래일을 사용했다.",
+            "quote": "same five trading days (November 3–7, 2014)",
+            "location": "arXiv 2610.37324v1, Section 5.3, 27 October 2026, accessed 2026-10-30",
+            "url": "https://arxiv.org/html/2610.37324v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "고정 2틱 전략이 이 표본에서 가장 높은 합산 최종자산을 기록했다.",
+            "quote": "fixed L=2 achieves the highest aggregate wealth in this sample",
+            "location": "arXiv 2610.37324v1, Section 5.5.4 and Table 12, 27 October 2026, accessed 2026-10-30",
+            "url": "https://arxiv.org/html/2610.37324v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "표의 최종자산은 최적화 목적에 있는 이차 재고 페널티를 제외한다.",
+            "quote": "exclude the quadratic inventory penalty",
+            "location": "arXiv 2610.37324v1, Section 5.5.4, 27 October 2026, accessed 2026-10-30",
+            "url": "https://arxiv.org/html/2610.37324v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-30-4",
+        "question": "Citadel Securities는 AI·flow·credit data를 고객 분석과 집행에 어떻게 연결한다고 공개했는가?",
+        "summary": "Citadel Securities는 AI agent가 대규모 데이터를 분석하고 flow·positioning·과거추세를 결합한 도구와 실시간 투자등급 credit heat map을 고객 의사결정에 제공한다고 설명한다. 공식 발표상 연구기반은 500명 넘는 퀀트 연구자와 200PB 넘는 데이터를 지원하며 임직원의 65%가 코드를 작성한다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "대형 시장조성사가 공개한 AI 활용은 어디에서 고객 집행과 만나는가? Citadel Securities는 AI와 autonomous agent가 대규모 데이터를 체계적으로 분석하고, 고객이 묻기 전 시장질문을 다루도록 인간의 판단을 보강한다고 설명한다. 회사의 분석도구는 market flow, positioning data와 과거추세를 결합한다. <!-- F4 -->",
+          "채권에 직접 닿는 공개도구는 투자등급 credit heat map이다. 발행사와 섹터별 회사채 스프레드를 실시간으로 맞춤 표시해 고객이 변화를 추적하게 한다. 이 연구기반은 500명 넘는 퀀트 연구자와 200PB 넘는 데이터를 지원하고, 회사 설명상 임직원의 65%가 독점 거래기술을 위한 코드를 작성한다. <!-- F1 F2 F3 F4 -->",
+          "공개자료는 시장상태를 압축해 더 빠른 설명과 집행 의사결정을 돕는 경로를 보여준다. 다만 Breakout Probability나 NowCast의 정확도, credit heat map의 label, 거래개선치와 P&L은 공개하지 않는다. 국내 복제는 agent에 주문권한을 주기보다 근거 데이터와 지연을 표시하는 shadow 분석부터 시작해야 한다. <!-- F1 F2 F3 F4 -->"
+        ],
+        "idea": "국내 회사채 실거래·민평·등급·발행과 업종별 시장변수를 묶어 실시간 credit heat map을 만든다. 단순 스프레드 z-score와 flow·발행·동종기업 상태모형을 비교해 경보정확도, 다음 거래 방향, bid-ask와 경보지연을 평가하고 agent는 설명단계에서만 shadow 운영한다.",
+        "caveat": "Citadel Securities의 공식 콘퍼런스 요약이며 회사가 제시한 규모와 도구 설명이다. 모델, label, 검증표본, 예측오차, 고객 집행개선과 P&L은 공개되지 않아 독립적으로 수익성을 확인할 수 없다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "연구인프라는 500명 넘는 퀀트 연구자를 지원한다.",
+            "quote": "more than 500 quantitative researchers",
+            "location": "Citadel Securities, Inside Citadel Securities: Technology, Scale and Execution, Key Takeaways, 26 October 2026, accessed 2026-10-30",
+            "url": "https://www.citadelsecurities.com/news-and-insights/future-of-global-markets-2026-conference/technology-scale-execution/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "연구인프라는 200PB 넘는 데이터를 지원한다.",
+            "quote": "over 200 petabytes of data",
+            "location": "Citadel Securities, Inside Citadel Securities: Technology, Scale and Execution, Key Takeaways, 26 October 2026, accessed 2026-10-30",
+            "url": "https://www.citadelsecurities.com/news-and-insights/future-of-global-markets-2026-conference/technology-scale-execution/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "회사 설명상 임직원의 65%가 독점 거래기술 개발을 위해 코드를 작성한다.",
+            "quote": "65% of colleagues writing code",
+            "location": "Citadel Securities, Inside Citadel Securities: Technology, Scale and Execution, Key Takeaways, 26 October 2026, accessed 2026-10-30",
+            "url": "https://www.citadelsecurities.com/news-and-insights/future-of-global-markets-2026-conference/technology-scale-execution/",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "회사는 발행사·섹터별 회사채 스프레드를 실시간으로 보는 투자등급 credit heat map을 제공한다고 설명한다.",
+            "quote": "investment-grade credit heat map",
+            "location": "Citadel Securities, Inside Citadel Securities: Technology, Scale and Execution, Key Takeaways, 26 October 2026, accessed 2026-10-30",
+            "url": "https://www.citadelsecurities.com/news-and-insights/future-of-global-markets-2026-conference/technology-scale-execution/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-30-5",
+        "question": "Optiver는 연구 아이디어를 production 거래와 재학습으로 어떻게 연결한다고 설명하는가?",
+        "summary": "Optiver는 문제정의·데이터선택·가설검증·시뮬레이션·실패분석·시스템화를 하나의 모델 수명주기로 운영한다고 설명한다. petabyte급 과거·실시간 데이터에서 sequence model, representation learning, RL과 LLM을 쓰며 연구→백테스트→production의 live feedback으로 모델과 하위 전략을 함께 다시 설계한다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "연구모형의 검증점수가 좋아지면 바로 거래성과가 좋아질까? Optiver는 문제정의, 데이터선택, 가설시험, 시뮬레이션, 실패분석과 시스템화를 하나의 모델 수명주기로 묶는다. sequence model, representation learning과 RL은 문제에 맞을 때 선택하며, text·고차원자료에는 LLM과 deep learning도 검토한다. <!-- F1 F4 -->",
+          "플랫폼은 petabyte급 과거·실시간 시장자료와 simulation 환경을 제공한다. 아이디어는 research에서 backtest와 production으로 이동하고, live feedback이 다음 실험으로 돌아온다. 개별 모델지표가 좋아져도 downstream strategy가 나아지지 않으면 trader·engineer와 체결가정·지연·제약을 다시 본다는 설명이다. <!-- F2 F3 -->",
+          "이 흐름은 예측정확도와 P&L 사이의 단절을 관리하지만 실제 전략별 배포문턱이나 성과를 공개하지 않는다. 국내에서는 가격예측, 체결확률과 시장조성 모형을 서로 다른 승인게이트로 검증하고, 같은 위험예산의 규칙전략과 shadow 비교해야 한다. 봉인기간 비용차감 개선이 유지될 때만 canary 비중을 늘리는 방식이 적절하다. <!-- F1 F2 F3 F4 -->"
+        ],
+        "idea": "가격예측은 시계열 교차검증, 주문집행은 체결확률 calibration·implementation shortfall, 시장조성은 위험조정 손익·최대재고·꼬리지연을 통과하게 한다. 같은 위험예산의 규칙전략과 shadow 비교하고 봉인기간의 비용차감 개선·drift·rollback률을 평가한다.",
+        "caveat": "회사 공식 연구 소개의 process 설명이다. 페이지 게시일, 전략별 모델과 label, simulation 충실도, 배포문턱, kill switch와 실거래 P&L은 공개되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Optiver는 문제정의부터 시스템화까지를 전체 모델 수명주기로 설명한다.",
+            "quote": "full model lifecycle",
+            "location": "Optiver, Quant Research for Trading, Focus areas, publication date not stated, accessed 2026-10-30",
+            "url": "https://www.optiver.com/what-we-do/research/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "연구플랫폼은 petabyte급 과거·실시간 시장자료를 사용한다.",
+            "quote": "Petabytes of historical and live market data",
+            "location": "Optiver, Quant Research for Trading, Data and compute for faster experimentation, publication date not stated, accessed 2026-10-30",
+            "url": "https://www.optiver.com/what-we-do/research/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "아이디어는 연구에서 백테스트를 거쳐 production으로 이동한다.",
+            "quote": "research to backtest to production",
+            "location": "Optiver, Quant Research for Trading, Shorter path from hypothesis to live feedback, publication date not stated, accessed 2026-10-30",
+            "url": "https://www.optiver.com/what-we-do/research/",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "AI Lab은 신호발견·예측·집행품질·위험의사결정에 AI 기법을 탐색한다.",
+            "quote": "signal discovery, forecasting, execution quality and risk decisions",
+            "location": "Optiver, Quant Research for Trading, Research at the frontier, publication date not stated, accessed 2026-10-30",
+            "url": "https://www.optiver.com/what-we-do/research/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-10-31": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "모델이 시장에 닿기 전에 필요한 세 가지 통제",
+    "intro": "오늘 자료는 AI를 얼마나 크게 만들었는지보다 운영준비, 집단행동, 학습 피드백과 체결 실험을 어떻게 통제하는지 묻는다. 중앙은행의 최신 조사부터 시장조성 이론과 XTX의 공개자료까지 같은 질문으로 연결했다.",
+    "closing": "모형의 예측력이 production 가치가 되려면 데이터와 통제가 준비돼야 하고, 같은 모델을 쓰는 참가자의 동시 행동을 감시해야 하며, 주문별 비교실험으로 체결품질을 확인해야 한다. compute는 이 과정의 재료이지 검증을 대신하지 않는다.",
+    "headings": [
+      "AI readiness in central banks",
+      "Artificial intelligence, monetary policy and financial stability",
+      "Optimal Regret for Online Market Making with Limit Order Book",
+      "Use of Artificial Intelligence in Market Making",
+      "Hosted Rooms for Retail Firms"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-10-31-1",
+        "question": "중앙은행이 AI를 시험하는 단계와 실제로 운영할 준비가 된 단계는 어떻게 다른가?",
+        "summary": "IFC의 2026년 조사에서 production 또는 소규모 production 단계의 AI 프로젝트는 전체의 삼분의 이를 넘어 두 해 전 약 절반보다 늘었다. 응답 중앙은행의 65%가 전용 AI 인프라를 갖췄지만 AI 전문가는 대개 전체 인력의 2.5% 미만이었다. 운영준비는 모델 수보다 데이터·통제·인력으로 갈린다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "AI 모델을 한 번 시연한 기관과 반복 운영할 수 있는 기관은 무엇이 다른가? IFC는 준비도를 기관이 스스로 느끼는 수준과 실제 production, 거버넌스, 인프라와 인력으로 나눠 조사했다. 보고된 AI 프로젝트 가운데 production 또는 소규모 production 비중은 2026년에 삼분의 이를 넘어 두 해 전 약 절반보다 높아졌다. <!-- F1 -->",
+          "전용 인프라는 응답기관의 65%에 있었지만 AI 전문가는 대개 전체 인력의 2.5% 미만이었다. 중앙은행은 외부 상용모델을 내부환경에 두고 업무에 맞게 조정하는 방식을 많이 쓰며, 이 선택은 초기비용을 줄이는 대신 공급자 의존·프라이버시·전략적 자율성 문제를 만든다. <!-- F2 F3 -->",
+          "채권 리서치와 시장감시 AI도 같은 구분이 필요하다. 예측오차가 작아도 point-in-time 데이터 재현, 민감정보 차단, 승인·rollback과 agent 감시가 없으면 production 준비가 끝난 것이 아니다. 모델 성능표와 운영준비도 점수표를 분리해야 인식과 실제 통제 사이의 차이를 볼 수 있다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "한국은행·감독기관·채권운용 조직에 공통 scorecard를 적용한다. 데이터 재현, 모델 승인, 민감정보 차단, 외부모델 장애, human override, 비용과 공급자 집중을 평가하고, shadow에서 production으로 넘어간 사례의 장애율·복구시간·검토시간을 준비도 점수와 비교한다.",
+        "caveat": "IFC 회원 중앙은행의 자기보고 설문이다. production 분류는 기관별 해석 차이를 포함하며 모델 정확도나 정책성과를 직접 측정하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "2026년 조사에서 production 또는 소규모 production 단계의 AI 프로젝트 비중은 3분의 2를 넘어 2년 전 약 절반보다 높았다.",
+            "quote": "over two thirds in 2026, compared with about half two years earlier",
+            "location": "AI readiness in central banks, IFC Report 19, p 6 (PDF p 11), Graph 6 discussion, accessed 2026-10-31",
+            "url": "https://www.bis.org/publications/ifc-report-19-ai-readiness-central-banks",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "응답 중앙은행의 65%가 전용 AI 인프라를 구축했다고 보고했다.",
+            "quote": "65%",
+            "location": "AI readiness in central banks, IFC Report 19, p 9 (PDF p 14), Graph 10.A, accessed 2026-10-31",
+            "url": "https://www.bis.org/publications/ifc-report-19-ai-readiness-central-banks",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "AI 전문가는 대개 중앙은행 전체 인력의 2.5% 미만이었다.",
+            "quote": "less than 2.5% of the total workforce",
+            "location": "AI readiness in central banks, IFC Report 19, p 9 (PDF p 14), section on human capabilities, accessed 2026-10-31",
+            "url": "https://www.bis.org/publications/ifc-report-19-ai-readiness-central-banks",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-31-2",
+        "question": "각 기관의 AI가 정확해도 왜 금융시스템 전체 위험은 커질 수 있는가?",
+        "summary": "BIS는 금융기관이 비슷한 모델·데이터·의사결정 규칙을 쓰면 같은 정보를 같은 방향으로 해석해 crowded trade와 동시 위험축소를 만들 수 있다고 경고한다. 레버리지와 팔기 어려운 자산은 이런 동조화가 가격에 미치는 충격을 키운다. 이는 실증 추정치가 아니라 감독자가 점검할 위험경로다. <!-- F1 F2 -->",
+        "parts": [
+          "개별 기관의 AI가 더 정확해지면 시장도 자동으로 안정되는가? BIS는 모델의 독립 정확도와 참가자 간 행동상관이 다른 문제라고 본다. 여러 금융기관이 비슷한 모델·데이터·의사결정 규칙을 쓰면 같은 정보를 같은 방향으로 읽어 crowded trade와 동시 위험축소를 만들 수 있다. <!-- F1 -->",
+          "위험축소가 동시에 시작되면 매도가 가격을 더 내리고, 낮아진 가격이 다시 risk gate를 건드리는 피드백이 생긴다. BIS는 레버리지와 팔기 어려운 자산이 이 조정을 더 크게 만들 수 있다고 설명한다. 유동성이 얕은 크레딧과 담보조달에 의존하는 포지션에서는 같은 신호의 중첩이 개별 예측오차보다 중요할 수 있다. <!-- F1 F2 -->",
+          "채권 모델 검증에는 예측오차 외에 공통요인 민감도와 강제매도 중첩을 넣어야 한다. 같은 volatility·momentum·liquidity 지표를 서로 다른 기관이 쓴다고 가정하고 듀레이션 축소, ETF 환매, 딜러 재고감축과 담보추가 요구가 한 시점에 모일 때 손실과 회복시간을 재생해야 한다. <!-- F1 F2 -->"
+        ],
+        "idea": "국채선물 외국인 포지션, 채권형 펀드 환매, 증권사 재고, 레포 haircuts와 호가공백을 분 단위로 정렬한다. 공통 신호 임계일과 비임계일의 동시 포지션 축소율, bid-ask, 가격충격과 회복시간을 비교하고 신호상관을 낮춘 ensemble risk gate의 tail loss를 평가한다.",
+        "caveat": "BIS 관리 연설이 제시한 잠재적 금융안정 경로다. 특정 AI 모델이나 시장의 동조화 계수를 추정한 실증연구가 아니며 인과효과를 확정하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "비슷한 모델·데이터·규칙은 금융기관의 해석과 행동을 같은 방향으로 모아 crowded trade나 동시 대출·위험선호 변화를 만들 수 있다.",
+            "quote": "creating crowded trades or synchronised changes in lending and risk appetite",
+            "location": "Artificial intelligence, monetary policy and financial stability, delivered 21 October 2026, section Implications for the macroeconomy and financial stability, accessed 2026-10-31",
+            "url": "https://www.bis.org/speeches/20261021-artificial-intelligence-monetary-policy-and-financial-stability",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "레버리지와 매각이 어려운 자산은 동시 위험축소의 시장조정을 더 크게 만들 수 있다.",
+            "quote": "Leverage and assets that are difficult to sell could intensify the adjustment",
+            "location": "Artificial intelligence, monetary policy and financial stability, delivered 21 October 2026, herding paragraph, accessed 2026-10-31",
+            "url": "https://www.bis.org/speeches/20261021-artificial-intelligence-monetary-policy-and-financial-stability",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-31-3",
+        "question": "체결 여부만 일부 관측되는 시장조성에서 주문장은 학습에 어떤 정보를 더 주는가?",
+        "summary": "이론모형은 거래가 없을 때 고객가치가 bid와 ask 사이였다는 정보를 이용해 호가를 학습한다. 고객가치가 고정된 미지 분포에서 독립적으로 나오면 적대적 시장가격에도 high-probability regret을 제곱근 비율로 낮춘다. 고객가치까지 적대적이면 완전정보에서도 sublinear regret은 불가능하다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "시장조성자는 체결된 주문의 고객가치를 정확히 알 수 없는데 무엇으로 호가를 배울까? 논문은 거래가 없을 때 고객가치가 bid와 ask 사이였다는 정보를 사용한다. 주문은 당장 spread 수익을 정할 뿐 아니라 다음 학습에 보이는 정보의 범위도 결정한다. <!-- F1 -->",
+          "고객가치가 고정된 미지 분포에서 독립적으로 나오고 시장가격은 적대적으로 움직이는 설정에서 저자들은 high-probability regret을 제곱근 비율로 낮춘다. bid와 ask를 별도 Hedge로 학습하고 주문장 피드백에서 두 호가 사이의 손실을 재구성하는 것이 개선의 근거다. <!-- F1 F2 -->",
+          "이 보장은 환경가정에 민감하다. 고객가치까지 적대적으로 바뀌면 완전정보에서도 sublinear regret은 불가능하다. 더구나 모형은 체결 포지션을 완전유동 시장에서 거래비용과 재고제약 없이 바로 정리한다. 실제 채권 시장조성에서는 고객분포 이동, 재고와 시장충격을 별도 스트레스로 넣어야 한다. <!-- F3 F4 -->"
+        ],
+        "idea": "회사채 RFQ와 국채 스트리밍 호가에서 quote, 체결·미체결, 이후 composite price와 고객구분을 연결한다. 고정호가, bandit, 주문장 피드백 알고리즘을 같은 탐색예산으로 replay하고 누적후회, fill, markout, 재고보유시간과 위험한도 위반을 비교한다.",
+        "caveat": "정규화된 단일자산의 이론결과다. 고객가치의 독립동일분포와 비용 없는 즉시청산을 가정하며 실증자료·실거래 P&L·지연·재고충격은 포함하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "주문장 피드백에서는 거래가 없을 때 고객가치가 관측된다.",
+            "quote": "revealed only if no transaction occurs",
+            "location": "Optimal Regret for Online Market Making with Limit Order Book, arXiv:2610.09691v1, abstract and Protocol 1, pp 1–3, accessed 2026-10-31",
+            "url": "https://arxiv.org/pdf/2610.09691",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "고객가치가 확률분포에서 나오면 적대적 시장가격에서도 제곱근 비율의 높은 확률 후회상한을 얻는다.",
+            "quote": "high-probability regret bound",
+            "location": "Optimal Regret for Online Market Making with Limit Order Book, arXiv:2610.09691v1, section 1.1 and Table 1, pp 2–3, accessed 2026-10-31",
+            "url": "https://arxiv.org/pdf/2610.09691",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "시장가격과 고객가치가 모두 적대적이면 완전정보에서도 sublinear regret을 보장할 수 없다.",
+            "quote": "sublinear regret is impossible",
+            "location": "Optimal Regret for Online Market Making with Limit Order Book, arXiv:2610.09691v1, abstract and section 1.1, pp 1–3, accessed 2026-10-31",
+            "url": "https://arxiv.org/pdf/2610.09691",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "이론모형은 포지션을 추가 거래비용이나 재고제약 없이 완전유동 시장에서 즉시 청산한다.",
+            "quote": "no additional transaction costs or inventory constraints",
+            "location": "Optimal Regret for Online Market Making with Limit Order Book, arXiv:2610.09691v1, section 2 Preliminaries, p 3, accessed 2026-10-31",
+            "url": "https://arxiv.org/pdf/2610.09691",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-31-4",
+        "question": "XTX는 딥러닝과 대규모 compute를 시장조성의 어떤 경제적 결과에 연결하는가?",
+        "summary": "XTX는 대규모 시장자료를 학습한 딥러닝의 가치를 pricing과 price prediction 정확도로 연결한다. 회사 발표자료는 650PB의 연구저장공간을 제시하지만, 시장의 낮은 signal-to-noise와 비정상성 때문에 강해 보이는 백테스트도 noise fitting일 수 있다고 경고한다. compute 규모는 수익근거가 아니라 반복실험의 기반이다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "대형 GPU 클러스터는 시장조성에서 무엇을 개선하려는가? XTX는 여러 자산의 방대한 시장자료를 딥러닝에 넣어 pricing과 price prediction의 정확도를 높이는 경로를 설명한다. 손으로 모든 특징을 정하는 방식에서 표현을 함께 학습하는 방식으로 옮기되, 모델과 데이터가 커질수록 개선폭은 줄 수 있다고 본다. <!-- F1 -->",
+          "공개 발표자료는 연구저장공간을 650PB로 제시한다. 이 규모는 더 많은 자산·기간·시장상태를 같은 연구환경에서 반복할 수 있게 하지만, 그 자체로 경제적 edge를 증명하지 않는다. 실제 병목은 시장의 낮은 signal-to-noise와 시간이 지나며 관계가 바뀌는 비정상성이다. <!-- F2 F4 -->",
+          "강해 보이는 백테스트도 noise fitting이 만든 false positive일 수 있다는 경고가 중요하다. 연구속도가 빨라질수록 실험예산, 봉인기간과 다중검정 통제가 더 엄격해야 한다. 채권 시장조성에서는 공정가치 오차·체결확률·재고비용을 분리하고 모델 크기의 한계개선이 inference 지연과 운영비를 상쇄하는지 확인해야 한다. <!-- F3 F4 -->"
+        ],
+        "idea": "국채선물·현물·IRS·회사채 동기화 자료로 선형모형, 작은 sequence model과 대형모형을 비교한다. 동일 봉인기간과 실험예산을 적용하고 fair-value 오차, 비용차감 markout, GPU-hour, inference tail latency와 재학습 빈도를 기록해 holdout 개선이 compute 비용보다 작아지는 지점을 찾는다.",
+        "caveat": "XTX가 중앙은행 행사에 제출한 회사 설명자료다. 모델 구조·label·검증표본·실거래 개선치와 P&L은 공개하지 않으며 compute와 시장구조에 관한 일부 내용은 회사의 전망이다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "XTX는 대규모 딥러닝의 결과를 pricing과 price prediction 정확도에 연결해 설명한다.",
+            "quote": "accuracy of pricing and price predictions",
+            "location": "Use of Artificial Intelligence in Market Making, slide 4, accessed 2026-10-31",
+            "url": "https://www.bankofcanada.ca/wp-content/uploads/2026/04/Use-of-Artificial-Intelligence-in-Market-Making-XTX-Markets-020326.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "발표자료는 XTX 연구클러스터의 사용가능 저장공간을 650PB로 제시한다.",
+            "quote": "650 petabytes of usable storage",
+            "location": "Use of Artificial Intelligence in Market Making, slide 5, accessed 2026-10-31",
+            "url": "https://www.bankofcanada.ca/wp-content/uploads/2026/04/Use-of-Artificial-Intelligence-in-Market-Making-XTX-Markets-020326.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "강해 보이는 백테스트도 noise fitting이 만든 false positive일 수 있다고 경고한다.",
+            "quote": "false positives created by fitting noise",
+            "location": "Use of Artificial Intelligence in Market Making, slide 6, accessed 2026-10-31",
+            "url": "https://www.bankofcanada.ca/wp-content/uploads/2026/04/Use-of-Artificial-Intelligence-in-Market-Making-XTX-Markets-020326.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "시장신호는 시간에 따라 바뀌는 비정상성을 갖는다.",
+            "quote": "signal changes over time",
+            "location": "Use of Artificial Intelligence in Market Making, slide 6, accessed 2026-10-31",
+            "url": "https://www.bankofcanada.ca/wp-content/uploads/2026/04/Use-of-Artificial-Intelligence-in-Market-Making-XTX-Markets-020326.pdf",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-10-31-5",
+        "question": "예측과 adverse-selection 판단은 실제 주문별 경쟁과 가격개선으로 어떻게 이어지는가?",
+        "summary": "XTX는 ATS hosted room에서 여러 유동성공급자가 주문마다 경쟁하는 구조를 설명한다. 일부 브로커는 시장성 주문의 60~80%를 해당 ATS에서 체결하고, XTX는 선별된 flow에서 한쪽 midpoint 호가가 최대 80% 존재할 수 있다고 제시한다. 고객 성과는 회사 설명이므로 엄격한 A/B test가 필요하다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "예측모형의 공정가치가 실제 고객체결로 바뀌는 지점은 어디인가? Hosted room은 ATS 안에서 브로커가 여러 유동성공급자를 초대하고 각 주문마다 midpoint 또는 가격개선을 경쟁시키는 구조다. 일부 리테일 브로커는 시장성 주문의 60~80%를 이런 ATS에서 체결한다고 보고한다. <!-- F1 -->",
+          "유동성공급자는 정보비대칭이 낮다고 판단한 flow에서 더 자주 midpoint에 참여할 수 있다. XTX는 잘 선별된 브로커 flow에서 한쪽 midpoint 호가가 최대 80% 존재할 수 있다고 제시한다. 서로 다른 위험시계와 포지션을 가진 공급자가 같은 주문을 두고 경쟁하면 한 회사가 늘 최적인 상황을 피할 수 있다. <!-- F2 -->",
+          "백서는 일부 고객의 midpoint fill이 60~80%였다고 설명하지만 엄격한 A/B test를 권고한다. 라우팅이 좋은 공급자에게 더 많은 주문을 준 뒤 그 높은 fill을 다시 품질증거로 쓰면 선택편향이 생긴다. 작은 무작위 탐색군을 남겨 fill·가격개선·정보누출과 markout을 같은 부모주문에서 비교해야 한다. <!-- F3 F4 -->"
+        ],
+        "idea": "국고채·회사채 RFQ에서 익명 주문특성, 크기, 시간대, 고객군과 이후 markout을 연결한다. 기존 라우팅의 대부분은 유지하고 작은 무작위 탐색군을 둬 LP별 fill, midpoint 대비 개선, 정보누출과 다음 거래 markout을 비교한 뒤 반복개선 때만 배분을 갱신한다.",
+        "caveat": "XTX의 2025년 미국 주식시장 마케팅 백서이며 제3자 공시와 회사 사례를 함께 사용한다. 채권시장, 전체 고객, 인과적 가격개선이나 XTX의 P&L을 입증하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "여러 리테일 브로커는 시장성 주문의 60~80%가 hosted room을 지원하는 ATS에서 체결된다고 보고했다.",
+            "quote": "60%-80% of their marketable orders",
+            "location": "Hosted Rooms for Retail Firms, May 2025, p 1, Introduction, accessed 2026-10-31",
+            "url": "https://www.xtxmarkets.com/assets/clients/whitepaper-rooms.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "XTX는 잘 선별된 브로커의 hosted room에서 한쪽 midpoint 호가가 최대 80% 존재할 수 있다고 제시했다.",
+            "quote": "present up to 80% on one side",
+            "location": "Hosted Rooms for Retail Firms, May 2025, p 2, How do hosted rooms work, accessed 2026-10-31",
+            "url": "https://www.xtxmarkets.com/assets/clients/whitepaper-rooms.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "백서는 일부 고객의 midpoint fill 비율이 60~80%라고 설명한다.",
+            "quote": "fill rates for their retail clients of 60%-80%",
+            "location": "Hosted Rooms for Retail Firms, May 2025, p 5, Conclusion, accessed 2026-10-31",
+            "url": "https://www.xtxmarkets.com/assets/clients/whitepaper-rooms.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "XTX는 hosted room의 잠재적 편익을 엄격한 A/B test로 검증하라고 권고한다.",
+            "quote": "subject to rigorous A/B testing",
+            "location": "Hosted Rooms for Retail Firms, May 2025, p 5, Conclusion, accessed 2026-10-31",
+            "url": "https://www.xtxmarkets.com/assets/clients/whitepaper-rooms.pdf",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-01": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "권한·보상·시간예산으로 보는 AI production",
+    "intro": "오늘의 공통 질문은 모델이 무엇을 예측하느냐보다 누가 행동할 수 있고, 그 결과를 누구의 보상으로 돌리며, 시장이 움직이기 전에 계산을 끝낼 수 있는가다. 금융권 agent 조사와 두 시장조성 실험, HRT·Jane Street의 기술자료를 이 세 조건으로 읽었다.",
+    "closing": "AI를 실제 채권 workflow에 넣는 기준은 자율성의 크기가 아니다. 주문권한을 좁게 열고, 체결 뒤 손실을 만든 역할에 보상이 돌아가며, 전체 경로의 tail latency와 holdout 손익을 함께 통과해야 한다. 이 조건을 기록할 수 있어야 연구가 production 피드백으로 이어진다.",
+    "headings": [
+      "Artificial intelligence in UK financial services – 2026",
+      "Deep Learning of Robust Market Making under Regime-Switching Order Flow",
+      "Cooperative Multi-Agent Reinforcement Learning for Market Making on Prediction-Market Order Books",
+      "Intern Spotlight: 2023 HRT AI Labs Summer Projects",
+      "Performance engineering at Jane Street"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-01-1",
+        "question": "금융회사는 AI agent의 자율성을 어디까지 실제로 허용하고 있는가?",
+        "summary": "영란은행·FCA가 영국 금융회사 196곳을 조사한 결과 AI agent 도입은 넓었지만 broad autonomy를 허용한 응답자는 2%였다. 향후 계획까지 포함해 거래 실행·주문 제출·한도 변경을 맡길 것으로 예상한 비중도 9%를 넘지 않았다. 실무 경계는 인간이 결정하는 지원도구에 가깝다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "AI agent가 리서치 문서를 읽는 것과 주문을 내는 것은 같은 자동화가 아니다. 영란은행과 FCA는 196개 금융회사를 대상으로 현재 AI 시스템, agent의 자율성, 외부 공급자와 통제를 조사했다. 조사비율은 질문에 유효하게 응답한 회사를 분모로 계산했으므로 항목마다 분모가 다를 수 있다. <!-- F1 -->",
+          "광범위한 실시간 인간개입 없이 행동하는 broad autonomy를 production에 배치했다고 답한 비중은 2%였다. 더구나 향후 계획까지 포함해 고객결정, 거래 실행·주문 제출, 결제, 한도·threshold 변경을 agent에게 맡길 것으로 예상한 비중은 어느 기능도 9%를 넘지 않았다. 금융사는 agent를 쓰되 손실이 즉시 확정되는 권한은 좁게 열고 있다. <!-- F2 F3 -->",
+          "채권 데스크도 정보조회, 주문안 작성, 위험검사, 승인과 실행을 별도 권한으로 나눌 필요가 있다. agent가 만든 제안과 호출도구, 승인자, 실제 주문을 하나의 감사원장에 연결하고 외부모델 업데이트에는 regression test와 rollback plan을 요구해야 한다. 예측 정확도가 좋아도 권한경계와 복구경로가 없으면 production 준비가 끝난 것이 아니다. <!-- F2 F3 -->"
+        ],
+        "idea": "국채·회사채 주문 workflow를 정보조회, 주문안, 위험검사, 승인, 실행으로 나누고 사람 승인형과 제한적 자동실행형을 shadow에서 비교한다. 주문오류율, 승인시간, 한도위반, rollback 시간과 비용차감 execution shortfall을 평가한다.",
+        "caveat": "영국 금융회사 자기보고 설문이며 항목별 유효 응답 수가 다르다. AI agent 사용과 수익성의 인과관계나 개별 거래시스템의 실제 오류율을 측정한 연구는 아니다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "2026년 조사는 영국 금융회사 196곳의 응답을 받았다.",
+            "quote": "The survey received 196 responses",
+            "location": "Artificial intelligence in UK financial services – 2026, section 1.2 Methodology, accessed 2026-11-01",
+            "url": "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "응답자의 2%만 broad autonomy agent를 배치했다고 보고했다.",
+            "quote": "Only 2% reported deploying agents with broad autonomy.",
+            "location": "Artificial intelligence in UK financial services – 2026, Executive summary, Agents, accessed 2026-11-01",
+            "url": "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "향후 계획까지 포함해 거래·주문·결제·한도 변경 등 고위험 기능에 agent를 쓸 것으로 예상한 응답은 어느 기능도 9%를 넘지 않았다.",
+            "quote": "no more than 9% of respondents expected agents to",
+            "location": "Artificial intelligence in UK financial services – 2026, section 3.2 Degree of autonomy, accessed 2026-11-01",
+            "url": "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-01-2",
+        "question": "정상상태에서 잘 학습한 시장조성자는 왜 방향성 주문흐름이 지속되면 무너지는가?",
+        "summary": "Rainbow 계열 DQN 시장조성자는 100개 paired-seed 모의에서 방향성 주문흐름이 지속되자 정적 정책의 상대 평균 최종손익이 -46%로 무너졌다. Bayesian change-point belief와 자기호가 노출을 상태에 넣은 정책은 37%로 회복했다. 결과는 전략적 상대방이 없는 zero-intelligence 모의 주문장에 한정된다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "평균 체결강도에 맞춰 호가를 학습하면 왜 체제가 바뀐 뒤 손실이 커질까? 논문은 100개 paired-seed episode에서 각각 100,000개 주문장 사건을 재생했다. 지속적인 buy 또는 sell pressure가 생기면 정적 정책은 같은 방향 체결을 쌓고 재고한도에 붙으면서 spread 수익보다 방향성 손실이 커졌다. <!-- F1 F2 -->",
+          "정적 정책의 평균 최종손익은 대칭 흐름 benchmark 대비 약 -46%였지만, Algorithm B는 약 37%로 돌아왔다. 이 정책은 Bayesian change-point filter로 방향성 체제가 바뀌었을 belief를 계산하고 queue-adjusted quote-exposure로 자기호가가 어느 쪽 체결에 더 노출됐는지 본다. 재고와 주문흐름을 따로 보지 않고 같은 상태에 넣은 것이 차이다. <!-- F2 -->",
+          "추가 scenario-bandit은 손실이 컸던 체제를 더 자주 뽑아 왼쪽 꼬리를 학습한다. 다만 상대방이 정책에 반응하지 않는 zero-intelligence simulator에서 단위주문과 양쪽 한 개 호가만 시험했다. 실제 채권시장에서는 주문크기, queue position, 시장충격과 상대전략을 넣은 replay에서 robustness가 유지되는지 다시 봐야 한다. <!-- F3 -->"
+        ],
+        "idea": "국채선물·전자 국고채 replay에서 체결편향 change-point 확률, queue-adjusted 노출과 DV01 재고를 상태로 만든다. 정적 RL, 체제신호 RL, adverse-scenario 재가중 정책을 같은 주문열에서 비교해 비용차감 손익, inventory ES, 한도접촉시간과 최악 체제 손실을 평가한다.",
+        "caveat": "모든 결과가 보정된 zero-intelligence 모의 주문장에서 나왔다. 전략적 상대방, 주문크기 선택, 다단계 호가, 실제 지연과 시장충격은 포함하지 않아 실거래 P&L을 입증하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "평가는 100개 paired-seed episode와 episode당 100,000개 LOB 사건으로 수행됐다.",
+            "quote": "100 paired-seed episodes of 100,000 LOB events",
+            "location": "Deep Learning of Robust Market Making under Regime-Switching Order Flow, arXiv:2609.11614, section 6 Monte-Carlo simulations, accessed 2026-11-01",
+            "url": "https://arxiv.org/abs/2609.11614",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "정적 정책의 상대 평균 최종손익은 약 -46%였고 체제신호 정책은 약 37%였다.",
+            "quote": "roughly -46%, while the Algorithm B controller ends around 37%",
+            "location": "Deep Learning of Robust Market Making under Regime-Switching Order Flow, arXiv:2609.11614, section 6 Monte-Carlo simulations, accessed 2026-11-01",
+            "url": "https://arxiv.org/abs/2609.11614",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "모든 평가는 실거래가 아니라 모의자료를 사용했다.",
+            "quote": "All evaluations are based on simulated data",
+            "location": "Deep Learning of Robust Market Making under Regime-Switching Order Flow, arXiv:2609.11614, section 10 Limitations, accessed 2026-11-01",
+            "url": "https://arxiv.org/abs/2609.11614",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-01-3",
+        "question": "시장조성의 quoting과 inventory 관리를 두 agent로 나누면 무엇이 보상을 어긋나게 하는가?",
+        "summary": "Polymarket 417개 시장을 주문단위로 복원한 실험에서 재설계 단일 agent의 held-out 최종가치는 episode당 -9.6 tick으로 기준모형 -46.1 tick보다 손실이 작았다. quoter와 risk manager를 단순 분리하면 보상이 어긋났고 markout 보상이 이를 줄였다. 모든 구성은 한 seed였으며 평균가치는 양수가 아니었다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "quote를 내는 역할과 쌓인 재고를 줄이는 역할을 분리하면 전문화가 자동으로 좋아질까? 연구는 Polymarket 417개 실제 시장의 호가 depth를 개별 주문형식으로 복원하고, recurrent IPPO를 쓰는 quoter와 risk manager를 학습했다. 원자료에는 실제 주문 ID와 queue position이 없으므로 이 부분은 추정된 simulator 상태다. <!-- F1 -->",
+          "재설계한 단일 agent의 held-out end-of-episode 값은 -9.6 tick으로 재학습 기준모형 -46.1 tick보다 손실이 작았다. 그러나 관측공간, 행동공간과 inventory control을 함께 바꿨기 때문에 어느 부품의 기여인지는 분리되지 않는다. 평균가치가 음수라는 점도 개선률을 production 수익으로 읽지 못하게 한다. <!-- F2 F4 -->",
+          "다중 agent에서는 quoter가 spread capture를 받고 risk manager가 나중의 재고손실을 떠안으면 나쁜 fill의 비용이 엉뚱한 역할에 간다. fill 뒤 가격이동인 markout을 quoter 보상에 넣자 목표정렬이 개선됐다. 그래도 각 구성은 한 seed만 학습했으므로 seed 분산과 실제 queue를 포함한 재현시험이 필요하다. <!-- F3 F4 -->"
+        ],
+        "idea": "국고채 RFQ simulator에서 quote agent와 inventory agent를 분리하고 공유손익, 개별손익, 체결후 markout 보상을 비교한다. 날짜 단위 holdout과 여러 seed로 episode 가치, no-quote 비율, 최악 markout, 재고보유시간과 최대 DV01을 함께 평가한다.",
+        "caveat": "단일 거래소·상품군의 며칠 자료를 주문단위로 복원한 simulator 결과다. queue 위치는 합성이며 한 seed만 사용했고 어떤 구성도 주기적 held-out 평균가치를 양수로 만들지 못했다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "연구는 Polymarket 417개 실제 시장의 자료로 agent를 학습했다.",
+            "quote": "417 real markets",
+            "location": "Cooperative Multi-Agent Reinforcement Learning for Market Making on Prediction-Market Order Books, arXiv:2610.26789, abstract, accessed 2026-11-01",
+            "url": "https://arxiv.org/abs/2610.26789",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "재설계한 단일 agent의 held-out episode 가치는 -9.6 tick, 기준모형은 -46.1 tick이었다.",
+            "quote": "finishing at -9.6 ticks per episode against -46.1",
+            "location": "Cooperative Multi-Agent Reinforcement Learning for Market Making on Prediction-Market Order Books, arXiv:2610.26789, section 6.1, accessed 2026-11-01",
+            "url": "https://arxiv.org/abs/2610.26789",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "각 구성은 한 seed만 학습했다.",
+            "quote": "each configuration was trained with one seed",
+            "location": "Cooperative Multi-Agent Reinforcement Learning for Market Making on Prediction-Market Order Books, arXiv:2610.26789, abstract and section 6.4, accessed 2026-11-01",
+            "url": "https://arxiv.org/abs/2610.26789",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "어떤 구성도 주기적 held-out 평가에서 평균 portfolio value를 양수로 만들지 못했다.",
+            "quote": "None establishes positive average portfolio value",
+            "location": "Cooperative Multi-Agent Reinforcement Learning for Market Making on Prediction-Market Order Books, arXiv:2610.26789, abstract, accessed 2026-11-01",
+            "url": "https://arxiv.org/abs/2610.26789",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-01-4",
+        "question": "연구 자동화가 서로 다른 신호를 만들고 비싼 백테스트를 아끼려면 목적함수를 어떻게 바꿔야 하는가?",
+        "summary": "HRT는 유전알고리즘의 fitness가 목표수익 상관만 높이면 비슷한 신호로 수렴할 수 있어 후보 간 상관을 함께 낮췄다. 일별 손익처럼 부분평가가 가능한 백테스트에서는 구성요소의 상관을 쓰는 graybox Bayesian optimization이 blackbox보다 같은 계산예산에서 더 빨리 좋은 해를 찾았다고 설명한다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "자동 탐색이 최고점수 하나만 좇으면 왜 연구 포트폴리오는 좁아질까? HRT의 기술글은 후보 signal과 목표수익의 상관을 높이는 동시에 후보 signal끼리의 상관을 낮추는 fitness를 사용했다. 단일 최고 신호가 아니라 함께 쓸 때 중복이 적은 집합을 만들기 위한 목적함수다. <!-- F1 F2 -->",
+          "두 번째 문제는 백테스트 한 번의 비용이다. 전체기간 손익만 돌려주는 blackbox와 달리 일별 손익을 각각 볼 수 있다면 날짜 간 상관과 부분평가로 아직 계산하지 않은 총점을 추정할 수 있다. HRT는 이런 graybox Bayesian optimization이 다양한 compute budget에서 더 일찍 좋은 파라미터를 찾았다고 설명한다. <!-- F3 -->",
+          "이 과정이 공개하는 것은 비밀 signal이 아니라 research loop의 형태다. 후보생성에서 중복을 벌점으로 주고, 평가에서는 날짜·상품별 결과를 버리지 않으며, 마지막 holdout은 탐색에 재사용하지 않아야 한다. 회사 글은 실제 전략수익과 효과크기를 공개하지 않으므로 production 개선은 별도 검증대상이다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "국채 carry·curve·basis 후보를 동일 DSL로 생성하고 holdout 수익과 기존 신호 상관을 fitness로 둔다. 날짜·종목별 비용차감 손익을 graybox 구성요소로 저장해 grid search와 같은 compute 예산에서 최종 holdout IR, 최대낙폭, 신호상관과 유효 후보 수를 비교한다.",
+        "caveat": "HRT의 공식 인턴 기술프로젝트 설명이며 구체적인 거래전략, 표본기간, 효과크기와 실제 P&L은 공개하지 않았다. 개인 프로젝트 결과의 외부 독립검증도 제한적이다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "fitness는 signal과 목표수익의 상관을 높이도록 설계됐다.",
+            "quote": "maximize the signal’s correlation with the target returns",
+            "location": "Intern Spotlight: 2023 HRT AI Labs Summer Projects, signal diversity section, accessed 2026-11-01",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2023-hrt-ai-labs-summer-projects/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "동시에 후보 signal끼리의 상관을 낮추도록 설계됐다.",
+            "quote": "minimizing correlation with other signals",
+            "location": "Intern Spotlight: 2023 HRT AI Labs Summer Projects, signal diversity section, accessed 2026-11-01",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2023-hrt-ai-labs-summer-projects/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "graybox Bayesian optimization은 blackbox보다 더 일찍 좋은 해를 찾았다고 보고됐다.",
+            "quote": "graybox Bayesian optimization gets us to better solutions earlier",
+            "location": "Intern Spotlight: 2023 HRT AI Labs Summer Projects, graybox optimization section, accessed 2026-11-01",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2023-hrt-ai-labs-summer-projects/",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "HRT는 이 공식 기술글을 2023년 9월 21일 게시했다.",
+            "quote": "Sep 21, 2023",
+            "location": "Intern Spotlight: 2023 HRT AI Labs Summer Projects, page header, accessed 2026-11-01",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2023-hrt-ai-labs-summer-projects/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-01-5",
+        "question": "시장데이터 처리와 ML 추론이 마이크로초 단위라면 성능검증의 범위는 어디까지 넓어져야 하는가?",
+        "summary": "Jane Street는 단일 CPU core에서 초당 수백만 multicast message를 처리하는 시장데이터 경로와 microsecond-scale ML 거래 추론을 함께 설명한다. GPU 학습은 storage·network·host 전체를 profiling하고, 추론은 CUDA·custom hardware·compiler까지 최적화한다. 전략별 지연개선치와 P&L은 공개하지 않았다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "예측모형이 빨라도 market data부터 주문전송까지 이어진 경로가 느리면 어떤 일이 생길까? Jane Street는 단일 CPU core에서 초당 수백만 multicast message를 처리하는 입력단과 ML 추론을 같은 performance engineering 문제로 다룬다. 시장이 움직인 뒤 나온 정확한 예측은 주문결정에 쓸 수 없기 때문이다. <!-- F1 F2 -->",
+          "학습단에서는 GPU만 보지 않고 storage, network와 host를 포함한 전체 training run을 profiling한다. 실거래 추론은 사람 응답시간의 throughput 문제가 아니라 microsecond-scale latency 문제라서 optimized CUDA, custom hardware와 compiler까지 설계범위가 넓어진다. 평균 처리량보다 각 단계의 tail과 동기화 비용이 중요해진다. <!-- F2 F3 -->",
+          "채권 자동집행은 feed 수신, feature 계산, inference, risk gate와 주문전송을 공통 trace ID로 연결해야 한다. 한 단계를 빠르게 한 뒤 병목이 다른 단계로 이동하는지, 극단꼬리 지연에서 의사결정이 stale해지는지를 함께 봐야 한다. 공개자료는 특정 전략의 개선폭이나 수익효과를 제시하지 않는다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "국채선물·현물 자동집행 경로에 공통 trace ID를 부여한다. CPU baseline, GPU batch, kernel fusion과 FPGA 전처리를 같은 예측모형으로 비교해 중앙값·상위꼬리·극단꼬리 latency, stale-decision 비율, 처리량, 전력과 비용차감 markout을 평가한다.",
+        "caveat": "Jane Street의 공식 기술설명으로 구체적인 모델, latency 개선수치, 장애율과 전략 P&L은 공개하지 않았다. 페이지의 최초 발표일도 확인되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "단일 CPU core에서 초당 수백만 multicast message를 처리하는 시스템을 운영한다고 설명한다.",
+            "quote": "millions of multicast messages per second on a single core",
+            "location": "Performance engineering at Jane Street, Keeping up with the market, accessed 2026-11-01",
+            "url": "https://www.janestreet.com/performance-engineering/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "거래를 구동하는 모델은 microsecond-scale 추론지연을 요구한다.",
+            "quote": "our models drive microsecond-scale trading",
+            "location": "Performance engineering at Jane Street, Accelerating machine learning, accessed 2026-11-01",
+            "url": "https://www.janestreet.com/performance-engineering/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "GPU 학습성능은 storage·network·host를 포함한 전체 stack을 profiling하고 최적화한다.",
+            "quote": "profiling and optimization of our training runs",
+            "location": "Performance engineering at Jane Street, Accelerating machine learning, accessed 2026-11-01",
+            "url": "https://www.janestreet.com/performance-engineering/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-02": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "가격 하나를 주문과 생산으로 연결하는 다섯 가지 조건",
+    "intro": "오늘 자료는 채권 AI가 어디에서 돈이 되는지를 가격예측, 상대방 선택, confidence, 연구데이터와 주문장치의 검증으로 나눠 본다. 공통점은 모델 출력만으로는 부족하고 주문크기·시장상태·데이터 계보와 독립 통제가 함께 붙어야 한다는 데 있다.",
+    "closing": "세 가격서비스는 서로 다른 데이터와 workflow를 쓰지만 모두 다음 거래를 실제로 실행할 수 있는 범위로 불확실성을 줄이려 한다. HRT의 두 글은 그 계산이 반복 가능하고 주문경로가 위험규칙을 지킬 때에만 연구가 production으로 넘어갈 수 있음을 보여준다.",
+    "headings": [
+      "Tradeweb Ai-Price: Evolving Credit Pricing for Today’s Market",
+      "ICE Compass: extracting trading signals from the bond market",
+      "Trumid FVMP™",
+      "Building a Distributed Filesystem for Scalable Research",
+      "How We Verify Custom Hardware"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-02-1",
+        "question": "회사채의 마지막 체결 이후 bid와 offer가 어디로 움직일지를 어떻게 예측할까?",
+        "summary": "Tradeweb은 투자등급·하이일드 회사채의 직전 체결 이후 bid·offer 변화분을 Gaussian mixture로 두고 신경망으로 평균과 표준편차를 예측한다. January 2025부터 June 2026까지 50k달러 초과 체결에서 이전 TRACE 가격보다 가중평균 오차가 약 30% 개선됐다고 자체 보고했다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "거래가 드문 회사채에서 마지막 체결가격을 그대로 공정가치로 쓰면 왜 문제가 생길까? 시간이 지나고 시장방향이 바뀌며 매수와 매도의 유동성도 다르기 때문이다. Tradeweb은 직전 체결 이후 bid·offer 변화분의 분포를 따로 모델링하고 신경망이 그 평균과 표준편차를 내도록 설계했다. point price뿐 아니라 불확실성까지 얻는 구조다. <!-- F1 -->",
+          "평가는 January 2025부터 June 2026까지 50k달러를 넘는 dealer-to-client 체결을 대상으로 다음 TRACE 체결과 비교했다. 이전 TRACE 체결을 예측값으로 쓰는 기준보다 투자등급과 하이일드의 유동성구간 가중평균 오차가 약 30% 작았다고 회사는 보고한다. 유동성구간은 거래건수로 가중했으므로 종목별 동일가중 결과와는 다르다. <!-- F2 F3 -->",
+          "가격오차 감소는 자동집행의 입력을 개선하지만 RFQ 승률이나 위험조정 P&L을 직접 증명하지 않는다. 다음 체결은 선택된 거래의 가격이고 체결되지 않은 주문은 관측되지 않기 때문이다. 실제 배포에서는 예측분포의 coverage, 주문크기별 slippage와 체결 후 mark-out을 별도 gate로 두어야 한다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "국내 회사채 체결·민평·등급·업종·국고채곡선을 시점 정렬하고 bid·offer 변화분을 예측한다. 직전체결·민평·선형모형·신경망을 유동성 및 주문크기 구간별 절대오차, interval coverage, RFQ mark-out과 비용차감으로 비교한다.",
+        "caveat": "Tradeweb의 자체 분석이며 표본 구성과 유동성가중 방식은 공개됐지만 독립 검증, 실거래 P&L, 주문선택 편향의 효과는 제시되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Ai-Price는 직전 체결 이후 변화의 평균과 표준편차를 신경망으로 예측한다.",
+            "quote": "predict the mean and standard deviation",
+            "location": "Tradeweb Ai-Price: Evolving Credit Pricing for Today’s Market, Methodology & accuracy, accessed 2026-11-02",
+            "url": "https://www.tradeweb.com/newsroom/media-center/insights/blog/tradeweb-ai-price-evolving-credit-pricing-for-todays-market",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "평가는 2025년 1월부터 2026년 6월까지 5만달러 초과 체결을 사용했다.",
+            "quote": "prints greater than 50k from January 2025 to June 2026",
+            "location": "Tradeweb Ai-Price: Evolving Credit Pricing for Today’s Market, Methodology & accuracy, accessed 2026-11-02",
+            "url": "https://www.tradeweb.com/newsroom/media-center/insights/blog/tradeweb-ai-price-evolving-credit-pricing-for-todays-market",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "이전 TRACE 체결 기준 대비 투자등급·하이일드 가중평균 오차가 약 30% 개선됐다고 회사는 보고했다.",
+            "quote": "around a 30% improvement across IG and HY",
+            "location": "Tradeweb Ai-Price: Evolving Credit Pricing for Today’s Market, Methodology & accuracy, accessed 2026-11-02",
+            "url": "https://www.tradeweb.com/newsroom/media-center/insights/blog/tradeweb-ai-price-evolving-credit-pricing-for-todays-market",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-02-2",
+        "question": "RFQ를 보내기 전에 어떤 dealer가 가장 경쟁적인 가격을 낼지 추정할 수 있을까?",
+        "summary": "ICE Compass는 buy-side RFQ·IOI·axes·거래이력에 TRACE와 평가가격을 결합하고 70개가 넘는 특징으로 주문별 dealer 경쟁력과 예상가격을 순위화한다. 고객별 이력과 장중 행동을 반영하지만 ICE는 분석값이 실제 시장결과와 일치하지 않을 수 있다고 명시한다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "RFQ를 여러 dealer에게 동시에 보내면 경쟁은 늘지만 거래의도도 넓게 노출된다. ICE Compass는 주문을 보내기 전에 상대방별 예상가격과 경쟁력을 추정해 소수의 유력 dealer를 고르는 문제로 바꾼다. 입력에는 고객의 RFQ 응답·IOI·axes·거래이력과 TRACE, 평가가격, ETF와 유동성 정보가 들어간다. <!-- F2 F3 -->",
+          "상대방 프로필은 70개가 넘는 특징으로 구성된다. RFQ 가격을 같은 dealer의 IOI와 point-in-time 평가가격에 비교하고 hit ratio와 상위권 응답 여부를 누적한다. 그 결과는 주문특성과 고객 자신의 과거 상호작용에 맞춘 경쟁력 순위가 된다. 단순한 시장평균보다 특정 고객에게 실제로 보인 행동을 학습하는 구조다. <!-- F1 F3 -->",
+          "장중 갱신은 빠른 적응을 돕지만 feedback loop도 만든다. 모형이 선택한 dealer만 새 관측을 쌓으면 다른 상대방의 경쟁력을 과소평가할 수 있다. ICE도 분석값이 실제 결과와 일치하지 않을 수 있다고 밝힌다. 따라서 작은 무작위 탐색군과 dealer 집중도 한도를 유지해야 선택편향을 감시할 수 있다. <!-- F3 F4 -->"
+        ],
+        "idea": "국내 국고채·회사채 RFQ의 요청·응답·무응답·체결·사후 mark-out을 dealer·종목·주문크기별로 기록한다. 무작위 탐색군과 ML 순위군을 비교해 최우선 가격 적중률, 체결비용, 응답 dealer 수와 집중도를 평가한다.",
+        "caveat": "ICE의 제품 설명과 사례이며 모델계수, 독립 benchmark 성능, 실제 거래비용 개선치와 전략 P&L은 공개되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Compass의 거래상대방 프로필은 70개가 넘는 특징을 사용한다.",
+            "quote": "quantifying more than 70 distinct features",
+            "location": "ICE Compass: extracting trading signals from the bond market, Detecting the patterns underpinning bond prices, accessed 2026-11-02",
+            "url": "https://www.ice.com/insights/fixed-income/ice-compass-extracting-trading-signals-from-the-bond-market",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "입력에는 TRACE 체결과 ICE의 유동성·평가가격·ETF 및 고객 소유 자료가 포함된다.",
+            "quote": "TRACE prints",
+            "location": "ICE Compass: extracting trading signals from the bond market, Detecting the patterns underpinning bond prices, accessed 2026-11-02",
+            "url": "https://www.ice.com/insights/fixed-income/ice-compass-extracting-trading-signals-from-the-bond-market",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "모형은 특정 주문에 대한 거래상대방의 예상 경쟁력을 순위화한다.",
+            "quote": "ranking of trading counterparties by estimated competitiveness",
+            "location": "ICE Compass: extracting trading signals from the bond market, Detecting the patterns underpinning bond prices, accessed 2026-11-02",
+            "url": "https://www.ice.com/insights/fixed-income/ice-compass-extracting-trading-signals-from-the-bond-market",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "ICE는 평가·분석이 실제 결과와 일치하지 않을 수 있다고 제한한다.",
+            "quote": "may not generate results that correlate to actual outcomes",
+            "location": "ICE Compass: extracting trading signals from the bond market, Limitations, accessed 2026-11-02",
+            "url": "https://www.ice.com/insights/fixed-income/ice-compass-extracting-trading-signals-from-the-bond-market",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-02-3",
+        "question": "거래가 거의 없는 회사채와 대형 주문에도 같은 공정가격을 쓸 수 있을까?",
+        "summary": "Trumid FVMP는 30,000개가 넘는 미국 회사채에 양방향 가격과 ML confidence를 제공한다. 활발한 종목은 실시간 체결로 학습하고 비유동 종목은 spread·yield curve로 보완하며, 주문크기를 $100K에서 $5M+까지 여섯 구간으로 나눠 가격을 달리한다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "회사채의 긴 꼬리는 체결이 드물어 같은 학습방식을 모든 종목에 적용하기 어렵다. FVMP는 활발한 채권은 실시간 거래자료로 학습하고 비유동 채권은 spread와 yield curve로 보완한다. mid와 bid·offer뿐 아니라 machine-learned confidence를 함께 제공해 자동화가 가격의 확실성을 구분하도록 한다. <!-- F3 F4 -->",
+          "공식 페이지가 제시한 범위는 미국 회사채 30,000개 이상이다. 주문크기는 $100K부터 $5M+까지 여섯 유동성 구간으로 나누며 각 구간의 bid·offer를 다르게 낸다. 소액 체결에서 관찰한 스프레드를 대형 주문에 그대로 적용할 때 생기는 시장충격 과소평가를 줄이려는 설계다. <!-- F1 F2 -->",
+          "같은 가격기반은 RFQ 자동응답, 포트폴리오 가격과 TCA에 연결된다. 이 일관성은 사전가격과 사후평가의 정의를 맞추지만, 회사가 공개하지 않은 confidence calibration과 outlier 처리성능은 별도 검증이 필요하다. 비유동 종목에서는 curve 오차와 stale data가 confidence에 제대로 반영되는지가 배포조건이다. <!-- F3 F4 -->"
+        ],
+        "idea": "국내 회사채를 등급·업종·만기·발행사·거래빈도로 묶고 활발한 종목은 체결기반, 긴 꼬리는 curve·유사채권 기반으로 가격을 만든다. 주문크기별 오차, interval coverage, confidence calibration과 RFQ mark-out을 민평·직전체결 기준과 비교한다.",
+        "caveat": "Trumid의 제품 설명이며 구체적인 학습표본, 모델구조, confidence 산식, 독립적인 out-of-sample 성능과 P&L은 공개되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "FVMP의 공식 커버리지는 미국 회사채 3만 개 이상이다.",
+            "quote": "more than 30,000",
+            "location": "Trumid FVMP, Real-time Predictive Bond Pricing, data as of 2026-08-31, accessed 2026-11-02",
+            "url": "https://www.trumid.com/trading-platform/fvmp/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "주문크기별 가격은 여섯 유동성 구간으로 나뉘며 10만달러부터 500만달러 초과까지다.",
+            "quote": "six liquidity buckets, from $100K to $5M+",
+            "location": "Trumid FVMP, What Makes FVMP Different, accessed 2026-11-02",
+            "url": "https://www.trumid.com/trading-platform/fvmp/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "비유동 회사채의 긴 꼬리는 spread와 yield curve로 보완한다.",
+            "quote": "derived spread and yield curves for the long tail",
+            "location": "Trumid FVMP, Machine learning for every liquidity profile, accessed 2026-11-02",
+            "url": "https://www.trumid.com/trading-platform/fvmp/",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "공정가격과 함께 기계학습 confidence score를 제공한다.",
+            "quote": "machine-learned confidence score",
+            "location": "Trumid FVMP, Transparent confidence-scored pricing, accessed 2026-11-02",
+            "url": "https://www.trumid.com/trading-platform/fvmp/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-02-4",
+        "question": "수백 PB의 연구자료를 여러 모델학습이 동시에 읽을 때 무엇이 전체 실험을 멈추는가?",
+        "summary": "HRT는 수백 PB의 시장자료와 동시 모델학습을 위해 Blobby를 만들었다. 기본 block은 data chunk 6개와 parity chunk 3개로 나눠 어느 3개 손실도 복구한다. 학습 job 하나의 loader 지연이 전체를 멈출 수 있어 독립 prober로 client 체감 꼬리지연을 측정한다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "알고리즘 연구는 원시 시장자료를 반복해서 읽고 같은 입력에서 아이디어를 비교한다. HRT는 수백 PB 규모에서 기존 저장장치의 비용·확장성과 noisy neighbor 문제가 커지자 append-only 분산파일시스템 Blobby를 만들었다. 목표는 단일 client 최고속도보다 많은 연구자가 동시에 읽을 때의 높은 aggregate throughput이다. <!-- F1 -->",
+          "기본 block은 data chunk 6개와 parity chunk 3개로 구성돼 어느 3개 chunk가 사라져도 복구한다. 여러 rack에 분산한 대용량 순차읽기 중심의 선택이므로 작은 임의읽기나 제자리 수정이 많은 workload에는 같은 설계가 최적이라고 볼 수 없다. <!-- F2 F3 -->",
+          "분산학습에서는 여러 host의 loader 가운데 하나만 늦어도 나머지가 기다린다. HRT는 noisy host의 영향과 storage 자체 지연을 분리하려고 통제된 prober로 client 체감 꼬리지연을 측정한다. 모델실험의 wall-clock을 줄이려면 평균 대역폭과 함께 가장 느린 loader, 복구와 데이터 버전 일치까지 관리해야 한다. <!-- F4 -->"
+        ],
+        "idea": "국고채·회사채·IRS 원시자료와 feature snapshot을 append-only로 저장하고 연구 job별 데이터 버전과 loader 지연을 기록한다. 기존 NFS와 분산저장을 학습완료시간, 꼬리지연, 재실행 일치율, 장애복구시간과 저장비용으로 비교한다.",
+        "caveat": "HRT의 공식 인프라 설명이며 Blobby는 글 작성 시 soft-production 단계였다. 전략별 학습속도 개선치, 예측성과와 P&L은 공개되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "HRT는 수백 PB의 데이터를 저장하는 비용과 확장문제를 설명한다.",
+            "quote": "hundreds of petabytes of data",
+            "location": "Building a Distributed Filesystem for Scalable Research, Why?, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/distributed-filesystem-for-scalable-research/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "Blobby 기본 block은 data chunk 6개와 code chunk 3개로 구성된다.",
+            "quote": "6 data chunks and 3 code chunks",
+            "location": "Building a Distributed Filesystem for Scalable Research, Data Layout, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/distributed-filesystem-for-scalable-research/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "어느 3개 chunk 손실도 견딘다.",
+            "quote": "a loss of any 3 chunks",
+            "location": "Building a Distributed Filesystem for Scalable Research, Data Layout, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/distributed-filesystem-for-scalable-research/",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "분산학습은 한 loader의 정체가 전체 job을 멈출 수 있어 꼬리지연 관리가 중요하다.",
+            "quote": "very important to minimize tail latency",
+            "location": "Building a Distributed Filesystem for Scalable Research, Prober, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/distributed-filesystem-for-scalable-research/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-02-5",
+        "question": "저지연 주문경로를 FPGA로 옮길 때 속도 외에 무엇을 production gate로 둘까?",
+        "summary": "HRT는 FPGA가 여러 거래시스템·시장에 연결되므로 기능정확성뿐 아니라 risk check와 규칙 준수를 함께 검증한다. C++·Python reference를 다시 쓰지 않고 HDL simulator와 co-simulation하며 cocotb로 내부 signal을 관찰한다. 이는 검증환경 공개이며 주문전략·한도수치·P&L은 포함하지 않는다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "FPGA는 시장자료 처리와 주문판단을 빠르게 만들지만 많은 동작이 병렬로 일어나 timing 오류가 숨어들 수 있다. HRT는 장치가 의도한 기능을 내는지와 함께 회사의 risk check, 시장규칙과 규제를 따르는지까지 검증목표에 넣는다. 속도측정 전에 주문의 허용·거부 행동이 기준과 같아야 한다. <!-- F1 -->",
+          "검증코드를 HDL로 다시 만들면 software와 test가 서로 다른 해석을 가질 수 있다. HRT는 이미 거래시장과 상호작용하는 C++·Python 코드를 재사용하고 HDL simulator와 co-simulation한다. cocotb는 Python에서 내부 signal을 보고 coroutine으로 병렬 hardware 사건을 다루며 simulator가 바뀌어도 test를 옮길 수 있게 한다. <!-- F2 F3 F4 -->",
+          "이 구조는 production software를 golden reference로 삼을 수 있지만 reference 자체의 결함까지 잡아주지는 않는다. 정상사건뿐 아니라 burst, 순서변경, packet loss와 clock 경계에서 property와 risk invariant를 따로 검사해야 한다. 공개 글은 검증 방법을 보여줄 뿐 HRT의 실제 한도나 사고율, 수익효과는 말하지 않는다. <!-- F1 F2 F3 F4 -->"
+        ],
+        "idea": "국채선물·현물 feed와 주문응답을 software golden model과 FPGA candidate에 동일하게 재생한다. 정상장·burst·packet loss·clock skew에서 출력일치율, risk reject 누락, 순서오류, 꼬리지연과 false halt를 비교한다.",
+        "caveat": "2021년 HRT 공식 기술 글로 최신성보다 hardware 검증의 기술적 가치 때문에 선정했다. 구체 주문전략·위험한도·실거래 장애율과 P&L은 공개되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "HRT FPGA 검증은 회사의 위험검사와 시장규칙 준수를 포함한다.",
+            "quote": "abides by HRT’s risk checks",
+            "location": "How We Verify Custom Hardware, Environment Goals, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/verify-custom-hardware/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "기존 C++·Python 거래코드를 검증에 재사용하는 것을 목표로 한다.",
+            "quote": "reuse code whenever possible",
+            "location": "How We Verify Custom Hardware, Environment Goals, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/verify-custom-hardware/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "HDL simulator와 외부 언어를 연결하는 co-simulation을 사용한다.",
+            "quote": "we use co-simulation",
+            "location": "How We Verify Custom Hardware, Different Approaches, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/verify-custom-hardware/",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "cocotb 기반 test는 simulator가 달라져도 이식할 수 있다.",
+            "quote": "tests are portable",
+            "location": "How We Verify Custom Hardware, Tools We Use, accessed 2026-11-02",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/verify-custom-hardware/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-03": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "예측력은 사건·제약·데이터 계보를 만날 때 비로소 거래가 된다",
+    "intro": "오늘 다섯 자료는 좋은 모델의 범위를 서로 다른 각도에서 묻는다. 전환사채와 초장기금리는 목표와 정보집합을 정확히 정해야 하고, 국채발행은 딜러 제약을 거쳐 가격에 닿는다. Man Group과 XTX는 그 분석을 반복 가능한 workflow와 데이터계보로 생산하는 조건을 보여준다.",
+    "closing": "공통된 결론은 복잡성을 늘리는 것보다 누락된 상태와 실제 제약을 먼저 드러내야 한다는 점이다. 조항사건, 거시 빈티지, 재고·VaR, 도구권한과 immutable data가 연결될 때만 표본 밖 성능이 production의 의사결정으로 이어질 수 있다.",
+    "headings": [
+      "Cross-Bond Panel Learning for Next-Day Price Forecasting of Chinese Convertible Bonds: A Reality Check",
+      "Ultimate Forward Rate Prediction and its Application to Bond Yield Forecasting: A Machine Learning Perspective",
+      "Treasury Issuance and Dealer Balance Sheets",
+      "Man Group teams up with Anthropic to put AI at the centre of investing",
+      "TernFS — an exabyte scale, multi-region distributed filesystem"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-03-1",
+        "question": "여러 전환사채를 한 신경망에 묶으면 다음 날 가격을 random walk보다 잘 맞힐까?",
+        "summary": "중국 전환사채 100종목, 73,806개 관측치를 엄격히 시간분리한 결과, 29,514개 holdout에서 random walk RMSE 2.3577위안이 두 MLP보다 낮았다. 신경망 초과오차의 74.4%가 조항에 민감한 다섯 종목에 집중돼, pooling보다 계약사건과 기초주가 상태의 누락이 더 결정적이었다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "여러 종목을 함께 학습하면 표본이 늘어 개별 전환사채의 과적합을 줄일 수 있다. 연구진은 중국 A주 전환사채 100종목의 73,806개 일별 관측치로 다음 날 가격변화를 예측했다. 시간경계를 purge하고 fold별 전처리와 날짜 cluster HAC를 써서 같은 날의 공통 충격을 독립 표본처럼 세지 않았다. <!-- F1 -->",
+          "어려운 비교대상은 전날 가격을 그대로 쓰는 random walk다. 29,514개 holdout에서 이 기준의 RMSE는 2.3577위안이었다. 소형과 대형 MLP ensemble은 각각 이보다 조금 나빴고, block bootstrap도 개선을 확인하지 못했다. 가격수준을 직접 학습했을 때보다 변화분을 목표로 삼았을 때 낫지만, persistence를 넘는 신호는 남지 않았다. <!-- F2 -->",
+          "실패는 고르게 분포하지 않았다. 조기상환·전환가 같은 조항과 급격한 투기상태에 민감한 다섯 종목이 신경망 초과 제곱오차의 74.4%를 만들었다. 따라서 전체 RMSE를 낮추기 전에 기초주가와 조항 trigger를 상태변수로 만들고, jump regime의 loss를 별도로 제한하는 편이 실제 hedge와 위험관리에 더 중요하다. <!-- F3 -->"
+        ],
+        "idea": "국내 전환사채의 종가·기초주가·전환가·리픽싱·조기상환·콜 공시를 날짜별 상태로 정렬한다. random walk, 종목별 선형모형과 pooled MLP를 walk-forward로 비교해 전체 RMSE, 조항사건 전후 오차와 비용차감 hedge 결과를 평가한다.",
+        "caveat": "중국 거래소 전환사채와 Wind 표본의 연구결과다. 실제 거래비용·헤지 P&L은 검증하지 않았고, 주가정보와 계약사건을 명시적으로 포함하지 않은 모형의 실패를 보여준다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "연구는 중국 A주 전환사채 100종목의 일별 관측치 73,806개를 사용했다.",
+            "quote": "73,806 observations across 100 A-share convertible bonds",
+            "location": "Cross-Bond Panel Learning, Abstract and Section 4.1, arXiv v1, accessed 2026-11-03",
+            "url": "https://arxiv.org/html/2610.33453v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "29,514개 holdout에서 random walk RMSE는 2.3577위안이었다.",
+            "quote": "29,514-observation holdout, the random walk achieves an RMSE of 2.3577 CNY",
+            "location": "Cross-Bond Panel Learning, Abstract, arXiv v1, accessed 2026-11-03",
+            "url": "https://arxiv.org/html/2610.33453v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "변동성과 조항민감도가 높은 다섯 채권이 초과 제곱오차의 74.4%를 차지했다.",
+            "quote": "account for 74.4%",
+            "location": "Cross-Bond Panel Learning, Abstract and Table 8, arXiv v1, accessed 2026-11-03",
+            "url": "https://arxiv.org/html/2610.33453v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-03-2",
+        "question": "초장기 금리의 다음 달 변화를 예측할 때 거시변수와 신경망은 무엇을 더하는가?",
+        "summary": "중국 zero-coupon 국채의 2009~2024년 월별 곡선과 13개 범주의 거시변수 105개를 사용했다. 거시변수를 넣은 Yield-Macro-Net은 UFR과 초장기 금리변화 목표 모두 random walk 대비 표본 밖 결정계수가 15%를 넘었지만, 더 많은 층과 node가 항상 낫지는 않았다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "장기수렴금리인 UFR은 초장기 국채가 부족하거나 곡선 끝이 불안정할 때 장기 현금흐름을 평가하는 기준이 된다. 연구는 중국 zero-coupon 국채의 2009년 말부터 2024년 말까지 월별 곡선을 이용해 UFR과 초장기 금리의 다음 달 변화량을 예측했다. level이 아닌 변화량을 목표로 해 지속성만 따라가는 착시를 줄였다. <!-- F1 -->",
+          "정보집합은 금리곡선과 13개 범주의 거시변수 105개다. 선형 정규화, tree와 여러 신경망을 random walk에 비교했으며, 거시변수를 넣은 세 층 Yield-Macro-Net은 모든 목표에서 표본 밖 결정계수가 15%를 넘었다. 반면 층과 node가 많아질수록 일관되게 좋아지지는 않아 architecture보다 regularization과 정보선택이 중요했다. <!-- F2 F3 -->",
+          "SHAP에서는 물가지수·금리·통화신용 범주의 기여가 컸다. 그러나 월별 거시자료는 발표지연과 수정이 있으므로 최신 확정치를 과거시점에 넣으면 성능이 과장된다. 한국 적용에서는 실제 당시 이용할 수 있었던 빈티지로 재구성하고, 예측오차뿐 아니라 초장기채 duration hedge와 curve stress의 안정성을 함께 봐야 한다. <!-- F2 F3 -->"
+        ],
+        "idea": "국고채 zero curve와 ECOS 거시지표를 월별 빈티지로 저장하고 20·30·50년 금리 및 UFR 변화량을 예측한다. random walk·Ridge·작은 MLP를 expanding window에서 비교해 표본 밖 결정계수, Clark-West 검정과 DV01 hedge 오차를 평가한다.",
+        "caveat": "중국 국채 월별 자료와 여러 UFR 추정법에 조건부인 연구다. 한국시장 전이성과 실거래비용·포트폴리오 성과는 검증되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "중국 zero-coupon 국채 월별 자료는 2009년 말부터 2024년 말까지다.",
+            "quote": "spanning from December 31, 2009, to December 31, 2024",
+            "location": "Ultimate Forward Rate Prediction, Section 3.1, arXiv v1, accessed 2026-11-03",
+            "url": "https://arxiv.org/html/2601.00011v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "거시 입력은 13개 범주의 변수 105개로 구성됐다.",
+            "quote": "105 variables from 13 categories",
+            "location": "Ultimate Forward Rate Prediction, Section 3.2, arXiv v1, accessed 2026-11-03",
+            "url": "https://arxiv.org/html/2601.00011v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "3층 Yield-Macro-Net은 모든 예측에서 표본 밖 결정계수 15%를 넘었다.",
+            "quote": "values over 15% in all predictions",
+            "location": "Ultimate Forward Rate Prediction, Table 4 and Section 4.2.3, arXiv v1, accessed 2026-11-03",
+            "url": "https://arxiv.org/html/2601.00011v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-03-3",
+        "question": "대규모 국채발행은 딜러의 재고와 위험한도를 얼마나 오래 점유하는가?",
+        "summary": "연준은 일별 규제자료와 TRACE를 분석했다. coupon 발행 때 딜러 balance sheet는 합계 약 21센트 늘었지만 auction 재고는 3~5일 안에 거의 소진됐다. 발행액이 $100 billion 늘 때 같은 날 평균 VaR 사용률은 2.5%포인트 높아져 공급충격이 내부 위험한도와 연결됐다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "국채발행이 늘면 최종투자자가 바로 흡수하지 못한 물량과 자금조달이 딜러를 통과한다. 연준은 여러 일별 규제자료, dealer report와 Treasury TRACE를 결합했다. coupon 국채가 발행될 때 딜러의 position·repo·reverse repo를 합친 balance sheet가 약 21센트 늘어나는 평균관계를 추정했다. <!-- F1 -->",
+          "재고는 오래 쌓이지 않았다. 딜러들은 auction 전 when-issued 거래로 대부분을 미리 팔고, 배정받은 물량도 auction 뒤 3~5일 안에 거의 모두 처분했다. 다만 reverse repo 증가는 그 주에도 남아 고객이 보유한 신규채권의 자금조달 부담이 outright inventory보다 길게 지속될 수 있었다. <!-- F2 -->",
+          "내부 VaR도 공급을 흡수하는 경계를 만든다. 발행액이 $100 billion 늘 때 같은 날 평균 VaR 사용률은 2.5%포인트 높아졌고 MOVE를 통제한 계수는 유의했다. 이는 auction size를 가격입력 하나로 쓰기보다 딜러 재고, repo와 volatility state에 조건부로 해석해야 함을 뜻한다. <!-- F3 F4 -->"
+        ],
+        "idea": "국고채 입찰·납입·환매 일정에 PD별 낙찰, 장외체결, repo, 국채선물 basis와 MOVE 대용변수를 붙인다. auction 전후 재고 반감기, repo 잔류기간과 VaR 대용지표를 예측하고 시계열 분리해 평가한다.",
+        "caveat": "미국 대형 primary dealer의 평균 회귀관계이며 개별 auction의 인과효과가 아니다. 내부 VaR 표본구성과 한국 PD의 balance-sheet 제약은 다를 수 있다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "coupon 국채 발행 1달러당 딜러 balance sheet는 합계 약 21센트 늘었다.",
+            "quote": "increase by about 21 cents in total",
+            "location": "Treasury Issuance and Dealer Balance Sheets, Table 1 discussion, accessed 2026-11-03",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/treasury-issuance-and-dealer-balance-sheets-20261030.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "딜러는 auction 재고를 대체로 3~5일 이내에 거의 모두 매각했다.",
+            "quote": "within 3 to 5 days",
+            "location": "Treasury Issuance and Dealer Balance Sheets, Figure 3 discussion, accessed 2026-11-03",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/treasury-issuance-and-dealer-balance-sheets-20261030.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "회귀에서 발행증가 단위는 1,000억달러였다.",
+            "quote": "$100 billion increase in Treasury issuance",
+            "location": "Treasury Issuance and Dealer Balance Sheets, Table 3 discussion, accessed 2026-11-03",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/treasury-issuance-and-dealer-balance-sheets-20261030.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "그 증가는 당일 평균 VaR 사용률을 2.5%포인트 높였다.",
+            "quote": "2.5 percentage points",
+            "location": "Treasury Issuance and Dealer Balance Sheets, Table 3 discussion, accessed 2026-11-03",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/treasury-issuance-and-dealer-balance-sheets-20261030.html",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-03-4",
+        "question": "LLM을 투자결정에 연결할 때 raw data와 portfolio manager 사이의 경계는 어떻게 설계되는가?",
+        "summary": "Man Group은 운용자산 US$213.9bn의 자체 플랫폼에 Claude를 연결해 code execution, 자동 보고서와 agentic AI를 거쳐 투자팀이 더 넓은 security universe를 검토하도록 한다. AlphaGPT·Skills·Claude Code를 공개했지만 신호정확도와 alpha는 밝히지 않아 workflow 사실과 성과 추론을 구분해야 한다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "Man Group은 운용자산 US$213.9bn의 투자회사로, Claude를 자체 기술플랫폼과 연결한다고 발표했다. 목표는 raw dataset과 투자결정 사이에서 코드를 실행하고 결과를 요약·합성해 portfolio team에 전달하는 것이다. LLM을 독립 trader로 두기보다 분석도구와 사람의 판단 사이에 배치한 구조다. <!-- F1 F2 -->",
+          "예시 workflow는 재무위험모형, 비정형 communication과 textual information을 자동 보고서와 agentic AI로 처리해 분석 가능한 security universe를 넓힌다. 회사는 이미 AlphaGPT라는 내부 아이디어 생성도구를 만들었고, Skills로 workflow를 자연어에 기술하며 Claude Code로 개발작업을 보조한다고 밝혔다. <!-- F3 F4 -->",
+          "공개자료에는 label, 모델평가, 사람의 override 규칙과 실제 alpha가 없다. 따라서 확인 가능한 것은 데이터 접근부터 보고서 생성까지의 운영구조이고 수익효과는 회사의 목표다. 채권데스크에서는 원문 인용, 계산 code, 데이터 snapshot, analyst 승인과 주문권한을 분리해야 환각이나 잘못된 tool call이 포지션으로 번지는 것을 막을 수 있다. <!-- F2 F3 F4 -->"
+        ],
+        "idea": "회사채 발행문서·등급보고서·실적·공시를 agent가 읽고 만기구조, covenant, leverage와 spread 입력을 구조화하게 한다. 수작업 analyst와 비교해 coverage, 숫자오류, 근거링크 정확도, 검토시간과 human override를 측정하고 주문권한은 분리한다.",
+        "caveat": "Man Group의 공식 파트너십 발표다. 실제 모델, 검증표본, alpha·P&L, 위험한도와 실패율은 공개되지 않았으며 회사의 계획과 자체평가를 독립 성과로 해석할 수 없다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "발표 당시 Man Group의 운용자산은 2,139억달러였다.",
+            "quote": "manages US$ 213.9bn",
+            "location": "Man Group Anthropic partnership announcement, opening, accessed 2026-11-03",
+            "url": "https://www.man.com/news-centre/man-group-anthropic-partnership",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "Claude는 raw dataset과 투자결정 사이에서 코드를 실행하는 용도로 설명됐다.",
+            "quote": "accessing data through code execution",
+            "location": "Man Group Anthropic partnership announcement, investment workflow, accessed 2026-11-03",
+            "url": "https://www.man.com/news-centre/man-group-anthropic-partnership",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "투자팀의 자료처리는 자동 보고서와 agentic AI를 포함한다.",
+            "quote": "automated reports and agentic AI",
+            "location": "Man Group Anthropic partnership announcement, investment workflow, accessed 2026-11-03",
+            "url": "https://www.man.com/news-centre/man-group-anthropic-partnership",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "회사는 AlphaGPT를 자체 alpha 아이디어 생성도구로 소개했다.",
+            "quote": "proprietary alpha idea generation tools, like AlphaGPT",
+            "location": "Man Group Anthropic partnership announcement, CTO quote, accessed 2026-11-03",
+            "url": "https://www.man.com/news-centre/man-group-anthropic-partnership",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-03-5",
+        "question": "수만 종목의 가격예측을 반복하는 ML 연구에서 저장계층은 어떤 production 제약을 푸는가?",
+        "summary": "XTX는 50,000개가 넘는 금융상품 가격예측을 위해 TernFS를 만들었다. 목표범위는 수십 exabyte·수조 file·수백만 동시 client이고, 실제 배포본은 30,000개 disk에 500PB 이상을 저장했다. 모든 ML workflow가 이를 사용하지만 예측정확도나 P&L 개선치는 공개하지 않았다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "XTX는 50,000개가 넘는 금융상품의 가격예측을 거래에 사용하는 알고리즘 회사라고 설명한다. 모델이 늘면서 raw market data부터 GPU job 사이의 단기 random-access file까지 같은 연구계층에서 빠르게 읽어야 했다. TernFS는 이 병목을 외부 storage 제품에 맞추기보다 거래연구의 workload에 맞춰 설계한 시스템이다. <!-- F1 -->",
+          "설계목표는 수십 exabyte, 수조 개 file과 수백만 동시 client다. 실제 배포는 30,000개 disk에 500PB 이상을 저장했고 여러 data center에 걸쳐 있었다. metadata shard, cross-directory coordinator, block service와 registry를 분리해 단일 장애점을 피하고 snapshot과 중복저장을 제공한다. <!-- F2 F3 -->",
+          "file을 완성한 뒤 directory에 연결하는 immutable 구조는 crash 중간 산출물이 정상 dataset으로 보이는 위험을 줄인다. 반면 작은 file과 제자리 수정에는 맞지 않는다. 채권 연구에서는 저장규모 자체보다 dataset hash와 snapshot을 backtest·model registry에 연결해 같은 입력이 같은 결과를 내는지 검증하는 것이 P&L 추론보다 먼저다. <!-- F2 F3 -->"
+        ],
+        "idea": "국고채·회사채·IRS·선물 tick 원본을 immutable object와 날짜별 feature snapshot으로 저장하고 dataset hash를 backtest와 model registry에 연결한다. 재실행 일치율, GPU loader 꼬리지연, 복구시간, PB당 비용과 장애 중 손실시간을 비교한다.",
+        "caveat": "XTX의 공식 기술 글과 공개 source code 설명이다. 저장용량·구조는 확인되지만 모델정확도, 연구회전 개선률, 주문 latency와 전략 P&L은 공개되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "XTX는 5만 개가 넘는 금융상품에 가격예측을 만든다고 설명한다.",
+            "quote": "price forecasts for over 50,000 financial instruments worldwide",
+            "location": "TernFS, introduction, accessed 2026-11-03",
+            "url": "https://about.xtxmarkets.com/tech/2025-ternfs/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "TernFS의 설계범위는 수십 exabyte, 수조 file과 수백만 동시 client다.",
+            "quote": "scale up to tens of exabytes, trillions of files, millions of concurrent clients",
+            "location": "TernFS, design goals, accessed 2026-11-03",
+            "url": "https://about.xtxmarkets.com/tech/2025-ternfs/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "2025년 9월 배포는 3만 disk에 500PB 이상을 저장했다.",
+            "quote": "500PB across 30,000 disks",
+            "location": "TernFS, deployment scale as of September 2025, accessed 2026-11-03",
+            "url": "https://about.xtxmarkets.com/tech/2025-ternfs/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-04": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "채권 AI의 성패는 예측모형보다 정보시점과 전체 거래경로에서 갈린다",
+    "intro": "오늘 자료는 채권 AI가 실제 의사결정으로 이어지는 조건을 층별로 보여준다. 실시간 거시빈티지와 LLM 분류는 입력을 만들고, Tradeweb은 그 입력을 가격·자동집행·TCA로 잇는다. Jane Street와 Optiver는 복잡한 모델을 해석하고 데이터 경로의 지연을 찾아야 production 결과를 믿을 수 있음을 드러낸다.",
+    "closing": "다섯 자료를 관통하는 질문은 모델이 무엇을 맞혔는지가 아니라 그 예측이 당시 이용 가능했던 정보로 만들어져 설명 가능하고 비용·지연을 거쳐 실행됐는지다. 한국 데스크의 첫 실험도 새 architecture보다 vintage, benchmark, trace와 override 기록을 하나의 감사 가능한 경로로 묶는 데서 시작해야 한다.",
+    "headings": [
+      "Real-Time Macro Information and Bond Return Predictability: A Weighted Group Deep Learning Approach",
+      "AI adoption in Europe",
+      "Tradeweb Enhances Ai-Price, Advancing Corporate Bond Pricing",
+      "Can you reverse engineer our neural network?",
+      "When Speed and Scale Collide"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-04-1",
+        "question": "실시간 거시빈티지와 뉴스 주제를 그룹화하면 미국 국채 초과수익을 표본 밖에서 예측할 수 있는가?",
+        "summary": "125개 월별 거시변수와 180개 뉴스 주제 관심도를 경제범주별로 압축한 WGNN은 연간 중첩 국채 초과수익에서 전체 표본 밖 결정계수 7%를 넘었다. 그러나 월간 비중첩 수익의 증거는 약했고, leverage와 financing cost를 적용하면 특히 단기채의 경제적 이익이 크게 줄었다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "채권수익률 예측은 나중에 수정된 거시통계를 과거 투자자가 알았던 것처럼 넣으면 쉽게 과장된다. 이 연구는 실제 발표 당시의 125개 월별 거시변수와 180개 뉴스 주제 관심도를 사용했다. 생산·고용·주택·물가와 뉴스의 경제·정치 범주를 미리 정해, 상관이 높은 변수를 그룹 내부에서 압축했다. <!-- F1 F2 -->",
+          "Weighted group neural network는 여러 만기의 수익을 함께 학습하되 변동성으로 loss를 정규화한다. 장기채의 큰 변동이 학습을 지배하지 않게 하고, 같은 경제그룹이 만기별 예측에 얼마나 기여하는지 비교한다. 연간 보유기간이 겹치는 수익에서는 전체 표본 밖 결정계수가 7%를 넘었지만 월간 비중첩 수익에서는 증거가 약했다. <!-- F3 -->",
+          "중첩 수익의 통계적 적합도를 곧바로 거래성과로 읽을 수 없다. 현실적인 leverage cap과 financing cost를 넣자 portfolio gain은 크게 줄었고 단기만기에서 감소가 더 컸다. 한국시장 검증도 수정 전 빈티지, 비중첩 target, repo 비용과 turnover를 함께 고정해야 architecture가 아니라 실제 정보우위를 측정할 수 있다. <!-- F4 -->"
+        ],
+        "idea": "ECOS 발표 당시 빈티지, 통화정책·성장·물가 뉴스 주제와 국고채 2·3·5·10년 초과수익을 월별로 정렬한다. Ridge·PCA·일반 신경망과 WGNN을 expanding window에서 비교해 비중첩·중첩 표본 밖 결정계수, turnover, leverage cap과 repo 비용 차감 certainty-equivalent를 평가한다.",
+        "caveat": "미국 국채의 월별 자료와 특정 뉴스 topic panel에 대한 결과다. 중첩수익의 높은 적합도는 관측치 의존성을 포함하며, 비용과 제약을 넣은 실거래 우위는 제한적이었다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "연구는 당시 이용 가능한 125개 월별 거시시계열의 균형패널을 구성했다.",
+            "quote": "balanced panel of 125 monthly macroeconomic time series",
+            "location": "Journal of Financial Econometrics, Data section, published 2026-09-24, accessed 2026-11-04",
+            "url": "https://academic.oup.com/jfec/article/24/5/nbag023/8833937",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "뉴스 입력은 180개 월별 주제 관심도였다.",
+            "quote": "180 monthly news topic attention measures",
+            "location": "Journal of Financial Econometrics, Data section, published 2026-09-24, accessed 2026-11-04",
+            "url": "https://academic.oup.com/jfec/article/24/5/nbag023/8833937",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "중첩 초과수익에서 WGNN의 전체 표본 밖 결정계수는 7%를 넘었다.",
+            "quote": "exceeding 7%",
+            "location": "Journal of Financial Econometrics, Abstract, published 2026-09-24, accessed 2026-11-04",
+            "url": "https://academic.oup.com/jfec/article/24/5/nbag023/8833937",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "현실적인 레버리지와 조달비용을 넣자 포트폴리오 이익이 크게 줄었다.",
+            "quote": "gains ... shrink sharply",
+            "location": "Journal of Financial Econometrics, Abstract and economic evaluation, published 2026-09-24, accessed 2026-11-04",
+            "url": "https://academic.oup.com/jfec/article/24/5/nbag023/8833937",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-04-2",
+        "question": "Earnings call에서 측정한 AI 익스포저는 유럽 회사채 조달비용과 어떤 관계를 보이는가?",
+        "summary": "ECB는 earnings call의 AI 언급을 LLM으로 분류하고 신용위험·레버리지·수익성·규모·채권특성과 채권 고정효과를 통제했다. 잔존만기 1~30년, 발행액 €1mn 초과 표본에서 AI 익스포저는 약 5bp 낮은 OAS와 연관됐지만 이는 관측관계이며 인과효과가 아니다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "AI를 말하는 기업이 실제로 더 싸게 장기자금을 빌리는지 보려면 단순한 업종평균을 넘어서야 한다. ECB는 earnings call 문맥을 LLM으로 분류해 기업별 AI 익스포저를 만들고, 유로 회사채의 option-adjusted spread와 연결했다. 표본은 잔존만기 1~30년이며 발행액 €1mn을 넘는 채권으로 제한했다. <!-- F2 F3 -->",
+          "Expected Default Frequency, leverage, profitability, size, 채권특성과 채권 고정효과를 통제한 추정에서 AI 익스포저는 약 5bp 낮은 OAS와 연관됐다. AI 노출기업은 장기만기 채권 비중도 더 컸다. 분석의 최신 관측치는 2026년 상반기 말이므로 발표시점의 시장단면을 설명한다. <!-- F1 F4 -->",
+          "이 결과는 LLM이 찾아낸 AI 언급이 신용비용의 원인임을 뜻하지 않는다. 성장기대, 투자계획과 기업선택이 함께 움직일 수 있고 earnings call 언급은 실제 생산성보다 경영진의 narrative를 반영할 수도 있다. 국내 복제에서는 human review로 분류정확도를 먼저 확인하고 동일 업종·등급·만기의 잔차에서 신호가 남는지 봐야 한다. <!-- F1 F2 F3 F4 -->"
+        ],
+        "idea": "국내 회사채 발행사의 실적발표·사업보고서에서 AI 언급을 혁신, 비용절감, 데이터센터 투자와 단순 홍보로 분류한다. 동일 업종·등급·만기·발행규모를 맞춘 민평 대비 스프레드와 실제 거래 OAS를 비교해 human label 일치도와 다음 분기 spread change의 표본 밖 오차를 평가한다.",
+        "caveat": "ECB의 기업·채권 단면에서 확인한 조건부 상관이다. LLM 분류와 spread 관계는 AI 투자의 인과효과나 미래 초과수익을 입증하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "통제변수 이후 AI 익스포저는 약 5bp 낮은 회사채 스프레드와 연관됐다.",
+            "quote": "around 5 basis points tighter spreads",
+            "location": "ECB, AI adoption in Europe, Chart 25 discussion, 2026-10-30, accessed 2026-11-04",
+            "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261030~08d9d540f0.en.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "채권 표본의 잔존만기는 1년부터 30년이었다.",
+            "quote": "1–30y residual maturity",
+            "location": "ECB, AI adoption in Europe, Chart 25 note, 2026-10-30, accessed 2026-11-04",
+            "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261030~08d9d540f0.en.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "표본은 발행액 100만유로 초과 채권을 사용했다.",
+            "quote": "issued amount above €1mn",
+            "location": "ECB, AI adoption in Europe, Chart 25 note, 2026-10-30, accessed 2026-11-04",
+            "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261030~08d9d540f0.en.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "채권분석의 최신 관측치는 2026년 2분기였다.",
+            "quote": "latest observations are for the second quarter of 2026",
+            "location": "ECB, AI adoption in Europe, Chart 25 note, 2026-10-30, accessed 2026-11-04",
+            "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261030~08d9d540f0.en.html",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-04-3",
+        "question": "전자거래소의 회사채 ML 가격은 어떻게 사전분석에서 자동집행과 사후 TCA까지 이어지는가?",
+        "summary": "Tradeweb은 public TRACE와 자체 institutional data를 결합해 미국 투자등급·하이일드 회사채의 실시간 bid·offer를 만든다. 같은 Ai-Price가 사전 비용·유동성, 실행 중 dealer response, AiEX 자동집행과 사후 TCA에 쓰이지만 정확도와 execution saving의 독립 수치는 공개하지 않았다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "거래가 뜸한 회사채는 최근 체결 하나만으로 현재 bid와 offer를 알기 어렵다. Tradeweb Ai-Price는 public TRACE와 거래소의 proprietary dataset을 결합해 투자등급·하이일드 채권의 intraday 양방향 가격을 만든다. 유럽 credit을 포함한 institutional activity도 실시간 시장상태를 반영하는 입력으로 설명됐다. <!-- F1 F3 -->",
+          "같은 추정치는 거래 전 비용과 유동성을 보는 데서 끝나지 않는다. 실행 중 dealer response와 market opportunity를 비교하고 AiEX 자동집행을 지원하며, 거래 뒤에는 TCA와 performance report의 기준이 된다. 가격모형, routing과 결과평가가 한 lifecycle에 놓이면 실제 fill과 markout이 다음 검증자료로 돌아온다. <!-- F2 -->",
+          "공개자료는 upgraded model과 더 나은 정확도를 말하지만 오차분포, 비교 benchmark와 실현 saving은 제시하지 않는다. proprietary RFQ flow도 외부에서 재현할 수 없다. 국내 실험은 공개데이터 모형을 기준으로 두고 자체 RFQ를 추가했을 때 MAE뿐 아니라 realized spread와 수동 override가 얼마나 달라지는지 분리해야 한다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "K-Bond·장외체결·민평·전자호가와 자체 RFQ 응답을 결합해 채권별 bid·offer 분포와 체결확률을 예측한다. 공개데이터 모형과 proprietary RFQ 추가모형을 비교해 MAE, quote coverage, realized spread, 5분 markout과 수동 override 비율을 측정한다.",
+        "caveat": "Tradeweb의 회사 공식 제품 발표다. 데이터 흐름과 적용단계는 확인되지만 모델구조, 표본 밖 오차와 고객별 execution improvement는 공개되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Ai-Price는 public TRACE와 Tradeweb 자체자료를 결합한다.",
+            "quote": "integrating public TRACE data with Tradeweb's proprietary datasets",
+            "location": "Tradeweb Ai-Price announcement, pricing inputs, 2026-09-22, accessed 2026-11-04",
+            "url": "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-enhances-ai-price-advancing-corporate-bond-pricing",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "Ai-Price는 거래 전·실행 중·거래 후 의사결정에 사용된다.",
+            "quote": "pre-trade ... at execution ... post-trade",
+            "location": "Tradeweb Ai-Price announcement, trading lifecycle paragraph, 2026-09-22, accessed 2026-11-04",
+            "url": "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-enhances-ai-price-advancing-corporate-bond-pricing",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "현재 적용범위는 미국 투자등급과 하이일드 회사채다.",
+            "quote": "investment-grade and high-yield corporate bonds",
+            "location": "Tradeweb Ai-Price announcement, availability, 2026-09-22, accessed 2026-11-04",
+            "url": "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-enhances-ai-price-advancing-corporate-bond-pricing",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-04-4",
+        "question": "복잡한 신경망 feature를 역공학하는 절차는 거래모델 검증에 무엇을 더하는가?",
+        "summary": "Jane Street는 complex model feature를 해석할 때 자사 연구에서도 마주치는 문제를 수제 신경망 퍼즐로 설명했다. 동일연산 node와 불필요한 ReLU를 대폭 접었으나, 구조가 특정 hash 함수임을 알아내기 전에는 solver가 풀지 못했다. 이는 설명도구와 domain hypothesis를 함께 써야 함을 보여준다. <!-- F1 F2 -->",
+        "parts": [
+          "신경망이 높은 정확도를 내도 어떤 계산을 배웠는지는 별도 문제다. Jane Street는 가중치가 모두 공개된 network를 주고 출력을 역공학하게 했다. 글은 복잡한 모델 feature를 해석할 때 회사 연구에서도 때때로 같은 상황을 마주친다고 밝히며 mechanistic interpretability를 실제 연구과제로 연결한다. <!-- F1 -->",
+          "풀이자는 마지막 층의 ReLU 조합이 특정 값과의 일치를 검사한다는 점에서 출발했다. 이후 graph에서 identity node를 합치고 항상 양수인 경로의 ReLU를 제거했다. 조사한 많은 층에서 node의 80%가 identity operation이었고, 이런 축약으로 solver가 다뤄야 할 graph를 크게 줄였다. <!-- F2 -->",
+          "축약만으로 solver는 끝내지 못했다. 반복 block이 특정 hash 함수 구조라는 domain hypothesis를 세운 뒤 내부 변수와 neuron을 대응시켜 해법에 도달했다. 거래모델에서도 attribution 하나로 설명이 끝나지 않으며 ablation, graph reduction과 regime counterfactual을 함께 써야 leakage나 shortcut을 찾을 수 있다. 공개 글은 퍼즐과 일반적 연구경험일 뿐 실제 전략 P&L 증거는 아니다. <!-- F1 F2 -->"
+        ],
+        "idea": "채권 spread·체결확률 신경망에서 상위 민감 feature와 반복 subgraph를 추출하고 feature ablation·integrated gradients·regime counterfactual을 비교한다. 단순 SHAP 대비 미래정보 누출 탐지율, 설명 안정성, pruned node 비율과 risk reviewer의 오류발견 시간을 평가한다.",
+        "caveat": "수제로 설계한 퍼즐 network의 역공학 사례다. Jane Street는 실제 연구에서 유사한 해석문제가 있다고만 밝혔으며 거래모델 구조·정확도·성과는 공개하지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Jane Street는 복잡한 모델 feature를 해석할 때 자사 연구에서도 이런 상황을 접한다고 설명했다.",
+            "quote": "a situation we sometimes find ourselves facing in our own research",
+            "location": "Jane Street Blog, introduction, 2026-02-24, accessed 2026-11-04",
+            "url": "https://blog.janestreet.com/can-you-reverse-engineer-our-neural-network/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "약 1,500개 층에서 node의 80%가 identity operation이었다.",
+            "quote": "80% of the nodes were just performing an identity operation",
+            "location": "Jane Street Blog, Reverse-engineering the program section, 2026-02-24, accessed 2026-11-04",
+            "url": "https://blog.janestreet.com/can-you-reverse-engineer-our-neural-network/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-04-5",
+        "question": "실시간 거래 데이터 시스템에서 모델 밖의 지연은 어디서 누적되고 어떻게 측정해야 하는가?",
+        "summary": "Optiver는 실시간 interactive system의 latency가 ingestion, query planning, execution, serialization, network와 rendering을 거쳐 누적된다고 설명한다. 작은 자료에서 편했던 client-side filtering과 반복계산은 규모가 커지면 병목이 되므로, 일의 위치·시점과 targeted subscription을 전체 pipeline 기준으로 설계해야 한다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "트레이딩 시스템의 속도는 모델 inference 한 구간의 benchmark로 끝나지 않는다. Optiver는 ingestion, query planning, execution, serialization, network transfer와 rendering의 지연이 누적된다고 설명한다. 각 service가 정상이어도 연결된 critical path가 길면 trader가 보는 가격과 risk state는 이미 오래될 수 있다. <!-- F1 -->",
+          "작은 데이터에서는 전체를 client memory로 가져와 filtering과 aggregation을 해도 빨라 보인다. 사용자와 view가 늘면 같은 interaction이 중복 query와 data movement를 만들고, 늦게 적용된 filter가 upstream work를 줄일 기회를 잃는다. targeted 또는 subscription-based delivery는 필요한 변화만 보내 이 전송량을 제한하는 선택지다. <!-- F3 -->",
+          "글의 결론은 특정 database가 아니라 일을 어디서, 언제, 얼마나 수행할지 결정하라는 것이다. 채권 desk에서는 ingest부터 feature, model, risk check와 UI까지 trace ID를 연결하고 장중 꼬리지연, stale quote와 bytes를 함께 봐야 한다. 회사는 내부 latency나 거래성과를 공개하지 않았으므로 production 원칙을 성과사실로 확대하면 안 된다. <!-- F2 -->"
+        ],
+        "idea": "국채선물·국고채·IRS dashboard에서 ingest부터 feature, model, risk check와 화면까지 trace ID를 잇는다. client filtering과 server precompute, polling과 subscription을 replay에서 비교해 p50·p99 latency, network bytes, stale quote 비율, CPU cost와 refresh 실패율을 평가한다.",
+        "caveat": "Optiver의 일반적인 실시간 데이터 아키텍처 설명이다. 내부시스템의 실제 수치, 모델 latency와 P&L 개선을 공개한 성과보고가 아니다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Optiver는 여러 계층에서 latency가 누적된다고 설명한다.",
+            "quote": "Latency is cumulative.",
+            "location": "Optiver, When Speed and Scale Collide, Scale section, 2026-02-10, accessed 2026-11-04",
+            "url": "https://www.optiver.com/insights/technology-blog/when-speed-and-scale-collide/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "설계의 핵심은 계산의 위치와 시점을 정하는 일이라고 설명한다.",
+            "quote": "where work should happen, when it should happen",
+            "location": "Optiver, When Speed and Scale Collide, conclusion, 2026-02-10, accessed 2026-11-04",
+            "url": "https://www.optiver.com/insights/technology-blog/when-speed-and-scale-collide/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "대규모 전송의 대안으로 targeted 또는 subscription 기반 전달을 언급한다.",
+            "quote": "targeted or subscription-based delivery",
+            "location": "Optiver, When Speed and Scale Collide, Scale section, 2026-02-10, accessed 2026-11-04",
+            "url": "https://www.optiver.com/insights/technology-blog/when-speed-and-scale-collide/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-05": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "채권 AI는 신호만큼 거래시각·공급충격·시장배관을 읽어야 한다",
+    "intro": "오늘 자료는 채권 AI의 입력이 가격과 뉴스에만 있지 않음을 보여준다. 지수 strike는 국채 주문을 특정 시각에 모으고, AI 투자용 채권발행은 duration 공급과 term premium을 바꾸며, repo의 netting과 haircut은 실행 가능한 포지션의 한도를 정한다. Optiver와 Man AHL은 이런 시장상태를 연구에서 production으로 옮길 때 계산그래프와 시험거래·중단 절차가 필요하다고 설명한다.",
+    "closing": "다섯 자료를 연결하면 모델의 목표는 다음 수익률 하나가 아니라 주문이 몰릴 시각, 흡수해야 할 신규 duration, 담보와 balance sheet가 허용하는 포지션을 함께 예측하는 일에 가깝다. 한국 데스크는 시장미시구조·발행·repo 상태를 동일한 데이터 버전으로 묶고, 그 위에서 신호의 OOS 성능과 실행·위험 제약을 동시에 통과시키는 승격 절차를 설계해야 한다.",
+    "headings": [
+      "Treasury Trading at the Close",
+      "Factors behind the rise in long-term sovereign bond yields",
+      "Gilt edged resilience: strengthening liquidity provision in the repo market",
+      "Research at scale: Orchestrating ML for systematic trading",
+      "An Introduction to Machine Learning"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-05-1",
+        "question": "고정수익 지수의 strike 시각은 미국 국채 거래가 몰리는 시간을 얼마나 바꾸는가?",
+        "summary": "뉴욕연은은 BrokerTec의 on-the-run 미국 국채 interdealer 거래로 지수 strike 전후의 거래집중을 추적했다. 달러채권지수 strike가 오후 세 시에서 네 시로 이동한 뒤 월말 네 시 전후 거래비중은 2021년 평균 11.6%에서 2025년 20.4%로 높아졌다. 가격산출 관행이 주문시점을 형성한 결과다. <!-- F1 F2 -->",
+        "parts": [
+          "미국 국채에는 거래소가 정한 단일 종가가 없는데도 왜 특정 시각에 주문이 몰릴까. 연구는 BrokerTec의 가장 최근 발행된 국채 note와 bond를 대상으로, 지수 strike 전후 열 분의 거래량 비중을 추적했다. 전체일과 월말을 나누고, Bloomberg의 달러채권지수 strike가 오후 세 시에서 네 시로 바뀐 전후를 비교했다. <!-- F1 -->",
+          "변경 뒤 집중은 새 strike로 이동했다. 월말 오후 네 시 주변 거래비중은 2021년 평균 11.6%에서 2025년 20.4%로 높아졌다. 단순한 일중 계절성보다 지수추종과 tracking-error 관리가 주문시점을 형성한다는 해석과 맞는다. <!-- F2 -->",
+          "실행모형에는 time-to-strike와 월말·리밸런싱 상태를 별도 feature로 넣을 가치가 있다. 다만 관측연구이므로 특정 execution algorithm의 인과적 절감효과나 실거래 P&L을 증명하지 않는다. 혼잡을 피하면 impact는 줄 수 있지만 benchmark 괴리는 커질 수 있어 implementation shortfall과 tracking error를 함께 평가해야 한다. <!-- F1 F2 -->"
+        ],
+        "idea": "국고채 현물·선물의 5분 거래량, bid-ask, 호가잔량과 지수·평가사 가격 산출시각을 정렬한다. 월말과 평일을 나눠 균등분할·거래량추종·혼잡회피 실행을 rolling OOS로 비교하고 implementation shortfall, tracking error와 가격회복을 평가한다.",
+        "caveat": "BrokerTec의 on-the-run 미국 국채 interdealer 거래에 관한 관측분석이다. 고객시장·off-the-run 채권과 특정 실행전략의 비용절감 또는 P&L은 검증하지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "분석대상은 BrokerTec에서 거래된 가장 최근 발행 미국 국채 note와 bond다.",
+            "quote": "most recently auctioned Treasury notes and bonds",
+            "location": "Liberty Street Economics, Empirical Approach and chart notes, 2026-09-22, accessed 2026-11-05",
+            "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "월말 오후 4시 전후 거래비중은 2021년 평균 11.6%에서 2025년 20.4%로 높아졌다.",
+            "quote": "from an average of 11.6 percent in 2021 to 20.4 percent in 2025",
+            "location": "Liberty Street Economics, Effects More Pronounced on the Last Day of the Month, 2026-09-22, accessed 2026-11-05",
+            "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-05-2",
+        "question": "AI 투자 붐은 어떤 경로로 장기 국채금리와 term premium에 들어오는가?",
+        "summary": "캐나다은행은 올해 장기금리 상승을 정책금리 기대와 term premium으로 분해했다. AI 인프라 투자가 수요와 금리기대를 높이는 한편, 기업의 AI 투자용 채권발행과 정부채 공급이 민간 balance-sheet 제약을 거쳐 term premium을 밀어 올렸을 가능성을 제시한다. 분해치는 인과추정이 아닌 model-dependent 지표다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "AI boom이 국채 데스크에 중요한 이유는 기술주 valuation에 그치지 않는다. 캐나다은행은 데이터센터·반도체·전력설비 투자가 총수요를 강화해 더 높은 정책금리 기대를 만들 수 있다고 본다. 이는 장기금리의 기대단기금리 성분으로 들어오는 경로다. <!-- F1 -->",
+          "두 번째 경로는 채권 공급이다. 기업이 AI 투자를 위해 더 많은 부채를 발행하고 정부도 장기채를 늘리면, 제한된 balance sheet를 가진 투자자는 추가 duration을 받아들이는 대가를 요구한다. 보고서는 이 수급이 최근 term premium 상승에 기여했을 가능성을 제시한다. <!-- F2 -->",
+          "국내 적용에서는 AI 관련 발행을 독립 shock으로 단정하면 안 된다. 같은 주의 국채 입찰, 에너지 가격과 정책기대가 함께 움직이기 때문이다. 보고서의 국가별 금리분해도 model-dependent하다고 명시돼 있으므로 여러 term-premium 모형에서 부호가 유지되는지와 out-of-sample 설명력을 확인해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국내 AI·데이터센터·전력망 회사채 발행액, 국고채 순발행, 기관 duration 수요와 에너지 가격을 주간 panel로 만든다. 발행 surprise를 여러 term-premium 추정치에 넣고 matched week 대비 만기별 국고채·swap spread 반응, 부호 안정성과 OOS 오차를 평가한다.",
+        "caveat": "캐나다은행 통화정책보고서의 정책분석이다. AI 관련 발행이 금리나 term premium을 움직인 인과계수는 제시하지 않으며 국가별 분해는 모형 선택에 의존한다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "AI 인프라 투자가 수요를 강화하고 더 높은 금리기대를 뒷받침했다고 분석했다.",
+            "quote": "rapid investment in infrastructure related to artificial intelligence (AI)",
+            "location": "Bank of Canada MPR, Markets expect higher policy interest rates, 2026-10-28, accessed 2026-11-05",
+            "url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-10-28/in-focus-2/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "기업들은 AI 투자 붐을 조달하려고 더 많은 채권을 발행하고 있다고 설명했다.",
+            "quote": "corporations are issuing more debt to fund the AI investment boom",
+            "location": "Bank of Canada MPR, Term premiums are rising for a variety of reasons, 2026-10-28, accessed 2026-11-05",
+            "url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-10-28/in-focus-2/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "국가별 금리분해 추정치는 모형 의존적이다.",
+            "quote": "model-dependent",
+            "location": "Bank of Canada MPR, endnote 1, 2026-10-28, accessed 2026-11-05",
+            "url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-10-28/in-focus-2/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-05-3",
+        "question": "gilt repo의 중앙청산과 haircut은 dealer 중개여력과 stress 유동성을 어떻게 바꾸는가?",
+        "summary": "영란은행은 hedge fund의 gilt repo 순차입이 최신 자료에서 £85 billion이라고 설명한다. Dash for Cash stress를 재구성한 연구에서는 포괄적 중앙청산이 dealer balance-sheet 노출을 40% 줄이는 결과가 나왔다. Bilateral haircut의 절반이 상시 영이라는 관측은 netting 효율과 margin 유동성을 함께 설계해야 함을 보여준다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "repo는 채권 position에 필요한 현금과 담보를 연결하므로 예측신호가 실제 보유량으로 바뀌는 관문이다. 영란은행은 globally active hedge fund가 gilt repo의 순현금 대여자에서 차입자로 바뀌었고, 최신 순차입이 £85 billion에 이르렀다고 설명한다. funding 조건이 나빠지면 포지션 축소가 dealer 중개한도를 압박할 수 있다. <!-- F1 -->",
+          "중앙청산의 이점은 상계다. 영란은행의 Dash for Cash counterfactual에서는 포괄적 청산이 dealer balance-sheet 노출을 40% 줄였다. 그러나 이는 실제 개편 뒤 관측성과가 아니며, 청산이 margin call을 집중시켜 stress 유동성 수요를 키울 가능성도 별도로 측정해야 한다. <!-- F2 -->",
+          "비청산 시장에서는 haircut의 절반이 상시 영으로 설정됐다는 관측도 제시한다. 낮은 haircut이 진정한 portfolio netting인지 경쟁압력인지에 따라 최소 haircut의 효과는 달라진다. 국내에서는 gross-to-net 절감만 보지 말고 금리와 담보가치 상관이 깨지는 stress에서 margin shortfall과 강제매각이 얼마나 늘어나는지 함께 비교해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국채 repo를 counterparty·만기·담보·haircut별로 재구성해 dealer gross와 net exposure를 산출한다. Bilateral, 확대 CCP, 최소 haircut 시나리오에서 balance-sheet 사용량, margin liquidity shortfall과 강제매각량을 비교하고 상관붕괴 stress에서 cross-margin 효과를 평가한다.",
+        "caveat": "영란은행의 공식 정책분석과 counterfactual 수치다. 중앙청산·최소 haircut 도입 뒤의 실현성과가 아니며, 공개자료는 기관별 position과 margin 임계값을 제공하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Hedge fund의 gilt repo 순차입은 최신 자료에서 850억 파운드였다.",
+            "quote": "net borrowing position standing at £85 billion",
+            "location": "Bank of England Bank Insights, Chart 2 discussion, 2026-07-17, accessed 2026-11-05",
+            "url": "https://www.bankofengland.co.uk/bank-insights/2026/gilt-edged-resilience-strengthening-liquidity-provision-in-the-repo-market",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "Dash for Cash counterfactual에서 포괄적 중앙청산은 영국 dealer의 balance-sheet 노출을 40% 줄였다.",
+            "quote": "reducing exposures on UK dealers’ balance sheets by 40%",
+            "location": "Bank of England Bank Insights, Challenge 1, 2026-07-17, accessed 2026-11-05",
+            "url": "https://www.bankofengland.co.uk/bank-insights/2026/gilt-edged-resilience-strengthening-liquidity-provision-in-the-repo-market",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "Bilateral gilt repo haircut의 절반은 일상적으로 0에 설정됐다.",
+            "quote": "Half of all haircuts are routinely set at zero",
+            "location": "Bank of England Bank Insights, Challenge 2, 2026-07-17, accessed 2026-11-05",
+            "url": "https://www.bankofengland.co.uk/bank-insights/2026/gilt-edged-resilience-strengthening-liquidity-provision-in-the-repo-market",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-05-4",
+        "question": "수천 상품의 ML 연구를 빠르고 재현 가능하게 돌리려면 계산그래프를 어떻게 배치해야 하는가?",
+        "summary": "Optiver는 연구플랫폼의 목표를 아이디어에서 검증결과까지의 반복시간 단축으로 둔다. 상품·기간을 늘리면 feature 생성이 100,000개가 넘는 job으로 확장되므로, GraphRunner가 계산그래프 node를 데이터 위치에 맞춰 on-prem·cloud·local 실행환경으로 보내고 재현성과 추적성을 유지한다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "좋은 모델도 연구완료까지 너무 오래 걸리면 시장이 바뀐 뒤에야 production에 도착한다. Optiver는 연구플랫폼의 우선목표를 아이디어에서 validated result까지의 loop 단축으로 둔다. 비용·용량·기능과 correctness는 이 반복시간을 줄이되 결과를 다시 만들 수 있게 하는 조건으로 설명한다. <!-- F1 -->",
+          "Feature 생성, 학습과 simulation의 선형 pipeline은 상품과 날짜를 펼치는 순간 거대한 DAG가 된다. 글의 예시는 feature job이 100,000개를 넘는 수준으로 커져 수작업 배치가 불가능해지는 과정을 보여준다. Optiver는 GraphRunner가 runnable node를 추적하고 on-prem scheduler, cloud scheduler 또는 local pool로 개별 전송하게 했다. <!-- F2 -->",
+          "배치원칙은 데이터를 매번 옮기기보다 workload를 데이터로 보내는 것이다. 공통 compute interface와 data catalog가 환경차이를 감추고, researcher code에 cloud 분기를 넣지 않게 한다. 이 구조는 research turnaround와 재현성을 위한 회사 설명이며 전략별 성과증거가 아니므로 국내 복제에서는 cost·재현실패·승격시간을 따로 측정해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국채선물·현물·IRS의 feature→학습→replay simulation을 DAG로 기록하고 dataset·code·parameter hash를 node마다 남긴다. 단일 scheduler와 node-level placement를 비교해 wall-clock turnaround, compute cost, cache hit, 재현실패율과 production 승격시간을 평가한다.",
+        "caveat": "Optiver의 공식 기술 설명이다. 공개된 것은 platform architecture와 예시 workload이며 전략별 연구속도 개선치, 모델성능과 P&L은 제공되지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "연구플랫폼의 최우선 목표는 아이디어에서 검증결과까지의 loop를 줄이는 것이다.",
+            "quote": "shorten the loop from idea to validated result",
+            "location": "Optiver, Research at scale, What a Research Platform Must Optimize, 2025-12-18, accessed 2026-11-05",
+            "url": "https://www.optiver.com/insights/technology-blog/research-at-scale/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "확장된 예시는 10만개가 넘는 feature generation job을 만든다.",
+            "quote": "100,000+ feature generation jobs",
+            "location": "Optiver, Research at scale, When Pipelines Scale Up, 2025-12-18, accessed 2026-11-05",
+            "url": "https://www.optiver.com/insights/technology-blog/research-at-scale/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "데이터를 옮기기보다 workload를 데이터 위치로 보내는 원칙을 쓴다.",
+            "quote": "move the workload to the data",
+            "location": "Optiver, Research at scale, Addressing Compute Capacity, 2025-12-18, accessed 2026-11-05",
+            "url": "https://www.optiver.com/insights/technology-blog/research-at-scale/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-05-5",
+        "question": "ML 전략을 실제 자본에 배포할 때 Man AHL은 어떤 연구·실행·중단 고리를 공개했는가?",
+        "summary": "Man AHL은 ML을 일중·일간 전략, NLP, execution과 smart routing에 적용한다고 설명한다. 빠른 모델의 보유기간은 장중부터 수일이며 신규 연구는 client capital 없는 test-trading을 거친다. 장기 위험조정성과와 분산효과가 약해지면 배분을 줄이고 구조가 깨진 시장에서는 모델을 중단한다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "ML 예측을 client portfolio에 넣으려면 연구점수에서 주문까지 이어지는 gate가 필요하다. Man AHL은 ML을 faster systematic strategy, NLP, trade execution과 smart order-routing에 사용한다고 설명한다. 단순모형보다 추가 예측가치가 있을 때만 복잡한 모형을 쓰고 비정상성과 crowding·capacity·거래비용을 함께 묻는다. <!-- F1 -->",
+          "공개 설명에서 빠른 ML 전략의 보유기간은 장중부터 수일이다. 더 짧은 신호는 client-scale fund의 alpha로 포착하기 어렵지만 주문집행에서는 단기 주문장 예측으로 front-load 또는 back-load를 결정해 비용을 줄일 여지가 있다고 본다. 전략 prediction과 execution optimization의 시간축을 구분한 대목이다. <!-- F2 -->",
+          "신규 연구는 client capital을 위험에 두지 않는 test-trading을 거친다. 장기 위험조정성과와 다른 모델과의 상관이 allocation을 정하고, 지속적인 부진이나 분산효과 약화는 비중축소로 이어진다. 시장의 구조적 가정이 깨지면 해당 시장에서 모델을 끈다. 이는 회사 인터뷰이며 구체적 임계값과 P&L은 공개하지 않았다. <!-- F3 -->"
+        ],
+        "idea": "채권 ML 후보마다 단순 baseline, 비용차감 OOS 성과, capacity와 기존 book 상관을 승인표에 기록한다. shadow와 제한된 test-trading을 분리하고 allocation 감소, 시장별 off 조건과 human override를 사전에 정의해 실행비용·최대 DV01·분산기여를 평가한다.",
+        "caveat": "2019년 Man AHL 공식 인터뷰로 최신성보다 process 공개의 기술적 가치 때문에 선정했다. 전략별 성과, 배분함수, 중단 임계값과 실시간 kill switch는 외부 검증할 수 없다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Man AHL은 ML을 거래집행과 smart order-routing에 폭넓게 사용한다고 설명했다.",
+            "quote": "trade execution and smart order-routing",
+            "location": "Man AHL, An Introduction to Machine Learning, introduction, 2019-12-12, accessed 2026-11-05",
+            "url": "https://www.man.com/insights/intro-machine-learning",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "빠른 ML 전략의 보유기간은 장중부터 수일까지라고 설명했다.",
+            "quote": "holding periods extending from intra-day out to multiple days",
+            "location": "Man AHL, best investment time horizon section, 2019-12-12, accessed 2026-11-05",
+            "url": "https://www.man.com/insights/intro-machine-learning",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "최신 연구아이디어는 client capital을 위험에 두지 않는 시험거래를 거친다고 설명했다.",
+            "quote": "test-trading program ... without risking client capital",
+            "location": "Man AHL, good quant manager section, 2019-12-12, accessed 2026-11-05",
+            "url": "https://www.man.com/insights/intro-machine-learning",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-10": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "채권 AI의 경쟁력은 신호·자금조달·검증 workflow를 함께 통제하는 데 있다",
+    "intro": "오늘 자료는 채권 AI가 하나의 예측문제로 끝나지 않는다는 점을 보여준다. 미국 국채와 MBS의 실행 자동화에는 동조행동을 막는 통제가 필요하고, 중앙은행 언어와 AI 설비투자 금융은 curve와 credit를 새 방식으로 연결한다. Citadel과 Man Group의 공개자료는 운영 대사와 가설 검증까지 agent가 들어오더라도 최종 판단과 동일한 research gate가 남아야 함을 보여준다.",
+    "closing": "다섯 자료를 연결하면 한국 채권 데스크의 우선순위도 분명해진다. 텍스트와 미시구조 모델의 OOS 정확도만 겨루기 전에 발행·약정 네트워크, 데이터 lineage, 다중검정, drift와 human override를 같은 승인체계에 넣어야 한다. 그래야 빠른 연구가 통제 가능한 실행으로 이어지고, 공개자료가 말하지 않는 P&L을 섣불리 가정하지 않을 수 있다.",
+    "headings": [
+      "AI Adoption and the Treasury and Agency MBS Markets",
+      "Assessing Monetary Policy Globally: Evidence from LLMs and Semi-structural Models",
+      "The AI Ecosystem: Structure, Financing, and Financial Stability Considerations",
+      "AI Across the Investment Lifecycle",
+      "What AI Can (and Can't Yet) Do for Alpha"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-10-1",
+        "question": "미국 국채와 agency MBS의 AI 실행은 어디까지 왔고, 어떤 통제가 자율화를 제한하는가?",
+        "summary": "TMPG 발표자료는 한 은행의 160개가 넘는 AI 적용 사례를 바탕으로 미국 국채·agency MBS의 pre-trade, execution, post-trade 활용을 정리한다. 유동성 평가와 주문 분할은 확대됐지만 핵심 의사결정은 아직 사람에게 있고, 공통 모델의 동조위험에는 drift 감시와 결정론적 kill switch가 필요하다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "AI는 채권 주문에서 무엇을 실제로 바꾸고 있을까. 자료는 포트폴리오 구성과 헤지 최적화에서 출발해 유동성 평가, routing, order slicing, 시장충격 추정과 결제 예외처리까지 이어지는 workflow를 제시한다. 한 은행에는 160개가 넘는 AI 적용 사례가 배포됐지만, 현재 adoption은 가격과 수량을 확정하는 핵심 의사결정과 여전히 거리를 둔다. <!-- F1 F2 -->",
+          "국채에서는 liquidity scoring과 outcome-based routing이 실행비용을 줄일 후보이고, MBS에서는 prepayment·extension risk와 convexity hedge가 중요한 입력이다. 그러나 여러 dealer가 같은 데이터·foundation model·vendor를 쓰면 변동성 확대 때 spread 확대, hedge와 유동성 철회가 같은 방향으로 몰릴 수 있다. 개별 모델의 정확도가 높아도 시장 전체의 capacity는 약해질 수 있다는 뜻이다. <!-- F2 -->",
+          "운영통제는 model drift와 concentration을 감시하는 데서 끝나지 않는다. 독립 위험한도, human owner와 결정론적 kill switch가 agentic system 밖에 있어야 한다. 한국 desk의 shadow test도 정상일 평균 체결률뿐 아니라 데이터 단절·동시 주문폭주 때 override가 실제로 주문을 멈추고 복구하는 시간을 측정해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국고채 현물·선물과 통안채 RFQ에 유동성 점수·체결확률·예상 impact를 만들고 기존 규칙과 AI routing을 shadow 비교한다. 정상일과 금통위·입찰일의 implementation shortfall, fill rate, adverse selection, 한도초과와 kill-switch 복구시간을 평가한다.",
+        "caveat": "TMPG 회의용 공식 발표자료와 한 은행의 운영사례다. 개별 모델의 label·가중치·실거래 P&L은 공개하지 않았고, 제시된 사용례가 시장 전체 adoption을 대표한다고 단정할 수 없다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "한 은행에는 160개가 넘는 AI 적용 솔루션이 배포돼 있다.",
+            "quote": "Over 160 AI-enabled Solutions Deployed across the bank",
+            "location": "TMPG, AI Adoption and the Treasury and Agency MBS Markets, p.1, October 2026, accessed 2026-11-10",
+            "url": "https://www.newyorkfed.org/medialibrary/microsites/tmpg/files/TMPG-AI-and-the-Treasury-MBS-Market.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "Pre-trade와 execution 활용례에는 유동성 평가, outcome-based routing과 주문 분할이 포함된다.",
+            "quote": "Liquidity assessment, outcome-based routing and order slicing",
+            "location": "TMPG, AI Adoption and the Treasury and Agency MBS Markets, p.5, October 2026, accessed 2026-11-10",
+            "url": "https://www.newyorkfed.org/medialibrary/microsites/tmpg/files/TMPG-AI-and-the-Treasury-MBS-Market.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "위험통제 항목으로 결정론적 kill switch를 명시한다.",
+            "quote": "Deterministic kill switches",
+            "location": "TMPG, AI Adoption and the Treasury and Agency MBS Markets, p.6, October 2026, accessed 2026-11-10",
+            "url": "https://www.newyorkfed.org/medialibrary/microsites/tmpg/files/TMPG-AI-and-the-Treasury-MBS-Market.pdf",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-10-2",
+        "question": "중앙은행 연설의 LLM stance는 장기금리 모형과 비교해 어떤 정보를 더하는가?",
+        "summary": "연준은 1996~2025년 백여 개국 중앙은행 연설을 lexicon과 Claude 계열 LLM으로 점수화하고 장기금리를 포함한 semi-structural model과 비교했다. 두 세계 연설지표의 분기 상관은 0.49였으며, LLM 요인은 더 단기적으로 움직이고 때로 모형 요인보다 먼저 전환했지만 이는 인과적 선행성이 아닌 기술적 관찰이다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "중앙은행의 말은 국채 curve에 들어가기 전에 어떻게 수치가 될까. 연구는 BIS 연설자료의 1996~2025년 표본을 문장 문맥을 보는 LLM과 단어 빈도를 세는 lexicon으로 각각 완화에서 긴축까지 점수화한다. 국가별 발언을 speech-weighted 세계 분기로 모으고, 표본에 포함된 국가 수와 연설 수의 불균형을 함께 공개한다. <!-- F1 -->",
+          "두 연설지표의 세계 분기 상관은 0.49다. GFC 이후처럼 비전통적 정책과 조건부 표현이 많아진 시기에는 차이가 커진다. 별도의 semi-structural model은 산출·실업·인플레이션·정책금리와 장기금리를 사용해 자연실질금리, 추세인플레이션, 지속적 premium과 순환요인으로 분해한다. <!-- F2 -->",
+          "연설 요인과 모형 요인은 넓게 함께 움직이지만 LLM 쪽이 단기 변동이 크고 때로 먼저 방향을 바꾼다. 저자도 이를 기술적 비교로 제시하므로 선행성이 수익 가능한 인과신호라고 볼 수 없다. 한국 적용에서는 동일 국가 안에서 lexicon·encoder·LLM을 비교하고, 발표 직후 curve 반응과 rolling OOS 오차로 추가정보를 검증해야 한다. <!-- F3 -->"
+        ],
+        "idea": "한국은행 연설·의사록을 문장별 stance로 분류해 lexicon, 한국어 encoder와 LLM을 비교한다. 3년·10년 국고채와 IRS를 기대정책경로·term premium으로 나누고, 텍스트 방향전환의 OOS 예측력과 event-window 설명력을 평가한다.",
+        "caveat": "국가별 연설 빈도가 다른 speech-weighted 지표이며 LLM과 모형 요인은 각각 표준화됐다. 먼저 전환한 사례는 기술적 관찰이지 통화정책이나 금리의 인과적 선행성을 증명하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "연설자료의 표본기간은 1996년부터 2025년까지다.",
+            "quote": "spanning 1996 to 2025",
+            "location": "Federal Reserve FEDS Note, Data and Measurement, 2026-10-09, accessed 2026-11-10",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/assessing-monetary-policy-globally-evidence-from-llms-and-semi-structural-models-20261009.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "LLM과 lexicon 세계 분기지표의 Pearson 상관은 0.49다.",
+            "quote": "Pearson correlation of 0.49",
+            "location": "Federal Reserve FEDS Note, Figure 1 discussion, 2026-10-09, accessed 2026-11-10",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/assessing-monetary-policy-globally-evidence-from-llms-and-semi-structural-models-20261009.html",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "일부 구간에서 LLM 요인이 semi-structural model 요인보다 먼저 전환하는 모습이 관찰됐다.",
+            "quote": "appears to turn before the SSM factor",
+            "location": "Federal Reserve FEDS Note, Figure 4 discussion, 2026-10-09, accessed 2026-11-10",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/assessing-monetary-policy-globally-evidence-from-llms-and-semi-structural-models-20261009.html",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-10-3",
+        "question": "AI 설비투자의 채권·private credit 조달은 어떤 네트워크 위험을 만드는가?",
+        "summary": "IMF는 AI value stack을 다섯 층의 74개 기업으로 구성하고 재무·채권발행·거래자료를 연결했다. 표본 기업은 2023년 이후 오천삼백억 달러가 넘는 채권을 발행했다. Public debt, private credit와 수익약정이 얽힌 circular financing은 AI 수익화가 약할 때 매출·담보·조달조건을 함께 악화시킬 수 있다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "AI boom을 credit 관점에서 보면 누가 누구의 설비와 매출을 보증하는지가 중요하다. IMF는 hyperscaler, GPU·Neocloud, 데이터센터·전력, AI 기업 등 다섯 층의 74개 기업을 하나의 value stack으로 묶고 재무제표와 시장자료를 비교한다. 층별 수익성과 leverage의 차이가 커 단일 tech sector 평균만으로는 취약지점을 찾기 어렵다. <!-- F1 -->",
+          "표본 기업의 2023년 이후 채권발행은 오천삼백억 달러를 넘는다. 데이터센터 투자는 hyperscaler 현금흐름뿐 아니라 bilateral credit, private capital, public debt와 securitization으로 조달된다. Public disclosure가 최종 보유자를 충분히 보여주지 않고 off-balance-sheet 약정도 있어 손실이 어느 금융기관에 귀착되는지 측정하기 어렵다. <!-- F2 -->",
+          "Circular financing에서는 equity 투자, debt, 장기 revenue·capacity commitment가 서로의 valuation과 조달능력을 떠받친다. 수익화가 약하면 매출감소, 담보가치 하락과 자금조달 긴축이 동시에 전파될 수 있다. 이는 관측자료와 staff estimate를 섞은 금융안정 시나리오이므로 오천삼백억 달러 발행액과 simulated contagion을 같은 종류의 실현성과로 읽어서는 안 된다. <!-- F3 -->"
+        ],
+        "idea": "국내 AI·데이터센터·전력망 발행사의 회사채·CP·보증·lease와 매출·용량약정을 counterparty network로 만든다. 독립부도와 매출약정 동시충격에서 spread, 등급전이, 차환부족액과 network expected shortfall을 비교한다.",
+        "caveat": "IMF staff의 stylized stack과 공개자료 기반 분석이다. Private exposure와 off-balance-sheet 약정은 불완전하며, stress 결과는 시나리오·모의실험으로 실현 부도율이나 투자성과와 구분해야 한다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "IMF의 AI value stack 표본은 74개 기업으로 구성된다.",
+            "quote": "74 firms",
+            "location": "IMF TNM/2026/13, p.9, October 2026, accessed 2026-11-10",
+            "url": "https://www.imf.org/-/media/files/publications/tnm/2026/english/tnmea2026013.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "이 stack에 포함된 AI 관련 기업은 2023년 이후 채권으로 5,300억 달러가 넘는 자금을 조달했다.",
+            "quote": "with over $530 billion raised by AI-related firms included in the stack since 2023",
+            "location": "IMF TNM/2026/13, p.12, October 2026, accessed 2026-11-10",
+            "url": "https://www.imf.org/-/media/files/publications/tnm/2026/english/tnmea2026013.pdf",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "IMF는 circular financing이 충격을 증폭할 수 있다고 평가한다.",
+            "quote": "Circular financing could nevertheless amplify shocks",
+            "location": "IMF TNM/2026/13, p.15, October 2026, accessed 2026-11-10",
+            "url": "https://www.imf.org/-/media/files/publications/tnm/2026/english/tnmea2026013.pdf",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-10-4",
+        "question": "Citadel은 AI를 투자·거래 workflow 어디에 배치하고 어떤 판단을 사람에게 남기는가?",
+        "summary": "Citadel의 공식 패널 요약은 거래 대사·불일치 진단 agent, 팀별 research 도구와 portfolio manager의 counter-thesis 토론을 실제 적용례로 든다. 문제에 가까운 팀이 실험하고 공통 경쟁력은 중앙화하지만, 전례가 부족한 사건과 최종 투자판단은 사람에게 남긴다. 생산성이나 P&L 수치는 공개하지 않았다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "Agent가 직접 alpha를 고르는 것보다 먼저 들어갈 자리는 어디일까. Citadel은 거래를 대사하고 discrepancy를 진단하는 agent와 투자팀이 특정 research workflow를 위해 만든 도구를 공개 사례로 든다. Position·cash·confirmation의 불일치를 빨리 좁히면 operational loss와 조사시간을 줄일 수 있지만, 자동 수정이나 주문 권한을 줬다는 설명은 없다. <!-- F1 -->",
+          "투자판단에서는 portfolio manager가 AI에게 자신의 thesis를 반박하게 한다. Counter-thesis를 반복해 가설의 누락조건과 가장 강한 반대논리를 찾고, 때로는 사람이 방향을 바꾸는 계기로 쓴다. 과거 backtest가 없는 새로운 사건에서는 불완전하고 상충하는 정보를 다루는 인간 판단을 모델에 넘기지 않는다는 경계도 분명하다. <!-- F2 -->",
+          "운영모델은 특정 provider나 model에 묶이지 않고 문제에 가까운 팀이 실험하되, 공통 경쟁력이 되는 capability는 중앙화하는 방식이다. 공개자료는 edge를 문화와 지속적 적응능력에 연결하지만 성과 수치를 제공하지 않는다. 국내 복제는 탐지시간·오탐·미탐과 thesis 변경을 재고, model 교체 전후 drift와 human approval을 남겨야 한다. <!-- F3 -->"
+        ],
+        "idea": "국채·IRS 체결과 position ledger 불일치를 agent가 증거와 함께 진단하되 자동 수정은 막는다. 포지션별 base·counter thesis와 반증조건을 만들고 수동 대사 대비 탐지시간·오탐·미탐, thesis 변경률과 사고손실을 평가한다.",
+        "caveat": "이 자료는 채용공고와 구분되는 Citadel의 공식 행사 요약이다. 공개된 것은 활용방식과 조직원칙이며 사용모델, 자동화 권한, 생산성 개선치와 전략별 P&L은 제시하지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Citadel과 Citadel Securities의 AI 적용례에는 거래 대사와 불일치 진단 agent가 포함된다.",
+            "quote": "agents tasked with reconciling trades and diagnosing discrepancies",
+            "location": "Citadel, AI Across the Investment Lifecycle, Applying AI in a Flexible Way, 2026-11-09, accessed 2026-11-10",
+            "url": "https://www.citadel.com/careers/career-perspectives/ai-across-the-investment-lifecycle/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "일부 portfolio manager는 AI를 자신의 투자 thesis를 반박하는 토론상대로 사용한다.",
+            "quote": "Be my counter thesis and debate",
+            "location": "Citadel, AI Across the Investment Lifecycle, Strengthening Investment Research, 2026-11-09, accessed 2026-11-10",
+            "url": "https://www.citadel.com/careers/career-perspectives/ai-across-the-investment-lifecycle/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "공개 설명은 지속적 경쟁우위를 문화와 적응능력에 연결한다.",
+            "quote": "edge is a cultural thing",
+            "location": "Citadel, AI Across the Investment Lifecycle, Sustaining a Competitive Edge, 2026-11-09, accessed 2026-11-10",
+            "url": "https://www.citadel.com/careers/career-perspectives/ai-across-the-investment-lifecycle/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-10-5",
+        "question": "Man Group의 AlphaGPT는 가설 생성에서 production 후보 검증까지 어떤 gate를 두는가?",
+        "summary": "Man Group은 AlphaGPT를 가설 생성, code 구현과 평가를 나눠 맡는 agentic research workflow로 설명한다. 수십 개 후보를 빠르게 만들 수 있지만 AI 신호도 인간 연구와 동일한 검정기준을 통과해야 한다. 전체 log와 일관성 검사, Investment Committee·기술팀의 이중 검토가 p-hacking과 구현 drift를 통제한다. <!-- F1 F2 F3 F4 -->",
+        "parts": [
+          "연구 agent가 사람보다 많은 가설을 내면 무엇이 병목이 될까. AlphaGPT는 Idea Person, Implementer, Evaluator가 가설 생성, proprietary tool을 쓰는 Python 구현, 통계·risk·경제논리 평가를 나눠 맡는 디지털 연구팀이다. 아이디어와 code를 한 모델의 대화에 섞지 않고 phase와 산출물을 분리해 검증지점을 만든다. <!-- F1 -->",
+          "공개 사례에서 시스템은 며칠이 아니라 몇 분 안에 수십 개의 viable concept를 냈다. 이 속도는 research coverage를 넓히지만 multiple testing으로 우연한 pattern도 함께 늘린다. Man은 AI가 만든 signal에도 인간 연구와 같은 evaluation threshold를 적용하고, 말로 제시한 방법과 실제 code가 일치하는지 자동·수동 consistency check를 둔다. <!-- F2 F3 -->",
+          "최종 검토는 Investment Committee가 hypothesis·경제논리·결과를, 기술팀이 unit·integration·scenario test와 구현위험을 보는 dual track이다. 현재는 상당한 human oversight 아래 운영되고 systematic equity에서 가장 성공적이었다는 회사 설명이다. 구체적 signal·성과는 공개되지 않았으므로 국내 적용도 live P&L보다 재현성과 OOS 통과율부터 검증해야 한다. <!-- F4 -->"
+        ],
+        "idea": "국고채 curve·basis·auction anomaly에 idea, code, evaluator agent를 분리하고 산출물을 hash로 잇는다. 인간·agent queue의 유효가설 비율, 다중검정 보정 후 OOS 통과율, 재현실패와 review 시간을 비교하며 live 전 shadow·비용·DV01 stress를 통과시킨다.",
+        "caveat": "Man Group의 공식 회사 설명이며 페이지에 발표일이 표시되지 않아 미확인으로 기록했다. AlphaGPT의 실제 signal, 자산별 성과, 배포비중과 P&L은 공개되지 않았고 회사 주장에 대한 독립 검증은 제한된다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "AlphaGPT는 세 역할로 나뉜 디지털 연구팀으로 설명된다.",
+            "quote": "digital three-person research team",
+            "location": "Man Group, What AI Can and Cannot Yet Do for Alpha, section 1, publication date unconfirmed, accessed 2026-11-10",
+            "url": "https://www.man.com/insights/what-ai-can-do-for-alpha",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "시스템은 며칠이 아닌 몇 분 안에 수십 개의 viable concept를 생성한 관찰사례를 제시한다.",
+            "quote": "dozens of viable concepts within minutes rather than days",
+            "location": "Man Group, What AI Can and Cannot Yet Do for Alpha, section 1, publication date unconfirmed, accessed 2026-11-10",
+            "url": "https://www.man.com/insights/what-ai-can-do-for-alpha",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "AI 신호에도 인간 연구와 같은 평가기준을 적용한다고 설명한다.",
+            "quote": "pass identical evaluation thresholds",
+            "location": "Man Group, What AI Can and Cannot Yet Do for Alpha, section 1, publication date unconfirmed, accessed 2026-11-10",
+            "url": "https://www.man.com/insights/what-ai-can-do-for-alpha",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "Investment Committee와 기술팀이 서로 다른 관점에서 검토한다.",
+            "quote": "dual-track validation",
+            "location": "Man Group, What AI Can and Cannot Yet Do for Alpha, section 4, publication date unconfirmed, accessed 2026-11-10",
+            "url": "https://www.man.com/insights/what-ai-can-do-for-alpha",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-11": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "범용화·자동화보다 먼저 검증 경계를 설계해야 한다",
+    "intro": "오늘의 다섯 자료는 채권 AI의 경쟁력이 모델 크기보다 검증 경계에서 갈린다는 점을 보여준다. 주문집행 정책의 종목 간 이전, LLM 연구 agent의 단일 holdout, 재고 페널티를 둔 시장조성 실험은 어디까지 일반화해도 되는지를 묻는다. Jump Trading과 G-Research의 공개자료는 그 검증을 simulation과 데이터 인프라로 빠르게 돌리는 방법을 보여준다.",
+    "closing": "한국 채권 데스크에 필요한 것은 하나의 거대한 모델보다 범위를 아는 여러 구성요소다. 학습에서 본 스프레드 범위를 벗어나면 멈추고, 연구 agent의 holdout은 한 번만 열며, 실시간 특징과 비용 가정은 과거 재생과 동일해야 한다. 인프라 속도는 이런 규율을 더 자주 검증할 때만 alpha와 위험관리로 이어진다.",
+    "headings": [
+      "Does a Trading Policy Need to Know What It Trades? Microstructure Invariance and Zero-Shot Transfer of Execution Policies",
+      "Hard to Fool: A Bounded LLM Research Loop for Quantitative Finance, and What Two Dozen Campaigns Found",
+      "Towards Robust Reinforcement Learning Market Making: Lessons from Loss Function Experimentation",
+      "Build where infrastructure meets intelligence",
+      "BtrBlocks: Columnar compression for the high-bandwidth cloud"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-11-1",
+        "question": "한 종목에서 학습한 주문집행 정책은 다른 종목과 먼 미래에도 그대로 작동하는가?",
+        "summary": "2019년 Nasdaq 954개 종목으로 학습한 정책은 2020~21년 미관측 1,964개와 2025~26년 2,629개 종목에 재학습 없이 적용됐다. 거래율·거래크기·스프레드·틱을 공통 단위로 표현하면 종목을 본 정책과의 비용 차이는 주당 0.015스프레드 이내였지만, 보지 못한 스프레드 국면에는 어떤 표현도 이전되지 않았다. <!-- F2 F3 F4 -->",
+        "parts": [
+          "이 연구의 질문은 종목 이름을 모르는 정책도 주문을 집행할 수 있느냐는 것이다. 정책은 최우선 대기열에 남아 체결을 기다릴지, 스프레드를 건너 즉시 체결할지를 고른다. Nasdaq 주문을 queue position과 latency까지 재생하고, 2019년 954개 종목의 376,610개 episode로 LightGBM fitted Q-iteration을 학습했다. target은 지금 건너는 것에 비해 각 행동이 절약한 비용이다. <!-- F1 F2 -->",
+          "종목별 최근 거래율·평균 거래크기·스프레드와 틱을 주면 2020~21년 1,964개, 2025~26년 2,629개 미관측 종목에서도 종목 자체를 포함해 학습한 정책과 0.015스프레드/주 이내였다. 그러나 raw unit과 invariant unit의 평균 비용 차이는 매우 작았고, 학습범위 밖 스프레드에는 모두 실패했다. 작은 transfer gap만으로 정상화가 맞다고 결론낼 수 없는 이유도 비교정책에서 시험종목의 데이터 비중이 작기 때문이다. <!-- F3 F4 -->",
+          "실무적으로는 신규 종목마다 모델을 새로 만들기 전에 scale context를 입력하는 공통 정책을 시험할 가치가 있다. 다만 replay는 한 거래소의 displayed book만 보고 routing·hidden liquidity·시장반응을 제외한다. 반대편 최우선 잔량보다 주문이 큰 학습 episode가 34%여서 즉시 crossing 비용이 과장될 수도 있다. 한국 국채 적용에서는 out-of-support 스프레드와 금리민감도 한도를 별도 차단조건으로 둬야 한다. <!-- F5 -->"
+        ],
+        "idea": "국채선물·전자 국고채의 거래간격, 평균 체결크기, 스프레드, 틱/DV01을 공통 단위로 바꾼 정책과 종목별 정책을 비교한다. 학습에 없던 만기·입찰주·금통위 구간을 봉인하고 implementation shortfall, fill rate, mark-out, 최대 DV01와 out-of-support 경보 정확도를 평가한다.",
+        "caveat": "공개 Nasdaq·IEX·Coinbase replay의 모의 결과다. 자기 주문에 대한 시장반응, routing, hidden liquidity와 parent-order impact가 없으며 비용은 별도 표시가 없는 한 수수료 전이다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "주요 학습기는 376,610개 episode와 다섯 행동을 사용한 fitted Q-iteration이다.",
+            "quote": "376,610 episodes",
+            "location": "arXiv:2611.08701v1, Table C.1, HTML Appendix C, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.08701v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "학습표본은 2019년 954개 Nasdaq 종목이다.",
+            "quote": "954 stocks in 2019",
+            "location": "arXiv:2611.08701v1, Abstract, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.08701v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "미관측 평가는 2020~2021년 1,964개와 2025~2026년 2,629개 종목을 포함한다.",
+            "quote": "1,964 unseen stocks in 2020–21, 2,629 stocks in 2025–26",
+            "location": "arXiv:2611.08701v1, Abstract, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.08701v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "종목 자체를 본 정책과의 비용 차이는 주당 0.015스프레드 이내였다.",
+            "quote": "within 0.015 spreads per share",
+            "location": "arXiv:2611.08701v1, Abstract and Findings, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.08701v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F5",
+            "statement": "Nasdaq 학습 episode의 34%에서 주문이 반대편 최우선 표시잔량보다 컸다.",
+            "quote": "34% of Nasdaq training episodes",
+            "location": "arXiv:2611.08701v1, Limitations, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.08701v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-11-2",
+        "question": "LLM 연구 agent가 많은 가설을 내도 거짓발견을 성공으로 보고하지 않게 하려면 무엇을 고정해야 하는가?",
+        "summary": "LLM은 제한된 JSON 가설만 제안하고 결정론적 평가기가 discovery·validation·한 번뿐인 holdout을 집행한다. 비용차감 edge, 주간 bootstrap 하한, 고비용 생존과 연도별 안정성을 모두 통과해야 한다. discovery·validation Sharpe 2.94였던 QQQ 당일만기 후보가 단일 holdout에서 0.26으로 무너진 사례는 탐색속도보다 검증권한 분리가 중요함을 보여준다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "가설을 많이 만드는 agent는 왜 위험할까. 같은 과거를 반복해서 보고 가장 좋은 backtest만 남기면 모델은 연구자가 아니라 다중검정 기계가 된다. 이 시스템은 agent가 실행 code를 쓰지 못하게 하고 사전 승인된 관측과 거래구조를 조합한 JSON만 받는다. discovery·validation·holdout 저장소와 cost·gate·trial budget은 첫 결과 전에 hash로 동결한다. <!-- F1 -->",
+          "후보는 비용차감 양의 edge와 P&L, 이천 회 주간 cluster bootstrap의 양의 하한, 높은 비용에서도 양의 P&L, 연도별 안정성과 표본수 하한을 모두 만족해야 한다. 쉰 회 예산은 중복·근접중복을 미리 거부해 쉰 개의 다른 아이디어에만 쓴다. 평범한 worker는 holdout을 열 수 없고, 돌이킬 수 없는 receipt가 기록된 뒤 딱 한 번만 접근한다. <!-- F2 F5 -->",
+          "검증규율의 가치는 성공보다 실패에서 드러났다. QQQ 당일만기 후보는 discovery와 validation에서 Sharpe 2.94였지만 holdout에서 0.26으로 떨어졌다. 보고서는 모든 campaign을 싣지만 프로젝트는 독립 연구자의 공개 구현이고 자산별 창과 schema가 다르다. 따라서 수치를 채권 alpha의 일반적 성공률로 옮기기보다 권한분리·lineage·실패기록의 설계로 받아들여야 한다. <!-- F3 F4 -->"
+        ],
+        "idea": "국고채 curve·입찰·basis 가설을 제한 vocabulary로 선언하고 data·cost·gate·trial budget을 hash로 동결한다. discovery/validation/holdout을 시간순으로 나누며 비용차감 P&L, 주간 bootstrap 하한, 연도별 안정성, 최소 거래수와 DV01 stress를 모두 통과한 후보만 사람이 검토한다.",
+        "caveat": "독립 연구자의 open-source 연구 loop와 이질적인 campaign 보고다. 일부 campaign은 이전 schema를 사용했고, 옵션·ETF·예측시장 결과를 한국 채권시장 성과로 일반화할 수 없다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "agent는 code가 아니라 제한된 선언형 JSON을 제안한다.",
+            "quote": "the model emits data, not code",
+            "location": "arXiv:2611.06607v1, section 2.1, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.06607v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "acceptance는 단일 점수가 아닌 절대 gate들의 결합이다.",
+            "quote": "Gates, not scores",
+            "location": "arXiv:2611.06607v1, section 2.3, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.06607v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "QQQ 0DTE 후보의 Sharpe가 validation 2.94에서 holdout 0.26으로 낮아졌다.",
+            "quote": "Sharpe 2.94 to 0.26",
+            "location": "arXiv:2611.06607v1, Table 1 and section 3.1, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.06607v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "저자는 모든 campaign을 보고했다고 명시한다.",
+            "quote": "We report all of them",
+            "location": "arXiv:2611.06607v1, section 3, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.06607v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F5",
+            "statement": "기준 예산은 50개의 서로 다른 아이디어를 평가한다.",
+            "quote": "A 50-trial budget",
+            "location": "arXiv:2611.06607v1, section 2.2 Admission, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.06607v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-11-3",
+        "question": "시장조성 RL의 reward에 재고와 현금 제약을 넣으면 어떤 행동이 달라지는가?",
+        "summary": "actor–critic 시장조성자는 기하브라운운동과 정규분포 bid·ask로 만든 사백 개 episode에서 이익 전용 손실과 재고·현금 벌점 손실을 비교했다. 저자들은 벌점형이 누적보상과 episode 생존시간을 높이고 스프레드를 더 좁고 안정적으로 만들었다고 보고한다. 실제 주문장·거래비용·신뢰구간이 없는 교육적 모의라 production 성과로 해석할 수 없다. <!-- F1 F2 F3 F5 -->",
+        "parts": [
+          "시장조성 agent가 이익만 보면 위험도 자동으로 관리할까. 연구는 과거 bid·ask·이익·재고·현금과 현재 재고·현금을 입력하고 다음 bid와 ask를 출력하는 세 층 feed-forward actor를 사용했다. 한 손실은 당기이익만 최대화하고, 다른 손실은 최소현금 미달과 재고상한 초과의 시가평가액을 벌점으로 더한다. episode는 최대 200단계이며 총 사백 개를 학습했다. <!-- F1 F2 F5 -->",
+          "저자들의 그림에서는 벌점형이 더 높은 누적보상을 내고 초기 종료 뒤 점차 더 오래 생존하며, 대체로 더 좁고 변동이 작은 스프레드를 유지했다. 반대로 이익 전용 agent는 거래가 불리하다고 판단하면 호가를 벌려 거래를 피하고 보상이 없는 상태에 머무는 구간을 보였다. reward가 단순 손익계가 아니라 어떤 시장행동을 허용하는 운영규칙이라는 점을 보여준다. <!-- F3 -->",
+          "그러나 가격은 상수 변동성의 GBM, 매수·매도 호가는 이전 가격 주변 정규분포다. 실제 queue·order flow·수수료·시장충격과 비교군이 없고 수치표·신뢰구간도 부족하다. 따라서 한국 채권에서는 결과를 재현할 benchmark로 쓰기보다 재고 금리민감도·funding·adverse mark-out이 reward와 kill switch에 반영됐는지 확인하는 unit test로만 써야 한다. <!-- F4 -->"
+        ],
+        "idea": "국채선물 replay에서 spread capture에서 inventory DV01, funding 사용량, 1초 mark-out과 한도근접 벌점을 뺀 reward를 고정한다. 이익 전용·선형 페널티·tail-risk 페널티를 같은 주문열과 seed에서 비교해 비용차감 P&L, 최대재고, worst-5% episode와 kill-switch 횟수를 평가한다.",
+        "caveat": "400개 episode의 단순 합성 주식시장 실험이다. 실제 체결자료, 거래비용, 외부 benchmark, 신뢰구간과 실거래 성과가 없으므로 방향성 가설만 제공한다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "actor는 세 개의 fully connected layer와 ReLU를 사용한다.",
+            "quote": "three fully connected linear layers",
+            "location": "arXiv:2611.09012v1, section 2.4, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.09012v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "실험은 400개 episode, episode당 최대 200단계로 구성됐다.",
+            "quote": "at-most 200 steps",
+            "location": "arXiv:2611.09012v1, section 2.5, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.09012v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "벌점형의 스프레드가 대체로 더 좁다고 저자들이 관찰했다.",
+            "quote": "generally maintains a tighter ask-bid spread",
+            "location": "arXiv:2611.09012v1, section 3.2, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.09012v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "저자들은 GBM의 상수 변동성과 정상수익률 가정을 한계로 인정한다.",
+            "quote": "assumes normally distributed asset returns",
+            "location": "arXiv:2611.09012v1, sections 2.1 and 4 Weaknesses, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.09012v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F5",
+            "statement": "실험은 총 400개 episode를 수행했다.",
+            "quote": "We conducted 400 episodes in total",
+            "location": "arXiv:2611.09012v1, section 2.5, accessed 2026-11-11",
+            "url": "https://arxiv.org/html/2611.09012v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-11-4",
+        "question": "Jump Trading은 AI 연구를 실제 거래 피드백으로 얼마나 빠르게 연결한다고 공개했는가?",
+        "summary": "Jump Trading은 ML을 거래·리서치·핵심 인프라에 통합하고 만 개가 넘는 compute node에서 하루 오백만 회 이상 simulation을 돌린다고 밝혔다. 시계열·RL·LLM·NLP 신호를 저지연 실행과 연결하며 모델 배포에서 trader feedback까지 하루 미만을 제시한다. 이는 공개 workflow와 규모이며 모델별 label·위험한도·P&L의 검증자료로 볼 수 없다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "공개자료에서 수익화 경로는 모델 이름보다 loop로 드러난다. Jump는 비정상·적대적 시장의 시계열 예측, petabyte급 실시간 추론, RL·LLM·생성모형과 비정형 NLP 신호를 함께 언급한다. 목표는 낮은 신호대잡음에서 alpha 후보를 찾고, 깨끗한 데이터와 엄격한 signal validation을 거쳐 제한된 hardware에서 모든 symbol을 처리하는 것이다. <!-- F1 -->",
+          "이 과정을 받치는 공개 규모는 만 개 이상의 compute node와 하루 오백만 회 이상의 simulation이다. 연구자·engineer·trader가 붙어 concept를 production으로 보내고, 모델 배포 뒤 trader feedback까지 하루 미만이라고 설명한다. 중앙팀은 foundation model·agent·고성능 인프라를 만들고 일부 전문가는 trading team에 직접 붙어 시장별 제약을 반영한다. <!-- F2 F3 -->",
+          "하루 미만이라는 수치는 자동승격 시간이 아니라 live 결과가 다음 연구질문으로 돌아오는 수정주기로 읽는 편이 안전하다. 회사는 adverse selection과 edge decay를 명시하지만 모델·label·배포 gate·kill switch·전략별 P&L은 공개하지 않는다. 한국 데스크도 simulation 수보다 봉인 OOS를 통과한 재현가능 실험 수와 predicted edge 대비 fill·mark-out의 live deviation을 관리해야 한다. <!-- F4 -->"
+        ],
+        "idea": "국채 전략의 idea→replay→shadow→trader review 시간을 event log로 남기고 일일 simulation 수가 아닌 유효 OOS 실험 수와 재현률을 KPI로 둔다. model·feature·data version별 예상 edge, fill, mark-out, DV01와 live deviation을 묶고 독립 위험 gate와 canary 한도를 유지한다.",
+        "caveat": "Jump Trading의 공식 AI/ML 소개 페이지이며 발표일은 표시되지 않았다. 공개 수치는 인프라와 workflow 규모이고 개별 모델의 실거래 성과나 P&L을 증명하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Jump는 ML을 거래·연구·핵심 인프라 전반에 통합한다고 설명한다.",
+            "quote": "deeply integrated across trading, research",
+            "location": "Jump Trading, AI/ML, What we work on, publication date unconfirmed, accessed 2026-11-11",
+            "url": "https://www.jumptrading.com/ai-ml",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "공개 인프라는 10,000개 이상의 compute node와 하루 500만 회 이상의 simulation이다.",
+            "quote": "5M+ Simulations Run Daily",
+            "location": "Jump Trading, AI/ML, What we work on, publication date unconfirmed, accessed 2026-11-11",
+            "url": "https://www.jumptrading.com/ai-ml",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "모델 배포에서 trader feedback까지 24시간 미만이라고 밝힌다.",
+            "quote": "Model Deployment to Trader Feedback",
+            "location": "Jump Trading, AI/ML, How we work, publication date unconfirmed, accessed 2026-11-11",
+            "url": "https://www.jumptrading.com/ai-ml",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "공개 설명은 adverse selection을 핵심 제약으로 꼽는다.",
+            "quote": "Every time you trade",
+            "location": "Jump Trading, AI/ML, How we work, publication date unconfirmed, accessed 2026-11-11",
+            "url": "https://www.jumptrading.com/ai-ml",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-11-5",
+        "question": "100Gbit/s 환경에서 퀀트 데이터 스캔은 왜 저장공간보다 decompression CPU에 막히는가?",
+        "summary": "G-Research는 BtrBlocks가 general-purpose codec 대신 block별 lightweight encoding cascade를 골라 고대역폭 cloud scan의 CPU 병목을 줄이는 방식을 검토했다. 공개 BI benchmark에서 압축률은 5.28배로 Parquet+Zstd의 6.05배보다 낮았지만 메모리 decompression은 3.8배 빨랐고 S3 scan은 86Gbit/s였다. 내부 거래성과가 아닌 공개 연구의 인프라 성능이며 metadata·index는 별도 계층이 필요하다. <!-- F3 F4 F5 -->",
+        "parts": [
+          "고대역폭 network가 있는데도 column scan이 느린 이유는 무엇일까. Parquet+Zstd는 압축을 더 많이 해 전송 byte를 줄이지만 CPU가 compressed input을 충분히 빨리 소비하지 못하면 network가 기다린다. BtrBlocks는 dictionary·run-length·SIMD bit-packing·FSST 같은 가벼운 encoding을 cascade하고 각 block의 백분의 일을 표본으로 삼아 최대 세 단계 조합을 고른다. <!-- F1 F2 -->",
+          "Public BI Benchmark에서 BtrBlocks의 압축률은 5.28배로 Parquet+Zstd 6.05배보다 낮았다. 대신 메모리 decompression은 3.8배 빨랐고 S3 end-to-end scan은 86Gbit/s까지 올라갔다. 더 많은 byte를 보내더라도 CPU가 가벼운 encoding을 빠르게 풀면 network를 더 잘 채울 수 있다는 뜻이다. 이 비교는 동일한 공개 benchmark에서 측정한 storage·scan 성능이며 금융모델의 학습성과로 볼 수 없다. <!-- F3 F4 F5 -->",
+          "가격처럼 정밀도가 낮은 double은 significant digits와 십진 지수로 나누는 pseudodecimal encoding에 잘 맞지만 embedding 같은 고정밀 값에는 불리하다. BtrBlocks는 block compressor라 metadata·statistics·index를 제공하지도 않는다. G-Research 내부 P&L 자료가 아니므로 실무 연결은 같은 시간에 더 많은 replay와 OOS 검증을 돌릴 수 있다는 간접경로로만 해석해야 한다. <!-- F6 -->"
+        ],
+        "idea": "국채선물 L3, 국고채 RFQ, IRS tick을 Parquet+Zstd·Snappy·BtrBlocks로 복제해 압축률, cold object-store scan, CPU시간, cloud 비용과 feature 생성시간을 비교한다. 가격·수량·timestamp·문자열·embedding을 분리하고 query pruning을 동일하게 고정한다.",
+        "caveat": "G-Research가 제3자 open-source 연구와 Public BI Benchmark를 해설한 글이다. 회사 내부 금융데이터, 모델 학습속도나 실거래 P&L 성과는 제시하지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "Parquet+Zstd는 고대역폭 instance에서 compressed input 기준 24.8Gbit/s에 그쳤다.",
+            "quote": "24.8 Gbit/s",
+            "location": "G-Research, BtrBlocks, When the network outruns the CPU, 2026-11-02, accessed 2026-11-11",
+            "url": "https://www.gresearch.com/news/btrblocks-columnar-compression-for-the-high-bandwidth-cloud/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "encoding 선택은 block의 1%를 표본으로 사용한다.",
+            "quote": "1%",
+            "location": "G-Research, BtrBlocks, Cascades of cheap encodings, 2026-11-02, accessed 2026-11-11",
+            "url": "https://www.gresearch.com/news/btrblocks-columnar-compression-for-the-high-bandwidth-cloud/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "공개 benchmark의 압축률은 BtrBlocks 5.28배, Parquet+Zstd 6.05배였다.",
+            "quote": "5.28x versus 6.05x",
+            "location": "G-Research, BtrBlocks, The trade-off in numbers, 2026-11-02, accessed 2026-11-11",
+            "url": "https://www.gresearch.com/news/btrblocks-columnar-compression-for-the-high-bandwidth-cloud/",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "BtrBlocks의 메모리 decompression은 Parquet+Zstd보다 3.8배 빨랐다.",
+            "quote": "3.8x faster",
+            "location": "G-Research, BtrBlocks, The trade-off in numbers, 2026-11-02, accessed 2026-11-11",
+            "url": "https://www.gresearch.com/news/btrblocks-columnar-compression-for-the-high-bandwidth-cloud/",
+            "verification": "primary"
+          },
+          {
+            "id": "F5",
+            "statement": "S3 end-to-end scan은 86Gbit/s에 도달했다.",
+            "quote": "In an end-to-end scan from Amazon S3 it reached 86 Gbit/s",
+            "location": "G-Research, BtrBlocks, The trade-off in numbers, 2026-11-02, accessed 2026-11-11",
+            "url": "https://www.gresearch.com/news/btrblocks-columnar-compression-for-the-high-bandwidth-cloud/",
+            "verification": "primary"
+          },
+          {
+            "id": "F6",
+            "statement": "pseudodecimal encoding은 고정밀 embedding에 부적합하다.",
+            "quote": "high-precision data",
+            "location": "G-Research, BtrBlocks, Pseudodecimal encoding, 2026-11-02, accessed 2026-11-11",
+            "url": "https://www.gresearch.com/news/btrblocks-columnar-compression-for-the-high-bandwidth-cloud/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-12": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "예측보다 어려운 것은 오래 남는 주문과 정확한 거래상태다",
+    "intro": "오늘의 다섯 자료는 채권 AI를 모델 정확도만으로 평가할 수 없다는 점을 보여준다. 취소할 수 없는 주문은 미래 가격에 노출되고, 같은 변동성도 피드백 방향에 따라 스트레스 지속성이 달라진다. LLM과 퀀트 인프라는 이 문제를 풀 수 있지만, 위험규칙·지연관측·거래대사가 분리되어야 결과를 믿을 수 있다.",
+    "closing": "한국 채권 데스크의 우선순위는 거대한 단일 모델이 아니다. 대기주문 노출과 시계열 스트레스를 측정하고, LLM의 설명을 결정론적 위험엔진 뒤에 두며, 연구 데이터와 실제 체결이 같은 상태를 가리키게 해야 한다. 공개되지 않은 alpha를 상상하기보다 이 연결고리마다 관측 가능한 실패기준을 두는 편이 재현성과 손실통제에 더 직접적이다.",
+    "headings": [
+      "취소할 수 없는 주문은 어떤 미래가격 위험을 남기는가",
+      "같은 변동성인데 왜 스트레스 지속시간은 달라지는가",
+      "LLM 분석을 주문으로 바꿀 때 어디에서 통제해야 하는가",
+      "연구속도와 실시간 지연관측은 어떻게 같은 생산체계를 만드는가",
+      "거래기록과 주문규칙을 정확히 맞추는 일이 왜 수익 기반인가"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-12-1",
+        "question": "취소할 수 없는 주문은 어떤 미래가격 위험을 남기는가?",
+        "summary": "취소할 수 없는 호가가 체결될 때까지 남는 시장조성에서 후회는 학습기간뿐 아니라 미래 주시장·헤지 가격 노출에 좌우된다. 저자들은 최적 고정호가 대비 로그 차수, 제출일별 최적호가 대비 제곱근 차수의 보장을 제시하고 노출항이 이론적으로 필요함을 하한으로 보였다. <!-- F1 F2 -->",
+        "parts": [
+          "미체결 주문이 다음 순간 사라지지 않는다면 호가 하나는 가격뿐 아니라 미래의 체결시점도 정한다. 이 연구는 주문이 체결될 때까지 남고 취소할 수 없는 주시장과, 체결 직후 포지션을 상쇄하는 보조시장을 둔다. 시장조성자는 두 가격을 보기 전에 단위 호가를 제출하고, 체결 뒤에는 보조시장 가격으로 즉시 헤지한다. <!-- F1 -->",
+          "정적 비교대상은 모든 제출일에 같은 호가를 쓰고, 동적 비교대상은 전체 미래경로를 안 채 제출일마다 최적호가를 고른다. 제안 정책의 기간항은 각각 로그와 제곱근 차수지만 여기에 두 노출항이 붙는다. 하나는 나중에 체결될 수 있는 호가구간의 폭이고, 다른 하나는 마지막으로 본 헤지 가격에서 실제 미래 체결비용까지의 변화다. 하한은 이 노출을 단순한 학습오차로 지울 수 없음을 보인다. <!-- F2 -->",
+          "채권 데스크에서는 이 결과를 수익률 예측모델로 읽기보다 대기주문 위험의 계측법으로 쓰는 편이 맞다. 현물 호가가 남는 동안 선물·IRS 헤지 가격이 움직이면 체결 순간의 경제성이 달라진다. 다만 모형은 즉시 헤지와 완전한 사후 가격관측을 가정하고 대기열·부분체결·취소·재고·충격을 빼므로, 실거래 정책은 이 요소를 추가한 replay에서 다시 검증해야 한다. <!-- F1 F2 -->"
+        ],
+        "idea": "전자 국고채 주문별로 제출 이후 주시장 upcrossing 폭과 국채선물·IRS 헤지 가격 변화를 저장한다. 고정 스프레드와 노출기반 호가를 체결률, 1초·10초 mark-out, 헤지비용, 미체결 꼬리와 최대 DV01로 비교하고 취소 가능 여부를 별도 실험군으로 둔다.",
+        "caveat": "적대적 가격경로의 이론 보장이다. 단위주문·즉시헤지·완전한 사후 가격관측을 가정하며 실제 채권 주문장이나 P&L로 검증하지 않았다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "미체결 주문은 체결될 때까지 유지되고 취소할 수 없으며, 체결 포지션은 보조시장에서 즉시 상쇄되는 모형이다.",
+            "quote": "orders remain active until they trade",
+            "location": "arXiv:2611.06159v1, Introduction and Setting, lines 47-58 and 82-85, accessed 2026-11-12",
+            "url": "https://arxiv.org/html/2611.06159v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "기간에 따른 정적 후회항은 로그 차수, 동적 후회항은 제곱근 차수이며 두 가격노출항이 추가된다.",
+            "quote": "Θ(log T) for static regret and Θ(sqrt T) for dynamic regret",
+            "location": "arXiv:2611.06159v1, Section 1 Our results, lines 60-65, accessed 2026-11-12",
+            "url": "https://arxiv.org/html/2611.06159v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-12-2",
+        "question": "같은 변동성인데 왜 스트레스 지속시간은 달라지는가?",
+        "summary": "정률곱 AMM 이론모형에서는 추세추종의 양의 피드백과 차익거래의 음의 피드백이 같은 단일기간 수익률 분포와 회전율을 만들 수 있다. 정규 뉴스의 특정 조건에서 평균 스트레스 episode는 각각 6.3기간과 1.2기간이어서, 변동성보다 자기상관·분산비 같은 순서정보가 위험을 더 잘 구분한다. <!-- F1 F2 -->",
+        "parts": [
+          "위험관리자는 흔히 변동성, VaR, 거래량으로 자동화 시장을 감시한다. 연구는 이 주변분포 통계가 피드백 방향을 놓칠 수 있는지 묻는다. 정률곱 AMM 위에서 직전 움직임을 따라가는 흐름과 되돌림을 노리는 흐름을 각각 양·음의 피드백으로 표현하자, 두 시장은 같은 단일기간 수익률 법칙과 같은 turnover를 가질 수 있었다. <!-- F1 -->",
+          "차이는 시간순서에서 나타났다. 정규 뉴스와 피드백 크기가 뉴스 척도와 같은 예시에서 추세추종 시장의 스트레스 episode는 평균 6.3기간, 차익거래 시장은 1.2기간이었다. 자기상관과 variance ratio는 피드백 부호를 보며, 개별 전략의 짧은 손실기록만 보면 시장 전체의 오래가는 스트레스를 놓칠 수 있다. <!-- F2 -->",
+          "실무적으로는 같은 일중 변동성 구간에서도 연속손실 길이, 호가깊이 회복시간, 수익률 부호의 지속성을 따로 보아야 한다. 다만 이 결과는 암호자산 맥락의 이론모형이며 국내 채권 주문장이나 dealer 자본으로 추정한 인과효과가 아니다. 시장조성 리베이트와 수수료 결론도 직접 이식하지 말고 participant label을 주장하지 않는 시계열 검증부터 해야 한다. <!-- F1 F2 -->"
+        ],
+        "idea": "국채선물·전자 국고채에서 변동성 분포를 맞춘 날을 묶고 부호연속성, 자기상관, variance ratio와 stress run length가 스프레드·깊이 회복시간을 예측하는지 검사한다. 최대 연속손실과 오경보율을 함께 평가한다.",
+        "caveat": "정률곱 AMM과 단순 피드백의 이론 결과다. 실제 채권시장 참여자 유형, 수수료제도 또는 시장조성 P&L의 실증이 아니다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "양과 음의 피드백 시장은 동일한 단일기간 수익률 법칙과 회전율을 가질 수 있다.",
+            "quote": "the same one-period return law and the same turnover",
+            "location": "arXiv:2611.01799v1, Section 1.1, lines 63-68, accessed 2026-11-12",
+            "url": "https://arxiv.org/html/2611.01799v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "정규 뉴스 예시에서 추세추종과 차익거래의 평균 스트레스 지속기간은 크게 달랐다.",
+            "quote": "episodes last 6.3 periods under herding and 1.2 under arbitrage",
+            "location": "arXiv:2611.01799v1, Section 1.1 and Figure 1a, lines 67-70, accessed 2026-11-12",
+            "url": "https://arxiv.org/html/2611.01799v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-12-3",
+        "question": "LLM 분석을 주문으로 바꿀 때 어디에서 통제해야 하는가?",
+        "summary": "모멘텀 포트폴리오와 뉴스·거시 LLM 분석을 결합한 paper account는 관측기간 34.5%를 기록해 SPY의 14.4%를 웃돌았지만 낙폭이 더 컸다. 일정 현금비중 control이 stance sizing과 가까운 추정치를 내어 모델 기여를 분리하지 못했으며, 구조화 응답·결정론적 fallback·규칙기반 실행이 더 재사용 가능한 설계다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "이 시스템에서 LLM은 직접 주문을 내지 않는다. 기업뉴스와 거시 agent가 구조화 보고서를 만들고, coordinator가 기존 모멘텀 점수·현금 reserve·보유상태와 결합한다. 응답 parsing이나 분석이 실패하면 결정론적 fallback이 작동한다. 해석과 자본배분, 실행을 분리한 점이 채권 agent의 운영통제에 유용하다. <!-- F1 -->",
+          "브로커가 기록한 paper account는 관측창에서 34.5%를 기록했고 SPY는 14.4%였지만, 계정의 최대낙폭은 더 컸다. 저자들은 이 궤적이 LLM 지시 거래의 역사적 인과효과가 아니라고 선을 긋는다. 회고 reconstruction에서도 일정 현금비중 control이 stance 기반 sizing과 가까운 추정치를 내 모델 정보가 얼마만큼 기여했는지 식별하지 못했다. <!-- F2 F3 -->",
+          "한국 채권 적용에서는 agent가 금통위·입찰·물가·고용·공시의 방향과 근거시각만 정해진 schema로 내고, 별도 엔진이 듀레이션·만기·유동성·거래금지 창과 kill switch를 집행해야 한다. paper 결과는 alpha 증거가 아니며 일부 원자료와 private strategy도 공개되지 않았다. 따라서 agent 사용 여부와 일정 현금, 지연분석, fallback을 같은 OOS 창에서 비교해야 한다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "한국어 macro/news agent와 결정론적 위험엔진을 분리하고 agent 사용·미사용, 일정 현금, 지연된 분석, parse fallback을 봉인 OOS에서 비교한다. 비용차감 수익, 낙폭, turnover, schema 실패율과 시점오염을 함께 평가한다.",
+        "caveat": "주식 paper account와 회고 replay다. 실자본 운용성과가 아니며 selection·weighting·exposure·execution의 기여를 분리하지 못했고 일부 원자료와 전략이 비공개다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "broker-recorded paper account는 구조화 LLM 분석과 규칙기반 실행을 결합하고 결정론적 fallback을 사용했다.",
+            "quote": "operated with deterministic fallbacks",
+            "location": "arXiv:2611.11657v1, Abstract and system design, lines 91-97, accessed 2026-11-12",
+            "url": "https://arxiv.org/html/2611.11657v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "관측기간 paper account 수익률과 SPY 수익률은 각각 34.5%와 14.4%였고 전자의 낙폭이 더 컸다.",
+            "quote": "returned 34.5%, compared with 14.4% for the S&P 500 fund SPY",
+            "location": "arXiv:2611.11657v1, Abstract and Section 5.1, lines 91-93 and 157-161, accessed 2026-11-12",
+            "url": "https://arxiv.org/html/2611.11657v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "일정 현금비중 control이 모델의 stance 기반 sizing과 가까운 수익률 추정치를 냈다.",
+            "quote": "constant-cash control gives a return estimate close",
+            "location": "arXiv:2611.11657v1, Abstract and Section 5.4, lines 92-93 and 173-178, accessed 2026-11-12",
+            "url": "https://arxiv.org/html/2611.11657v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-12-4",
+        "question": "연구속도와 실시간 지연관측은 어떻게 같은 생산체계를 만드는가?",
+        "summary": "HRT는 column packing으로 CPU overhead를 57% 낮추고, petabyte급 Iceberg table의 Z-ordering으로 평균 query time을 20~25% 개선했다고 밝혔다. 별도 process의 stall monitor는 정상 경로 영향을 줄였지만 짧은 stall의 stack unwind에는 추가 지연이 있었다. 이는 전략 P&L이 아니라 연구 반복속도와 production 관측성의 공개 사례다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "퀀트 연구가 느린 이유는 모델보다 같은 원천자료를 되풀이해 읽는 비용일 수 있다. HRT의 공식 기술 글은 column-wise packing이 일반 압축보다 parsing을 단순화해 CPU overhead를 57% 낮췄다고 설명한다. petabyte급 Iceberg table에서는 자주 거르는 column을 Z-ordering해 평균 query time을 20~25% 개선했다. <!-- F1 F2 -->",
+          "production 쪽 과제는 event loop의 stall을 관측하면서도 critical path를 더 느리게 만들지 않는 것이다. 프로젝트는 공유메모리 timestamp와 별도 server로 stall을 감지하고 필요할 때 stack을 회수한다. 짧은 stall에서 stack unwind 자체가 추가 지연을 만들기 때문에, 관측기 오버헤드도 임계값과 함께 재야 한다. <!-- F3 -->",
+          "채권 데스크에서는 빠른 dataset scan이 더 많은 봉인 OOS 실험을 가능하게 하고, 별도 stall collector가 지연급증의 원인을 남긴다. 하지만 이는 특정 workload와 machine의 성능 결과이지 모델 성과나 P&L 공개가 아니다. 데이터 layout, feature 생성시간, 주문엔진 latency와 kill switch를 같은 생산성·위험 대시보드에서 보되 인프라 속도를 alpha와 혼동하지 않아야 한다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "국채선물 L3·국고채 RFQ·IRS tick의 현재 layout과 column packing·Z-ordering을 동일 query에서 비교한다. 별도 stall collector는 인위적 지연의 탐지율, 추가지연, stack 회수율과 kill-switch 오탐으로 평가한다.",
+        "caveat": "회사 공식 프로젝트 설명이지만 성능수치는 특정 workload와 장비의 결과다. 전략모델·label·위험한도·실제 주문성과 또는 P&L은 공개하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "column-wise parsing과 packing으로 CPU overhead가 57% 줄었다고 보고했다.",
+            "quote": "CPU overhead decreased by 57%",
+            "location": "HRT, Intern Spotlight: 2025 Software Engineering Summer Projects, SmallGrid section, lines 132-134, accessed 2026-11-12",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2025-software-engineering-summer-projects/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "자주 filter하는 column의 Z-ordering으로 평균 query time이 20~25% 개선됐다.",
+            "quote": "20-25% improvement in average query time",
+            "location": "HRT, same article, Iceberg Z-ordering section, lines 178-180, accessed 2026-11-12",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2025-software-engineering-summer-projects/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "production machine의 짧은 stall에서 stack unwind가 추가 지연을 만들었다.",
+            "quote": "100 microsecond stalls ... ~15 microseconds longer",
+            "location": "HRT, same article, Stall Monitor Testing, lines 218-226, accessed 2026-11-12",
+            "url": "https://www.hudsonrivertrading.com/hrtbeat/intern-spotlight-2025-software-engineering-summer-projects/",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-12-5",
+        "question": "거래기록과 주문규칙을 정확히 맞추는 일이 왜 수익 기반인가?",
+        "summary": "Jane Street는 내부 전화거래와 익명 public tape를 시간·수량·가격으로 맞춰 불일치를 찾고 split print를 처리하는 도구를 소개했다. 같은 Primary Peg도 MEMX와 IEX의 resting·재량체결 규칙이 달라 rulebook을 OCaml·FIX와 test로 옮겼다. 예측 alpha보다 position·체결·결제 상태를 정확히 만드는 production engineering 사례다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "OTC나 음성거래에서는 내부 기록과 public tape가 같은 경제적 거래를 다른 모양으로 표현할 수 있다. Jane Street의 공식 글은 익명 tape에서 시간·수량·가격을 기준으로 내부 전화거래와 맞추고 불일치를 찾는 시스템을 설명한다. 평균가격 거래가 여러 print로 갈라지는 상황까지 처리해야 position과 사후분석이 일치한다. <!-- F1 -->",
+          "주문명도 충분한 명세가 아니다. MEMX와 IEX의 Primary Peg는 같은 이름이지만 resting 가격과 재량체결 범위가 다르다. 프로젝트는 두 rulebook을 읽고 OCaml·FIX 구현으로 옮긴 뒤 test로 revision을 확인했다. 이런 semantics가 simulator와 production에서 다르면 체결확률, queue 위치와 mark-out label이 모두 오염된다. <!-- F2 F3 -->",
+          "국내 채권시장에서도 예측모델 전에 내부 blotter, 공개체결, 정정·취소·분할보고를 같은 상태기계로 맞춰야 한다. venue·broker별 주문속성은 이름이 아니라 rulebook 문장, FIX field, 우선순위와 결제달력으로 versioning할 필요가 있다. 공개 글은 독립적으로 재현된 전략성과나 P&L을 제시하지 않으므로, 수익 연결은 대사오류와 운영위험을 줄이는 간접경로로만 해석한다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "국고채 OTC·장내·선물 blotter를 공개체결과 시간·수량·가격 tolerance로 맞추고 분할·평균가격·정정취소 상태를 구분한다. 자동대사율, false match, 미확인 position, 수정건수와 simulation-fill 괴리를 평가한다.",
+        "caveat": "회사 공식 기술 프로젝트 설명이다. 도구의 독립 재현, 전략별 성과, 모델 label·위험한도나 P&L은 공개하지 않아 수익효과를 직접 주장할 수 없다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "내부 전화거래 기록과 익명 public tape를 대조해 불일치를 표시하는 시스템을 만들었다.",
+            "quote": "flags discrepancies",
+            "location": "Jane Street, What the TDOE interns have wrought, 2026 edition, trade reconciliation section, lines 61-71, accessed 2026-11-12",
+            "url": "https://blog.janestreet.com/tdoe-intern-projects-2026/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "MEMX와 IEX의 Primary Peg는 같은 이름이지만 각 거래소에서 다르게 정의된다.",
+            "quote": "defined differently by each",
+            "location": "Jane Street, same article, Primary Peg section, lines 75-81, accessed 2026-11-12",
+            "url": "https://blog.janestreet.com/tdoe-intern-projects-2026/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "거래소 명세를 OCaml·FIX로 구현한 뒤 광범위한 test로 revision을 검증했다.",
+            "quote": "run extensive tests to verify their revisions",
+            "location": "Jane Street, same article, Primary Peg section, lines 80-81, accessed 2026-11-12",
+            "url": "https://blog.janestreet.com/tdoe-intern-projects-2026/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-14": {
+    "styleVersion": 2,
+    "editorialRevision": 3,
+    "title": "초단기 예측은 비용을 넘지 못할 때 어디에서 가치가 생기는가",
+    "intro": "오늘의 다섯 자료는 AI의 채권시장 가치가 예측정확도 하나로 결정되지 않음을 보여준다. 주문흐름 모형은 방향을 맞혀도 비용을 넘지 못할 수 있고, 청산 operator는 입력 변화에 안정적이어야 하며, AI 인프라 투자는 회사채 조달위험으로 되돌아온다. 퀀트사의 공개자료도 같은 결론을 뒷받침한다.",
+    "closing": "한국 채권 데스크의 공통 과제는 모델을 더 크게 만드는 일이 아니다. 예측을 체결확률·impact·조달비용과 연결하고, 연구시점 정보를 엄격히 고정하며, production에서 신호와 시장반응이 어떻게 달라지는지 짧은 주기로 확인해야 한다. 공개되지 않은 P&L은 추정하지 않고 각 연결고리의 실패기준을 측정하는 편이 재현 가능하다.",
+    "headings": [
+      "sub-second 예측이 거래비용을 넘지 못하면 어디에 써야 하는가",
+      "청산경로 전체를 배우는 operator는 재고변화에 어떻게 견디는가",
+      "AI 인프라 붐은 회사채 조달위험으로 어떻게 돌아오는가",
+      "실시간 credit 도구는 어떤 데이터 연결에서 실무가치가 생기는가",
+      "자기 주문이 시장을 바꿀 때 백테스트를 어떻게 믿을 수 있는가"
+    ],
+    "notes": [
+      {
+        "id": "generated-2026-11-14-1",
+        "question": "sub-second 예측이 거래비용을 넘지 못하면 어디에 써야 하는가?",
+        "summary": "전체 주문사건으로 사전학습한 300M parameter 모형은 BTC의 sub-second 방향예측에서 고전 기준을 앞서고 ETH·SOL에도 전이됐다. 그러나 예측폭은 약 2bp의 one-way 비용을 넘지 못했고, GPU 연산지연 4.0ms도 feed·gateway·network를 제외해 실행 alpha보다 adverse-selection 통제에 적합하다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "연구는 개별 주문의 추가·취소·체결을 순서대로 생성하도록 사전학습한 모형이 짧은 구간의 가격과 변동성도 읽을 수 있는지 묻는다. Bitstamp와 Bitfinex의 전체 주문사건으로 300M parameter 생성모형을 만든 뒤 BTC의 microprice return과 realized volatility를 예측하도록 미세조정했다. 전통적 order-flow와 gradient-boosting 기준보다 방향 분류가 좋아졌고, 별도 재학습 없이 ETH와 SOL로 옮겼을 때도 유의미한 전이가 나타났다. <!-- F1 -->",
+          "통계적 우위가 곧 거래 가능한 alpha는 아니었다. 저자들이 계산한 sub-second 예측폭은 one-way spread와 fee 약 2bp를 넘지 못했다. 따라서 가장 가까운 용도는 시장방향 베팅보다 나쁜 체결을 피하고, 주문을 취소하거나 호가폭을 조정하는 것이다. 이때 평가지표도 정확도만이 아니라 비용차감 mark-out, 체결률과 취소 뒤 놓친 기회를 함께 보아야 한다. <!-- F2 -->",
+          "배포 가능성은 별도 문제다. 합쳐진 GPU 경로는 중앙지연 4.0ms를 기록했지만 feed handler, gateway와 network가 빠져 있어 tick-to-trade 수치가 아니다. 미세조정 자료도 단일 BTC 자산과 짧은 holdout에 집중돼 있다. 국채선물에 옮기려면 행사일·야간·금통위처럼 다른 국면을 분리하고 전체 주문경로의 꼬리지연과 함께 재검증해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국채선물 L3 사건열을 사전학습하고 microprice mark-out과 realized volatility head를 붙인다. 선형 order-flow·tree·소형 sequence model과 같은 비용·지연 예산으로 비교해 1·5·20ms 예측력, 비용차감 mark-out, 취소정확도와 p99 inference를 평가한다.",
+        "caveat": "두 암호자산 거래소의 짧은 기간과 단일 BTC 미세조정에 기반한 연구다. 보고한 지연은 전체 tick-to-trade가 아니며 예측폭도 거래비용을 넘지 않아 실거래 수익증거가 아니다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "두 거래소의 Level-3 주문흐름으로 300M parameter 생성모형을 사전학습하고 BTC 예측에 미세조정했다.",
+            "quote": "300M-parameter generative model",
+            "location": "arXiv:2611.14117v1, Abstract and Data, lines 55-68 and 104-110, accessed 2026-11-14",
+            "url": "https://arxiv.org/html/2611.14117v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "sub-second 예측폭은 저자들이 둔 약 2bp one-way spread·fee 비용을 넘지 못했다.",
+            "quote": "None of the sub-second forecasts clear a ~2 bps one-way cost",
+            "location": "arXiv:2611.14117v1, Economic scale and trading costs, lines 327-338, accessed 2026-11-14",
+            "url": "https://arxiv.org/html/2611.14117v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "합쳐진 H100 연산경로의 중앙지연은 4.0ms였지만 전체 거래경로는 포함하지 않았다.",
+            "quote": "That figure—4.0 ms",
+            "location": "arXiv:2611.14117v1, Latency and limitations, lines 338-353, accessed 2026-11-14",
+            "url": "https://arxiv.org/html/2611.14117v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-14-2",
+        "question": "청산경로 전체를 배우는 operator는 재고변화에 어떻게 견디는가?",
+        "summary": "일반 transient-impact kernel의 최적청산 지도는 가격신호·충격·재고 변화에 국소 Lipschitz이며 GRU로 근사할 수 있다. q=1 정책을 학습해 신호와 출력을 재척도한 방식은 큰 미관측 재고에 안정적이었고, 지수 kernel을 잘못 둔 기준의 평균 regret도 0.93bp 미만이었지만 모두 모의실험 결과다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "채권 청산은 다음 가격 한 점보다 남은 재고를 시간에 걸쳐 어떻게 줄일지를 결정한다. 연구는 가격신호, temporary impact, transient-impact kernel과 초기재고를 입력받아 최적 실행경로를 내는 operator map을 정의한다. 이 지도가 입력 변화에 국소 Lipschitz임을 증명해 작은 조건 변화가 해를 무한히 흔들지 않음을 보였고, 이를 GRU가 근사할 이론적 근거로 삼았다. <!-- F1 -->",
+          "초기재고를 단순 입력값으로 넣은 network는 학습범위를 벗어난 큰 재고에서 오차가 커졌다. 반면 q=1 정책만 배우고 가격신호와 출력경로를 재척도한 구조는 문제의 동차성을 직접 사용해 외삽이 안정적이었다. 이는 큰 주문을 무작정 학습자료에 추가하기보다 실행문제의 scaling law를 모델 구조에 넣는 편이 나을 수 있음을 뜻한다. <!-- F2 -->",
+          "경제성 검증에서는 true kernel과 지수 kernel 기준을 비교했고 평균 regret은 0.93bp 미만이었다. 다만 작은 평균도 꼬리손실이나 completion risk를 가릴 수 있고, kernel의 수학적 적합도가 경제적 손실 순서와 일치하지 않았다. 실제 국고채에서는 거래시간대별 impact decay와 참여율 제약을 추정하고 가격오차 대신 비용·재고·regret 분포로 비교해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국고채·선물의 체결 뒤 impact decay를 시간대·변동성·재고별 kernel로 추정한다. GRU operator와 지수 kernel 기준을 동일 목표 DV01에서 비교해 구현손실, completion risk, 최대참여율, p95 regret과 재고배수 OOD를 평가한다.",
+        "caveat": "이론적 안정성 결과와 모의 가격경로·kernel 실험이다. 특정 채권의 실제 주문장과 시장충격에 보정되지 않았고 실거래 P&L을 제시하지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "최적청산 해의 operator map은 가격신호와 impact 조건의 변화에 국소 Lipschitz이다.",
+            "quote": "locally Lipschitz",
+            "location": "arXiv:2611.14245v1, Abstract and stability theorem, lines 63-79, accessed 2026-11-14",
+            "url": "https://arxiv.org/html/2611.14245v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "재고 동차성을 이용하면 q=1 정책을 학습한 뒤 다른 초기재고에 재척도할 수 있다.",
+            "quote": "it is only necessary to learn the optimal strategy corresponding to an initial inventory of q=1",
+            "location": "arXiv:2611.14245v1, Inventory rescaling, lines 1134-1164, accessed 2026-11-14",
+            "url": "https://arxiv.org/html/2611.14245v1",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "모의실험에서 잘못 지정한 지수 kernel 기준의 평균 regret은 0.93bp 미만이었다.",
+            "quote": "mean regret is below 0.93 basis points",
+            "location": "arXiv:2611.14245v1, Numerical results and regret, lines 1368-1528, accessed 2026-11-14",
+            "url": "https://arxiv.org/html/2611.14245v1",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-14-3",
+        "question": "AI 인프라 붐은 회사채 조달위험으로 어떻게 돌아오는가?",
+        "summary": "연준 연구진의 중간 시나리오는 데이터센터 관련 투자가 2024년 약 $100bn에서 2027년 말 $880bn 이상으로 늘 것으로 추정한다. Hyperscaler는 현금흐름에서 회사채·장기 lease 기반 조달로 이동했고, 사업자별 spread 차이는 커지고 있다. 전망의 취소율·공기 가정이 커 인과적 신용예측으로 읽을 수는 없다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "AI 인프라 투자가 채권에 미치는 영향은 발표된 설비계획과 실제 자금조달을 구분해야 보인다. 연준 연구진은 2026년 5월까지의 계획, 과거 취소율과 공기를 이용해 시나리오를 만들었다. 중간 경로에서 데이터센터 관련 투자는 2024년 약 $100bn에서 2027년 말 $880bn 이상으로 늘지만, 이는 실현액이 아니라 신규계획과 공사조건에 민감한 전망이다. <!-- F1 -->",
+          "조달구조도 변했다. Hyperscaler는 기존 현금흐름 중심에서 회사채와 장기 lease로 담보된 off-balance-sheet 구조를 함께 쓰기 시작했다. 전력접속, 장비와 건설인력의 병목은 완공을 늦추고 외부자금 필요를 높일 수 있다. 따라서 같은 AI theme 안에서도 순차입, lease 의무와 project 실행률을 발행사별로 분리해야 한다. <!-- F2 -->",
+          "연구는 고레버리지 사업자의 bond spread가 더 크게 움직였고 confidence shock이 financing capacity를 제약할 수 있다고 설명한다. 그러나 이 관측은 AI 투자가 spread를 인과적으로 넓혔다는 추정이 아니다. 한국 시장에서는 발표액을 실현 capex로 취급하지 말고 착공·취소·전력접속과 발행비용을 같은 issuer-quarter panel에서 추적해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국내 데이터센터·전력망·반도체 설비의 발표액, 착공·취소와 PF·회사채·lease 의무를 issuer-quarter panel로 만든다. 동일등급 비AI 기업 대비 20·60·120거래일 spread, capex 실행률, 순차입과 전력접속 지연을 평가한다.",
+        "caveat": "연준 연구진의 예비 FEDS 보고서이며 투자전망은 취소율·공기·신규계획 가정에 민감하다. 발행사 spread 관측은 AI 투자의 인과효과나 미래 부도 예측이 아니다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "중간 시나리오는 데이터센터 관련 투자가 2027년 말 $880bn을 넘을 것으로 추정한다.",
+            "quote": "as of May 2026 ... from about $100 billion in 2024 to over $880 billion by the end of 2027",
+            "location": "Federal Reserve FEDS 2026-074, Section 3, p.6, lines 181-197, accessed 2026-11-14",
+            "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "Hyperscaler는 현금흐름 중심에서 회사채와 장기 lease 기반 구조를 포함한 debt financing으로 이동했다.",
+            "quote": "debt financing",
+            "location": "Federal Reserve FEDS 2026-074, Section 3, p.8, lines 251-255, accessed 2026-11-14",
+            "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "투자자 신뢰 충격은 bond spread를 빠르게 악화시켜 추가 확장을 위한 자금조달을 제약할 수 있다.",
+            "quote": "bond spreads",
+            "location": "Federal Reserve FEDS 2026-074, Section 3, p.9, lines 260-269, accessed 2026-11-14",
+            "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-14-4",
+        "question": "실시간 credit 도구는 어떤 데이터 연결에서 실무가치가 생기는가?",
+        "summary": "Citadel Securities는 flow·positioning·history를 결합한 Breakout Probability와 Positioning NowCast, corporate-bond spread의 실시간 heat map을 공개했다. 200PB 이상 데이터 규모는 확인되지만 feature·label·검증결과·P&L은 비공개여서, 수익화는 거래·위험 의사결정까지의 연결경로로만 추론해야 한다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "회사 공개자료에서 확인되는 것은 범용 AI 선언보다 어떤 데이터를 어떤 의사결정 화면에 붙였는지다. Breakout Probability와 Positioning NowCast는 market flow, positioning data와 historical trend를 결합한다. 별도 실시간 heat map은 investment-grade corporate bond spread를 trader와 client가 맞춤형으로 보게 한다. 이는 비정형 문서요약보다 흐름과 상대가치를 즉시 탐색하는 도구에 가깝다. <!-- F1 F2 -->",
+          "연구생산을 받치는 규모도 공개됐다. 회사는 200PB 이상의 데이터를 운용한다고 밝혔다. 다만 데이터 크기가 곧 예측력은 아니다. 원문에는 각 도구의 feature, target, 학습구간, calibration, 실제 주문반영 규칙이나 P&L이 없어 비밀전략이나 성과를 역추론할 근거가 없다. <!-- F3 -->",
+          "한국 채권 데스크가 복제할 부분은 하나의 dashboard가 아니라 데이터에서 행동까지의 측정 가능한 연결이다. flow와 inventory proxy, curve-relative spread를 종목별로 보여주고, 사용 전후 RFQ 응답과 가격개선·mark-out·risk override를 기록해야 한다. 도구가 빠른 판단을 돕더라도 crowding이나 같은 신호의 동시반응은 별도 stress test가 필요하다. <!-- F1 F2 F3 -->"
+        ],
+        "idea": "국고채·회사채의 거래흐름, dealer inventory proxy, 발행·ETF flow와 curve-relative spread를 heat map으로 만든다. 도구 사용 전후 RFQ 응답시간, 가격개선, dealer 집중도, 5·30분 mark-out과 risk override를 비교한다.",
+        "caveat": "회사 컨퍼런스의 공식 요약이다. 도구와 데이터규모는 확인되지만 모델구조·label·검증결과·위험한도·전략별 P&L은 공개되지 않아 수익기여를 직접 주장할 수 없다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "공개 도구는 market flow, positioning data와 historical trend를 결합한다.",
+            "quote": "combine market flows, positioning data and historical trends",
+            "location": "Citadel Securities, Technology, Scale and Execution, Key Takeaways, lines 72-80, accessed 2026-11-14",
+            "url": "https://www.citadelsecurities.com/news-and-insights/future-of-global-markets-2026-conference/technology-scale-execution/?series=future-of-global-markets-2026-conference",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "실시간 investment-grade credit heat map은 corporate bond spread를 맞춤 표시한다.",
+            "quote": "real-time view of corporate bond spreads",
+            "location": "Citadel Securities, same article, The future is human, lines 131-141, accessed 2026-11-14",
+            "url": "https://www.citadelsecurities.com/news-and-insights/future-of-global-markets-2026-conference/technology-scale-execution/?series=future-of-global-markets-2026-conference",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "회사는 200PB가 넘는 데이터를 운용한다고 밝혔다.",
+            "quote": "over 200 petabytes of data",
+            "location": "Citadel Securities, same article, Infrastructure and talent, lines 104-113, accessed 2026-11-14",
+            "url": "https://www.citadelsecurities.com/news-and-insights/future-of-global-markets-2026-conference/technology-scale-execution/?series=future-of-global-markets-2026-conference",
+            "verification": "primary"
+          }
+        ]
+      },
+      {
+        "id": "generated-2026-11-14-5",
+        "question": "자기 주문이 시장을 바꿀 때 백테스트를 어떻게 믿을 수 있는가?",
+        "summary": "Optiver는 시장조성 ML이 예측대상에 직접 참여해 체결확률·경쟁자 행동·향후 데이터를 바꾸는 적대적 문제라고 설명한다. 백테스트는 시점가용 정보와 venue별 queue·tick·fee를 재현해야 하며, live 신호는 경쟁자의 적응으로 빠르게 소멸할 수 있다. 정량 성과는 공개하지 않아 연구→배포→관찰 절차의 사례로만 해석했다. <!-- F1 F2 F3 -->",
+        "parts": [
+          "일반적인 지도학습은 관측대상이 모델을 의식하지 않는다고 가정하기 쉽다. 시장조성에서는 모델의 주문이 체결되고 경쟁자의 호가취소와 spread 조정을 유발해 다음 자료를 바꾼다. Optiver 연구자는 이 때문에 model이 예측하려는 system의 일부라고 설명한다. 좋은 가격예측도 queue에서 밀리거나 나쁜 상대만 체결하면 경제적 목표를 달성하지 못한다. <!-- F1 -->",
+          "백테스트의 첫 조건은 그 시점에 실제 이용 가능했던 정보만 쓰는 것이다. 여기에 venue별 queue priority, fee, tick size와 order type을 그대로 재현해야 한다. 같은 상품도 규칙이 다르면 fill과 spread 경제성이 바뀐다. 한국 채권에서는 과거 호가를 재생하는 것만으로 부족하며 자신의 주문이 book과 경쟁자 반응을 바꾸는 counterfactual 오차를 shadow quote로 보정해야 한다. <!-- F2 -->",
+          "live 배포 뒤에는 과거에 유효했던 신호가 경쟁자의 적응으로 빠르게 소멸할 수 있다. 원문은 화려한 개발서사보다 지금 작동하는 모델을 강조하지만, 구체적 decay 속도나 P&L은 공개하지 않는다. 따라서 aggregate 손익이 무너지기 전에 signal calibration, queue-adjusted fill, adverse-selection mark-out과 regime drift를 따로 감시하고 중단기준을 사전에 고정해야 한다. <!-- F3 -->"
+        ],
+        "idea": "국채선물·전자 국고채에서 가격예측, 체결확률과 체결후 mark-out을 함께 label로 만들고 venue 규칙 버전을 feature store에 연결한다. event replay와 소량 shadow quote를 비교해 calibration, queue-adjusted fill, adverse-selection 비용과 drift 탐지시간을 평가한다.",
+        "caveat": "현직 연구자의 회사 공식 기술 해설이며 정량 backtest, 모델구조·label·위험한도와 전략별 P&L은 공개하지 않는다. production feedback의 일반 원리이지 특정 수익전략의 증거가 아니다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "시장조성 모델은 자신이 예측하려는 시장체계에 참여해 향후 반응과 자료를 바꾼다.",
+            "quote": "Your model is part of the system it's trying to predict",
+            "location": "Optiver, Machine learning in trading: an adversarial research problem, Modelling in a competitive system, accessed 2026-11-14",
+            "url": "https://prod-www.optiver.com/insights/technology-blog/machine-learning-in-trading-an-adversarial-research-problem/",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "유효한 백테스트는 각 시점에 실제 사용 가능했던 정보만 입력해야 한다.",
+            "quote": "information genuinely available at that moment",
+            "location": "Optiver, same article, Backtesting and the silent counterfactual, accessed 2026-11-14",
+            "url": "https://prod-www.optiver.com/insights/technology-blog/machine-learning-in-trading-an-adversarial-research-problem/",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "경쟁환경에서는 현재 작동하는지를 반복 관찰하는 것이 중요하다고 설명한다.",
+            "quote": "It's the one that works right now",
+            "location": "Optiver, same article, Backtesting and the silent counterfactual, accessed 2026-11-14",
+            "url": "https://prod-www.optiver.com/insights/technology-blog/machine-learning-in-trading-an-adversarial-research-problem/",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
   }
 }
