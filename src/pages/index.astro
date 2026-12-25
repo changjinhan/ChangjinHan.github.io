@@ -39,7 +39,7 @@ const work=[
 
     <section class="home-section home-bondnote" aria-labelledby="bond-title">
       <div class="section-bar"><h2 id="bond-title">§ Bondnote</h2><a href="/bondnote/">Archive →</a></div>
-      <p class="section-intro">A dated reading log on AI and the bond market.</p>
+      <p class="section-intro">Weekly desk notes on Korean rates, arbitrage and bond market research.</p>
       {latestBond&&<a class="editorial-row" href={bondUrl(latestBond)}><time datetime={latestBond.date}>{dateLabel(latestBond.date)}</time><strong lang={/[가-힣]/.test(latestBond.title)?'ko':'en'}>{latestBond.title}</strong><span class="row-kind">BRIEFING</span><span class="row-direction" aria-hidden="true">↗</span></a>}
     </section>
   </div>

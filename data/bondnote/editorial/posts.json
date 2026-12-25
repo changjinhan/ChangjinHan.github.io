@@ -24078,5 +24078,159 @@
         ]
       }
     ]
+  },
+  "2026-12-26": {
+    "styleVersion": 3,
+    "editorialRevision": 4,
+    "title": "WGBI 편입이 끝난 11월, 외국인은 왜 국고채를 팔았나",
+    "intro": "한국 국고채의 세계국채지수(WGBI) 편입이 11월 지수로 끝났다. 지수 매수가 사라진 첫 달의 외국인 수급을, 통화스왑 뒤에 남는 금리와 금리 커브의 움직임으로 읽는다.",
+    "closing": "12월 FOMC 인상으로 한미 정책금리 차이는 1%p로 벌어졌고, 정부는 12월 국고채 발행 계획을 2.2조원으로 잡아 1년 전 5.4조원보다 줄였다. 지수 매수라는 정해진 수요가 사라진 만큼, 앞으로 외국인 국고채 수요는 스왑베이시스와 내외금리차에 더 민감해질 수 있다는 것이 이 노트의 가설이다.",
+    "headings": [
+      "지수 매수가 끝난 뒤 외국인 국고채 수요는 무엇이 좌우하나"
+    ],
+    "notes": [
+      {
+        "id": "weekly-2026-12-26-1",
+        "question": "지수 매수가 끝난 첫 달, 외국인은 왜 국고채를 순매도했나?",
+        "summary": "FTSE Russell은 한국 국고채를 2026년 4월 지수부터 11월 지수까지 같은 크기로 여덟 번 나눠 세계국채지수(WGBI)에 넣었다. 지수 매수가 끝난 첫 달, 외국인은 장외에서 채권 1.7조원을 순매도했다. 금투협은 스왑베이시스가 12bp 수준까지 줄고 기준금리 인상 뒤 단기금리가 빠르게 올라 재정거래 유인이 커지지 못했다고 설명한다. <!-- F1 F3 F5 F6 -->",
+        "parts": [
+          "편입 일정은 2026년 4월 지수에서 시작해 11월 지수에서 끝났고, FTSE Russell이 예상한 한국 비중은 시가 기준 2.05%였다. 지수를 따라가는 자금은 보통 반영 직전 월말에 사기 때문에, 분할 편입과 관련된 마지막 예정 매수일은 10월 30일이었다. 외국인은 그 전달 약 8.5조원을 순매수했지만 지수 매수가 없던 달에는 1.7조원 순매도로 돌아섰다. 국채에서 1조9000억원, 통안채에서 2000억원가량을 팔았고, 보유잔고는 343.9조원으로 전체 발행잔액의 10.6%였다. <!-- F1 F2 F7 F8 F3 F9 F4 -->",
+          "왜 팔았는지는 스왑 뒤에 남는 금리로 보는 편이 이해하기 쉽다. 해외 투자자는 보통 달러를 원화로 바꾸는 통화스왑(CRS)과 함께 국고채를 사므로, 단순화하면 국고채 금리에서 스왑으로 내는 원화 금리를 뺀 부분이 달러 금리 위에 얹히는 이들의 몫이다. 원화 CRS 금리가 오르면 그 몫이 줄어든다. 금투협은 월중반 스왑베이시스(CRS 금리와 IRS 금리의 차이)가 12bp 수준까지 축소됐다고 밝혔다. 같은 달 한국은행이 기준금리를 3.25%로 올리자 국내 단기금리가 빠르게 상승해 재정거래 유인 확대가 제한됐다는 것이 금투협의 설명이다. 실제로 1년물 금리는 한 달 새 9.7bp 올랐다. <!-- F10 F5 F11 F6 F12 -->",
+          "그런데 외국인이 판 달에도 장기금리는 내렸다. 10년물은 16.7bp 내린 3.841%, 30년물은 23.7bp 내린 3.887%로 마감했고, 금투협은 글로벌 안전자산 선호 확대를 이유로 들었다. 단기는 오르고 장기는 내려 커브가 평탄해졌다. 선물에서는 흐름이 반대였다. 외국인은 11월 24일까지 닷새 동안 10년 국채선물을 25,808계약 순매수했고, 개인도 같은 달 채권 3조2134억원을 사들였다. 현물 매도와 선물 매수가 한 달 안에 겹친 만큼, 외국인을 하나의 수요로 묶어 읽기는 어렵다. <!-- F13 F14 F12 F15 F16 -->"
+        ],
+        "idea": "2025년 1월부터 2026년 11월까지 월별 외국인 국고채 순매수를 금투협 장외 기준과 금감원 상장채권 결제 기준으로 각각 정리하고, 1년 CRS-IRS 베이시스, 3년 국고채 금리와 1년 CRS 금리의 차이와 나란히 놓는다. WGBI 분할 편입 기간(2026년 4~10월 매수분)을 따로 표시해, 그 기간을 빼고도 베이시스 변화가 순매수 방향을 설명하는지 본다. 판단 기준은 편입 기간을 뺀 달 가운데 베이시스 변화와 순매수 방향이 맞는 달의 비율이다. 선물은 10년 선물 외국인 순매수와 현물 순매수의 방향이 엇갈린 주만 따로 모아 본다.",
+        "caveat": "한 달치 수급이다. 공개 통계로는 중앙은행, 연기금, 헤지펀드 가운데 누가 팔았는지 나눌 수 없다. 통계 기준에 따라 부호도 달라진다. 같은 달 금감원 상장채권 결제 기준으로는 11월 27일까지 0.8조원 순매수로 집계됐고, 외국인 보유 비중도 11.71%로 금투협 기준(10.6%)과 다르다. 금투협 수치는 보고서 원문 대신 이를 옮긴 보도로 확인했다. 외국인 매도가 금리를 움직였는지에 대한 인과관계는 이 노트가 보여 주지 않는다.",
+        "facts": [
+          {
+            "id": "F1",
+            "statement": "FTSE Russell은 한국 국고채를 여덟 번의 같은 크기 월별 분할로 2026년 4월 지수부터 11월 지수까지 WGBI에 편입했다.",
+            "quote": "eight equal monthly tranches, commencing with April 2026 index profiles and completed with November 2026 index profiles",
+            "location": "FTSE Russell notice, 16 January 2026, p.1 first paragraph, accessed 2026-12-25",
+            "url": "https://research.ftserussell.com/products/index-notices/home/getnotice/?id=2618428",
+            "verification": "primary"
+          },
+          {
+            "id": "F2",
+            "statement": "FTSE Russell은 2026년 1월 지수 기준으로 편입 대상 한국 국고채가 WGBI 시가총액의 2.05%를 차지할 것으로 예상했다.",
+            "quote": "representing 2.05% of the index",
+            "location": "FTSE Russell notice, 16 January 2026, p.1 \"Index Implementation Details and Projected Impact Analysis\", accessed 2026-12-25",
+            "url": "https://research.ftserussell.com/products/index-notices/home/getnotice/?id=2618428",
+            "verification": "primary"
+          },
+          {
+            "id": "F3",
+            "statement": "금투협 집계로 외국인은 11월 국내 채권을 1.7조원 순매도해 순매도로 돌아섰다.",
+            "quote": "이번달 외국인은 1.7조원 순매도로 전환하였다",
+            "location": "글로벌뉴스통신, 금투,2026년 11월 장외채권시장 동향 발표, 2026-12-10, 본문 외국인 투자자 단락, accessed 2026-12-25",
+            "url": "https://www.globalnewsagency.kr/news/articleView.html?idxno=510128",
+            "verification": "primary"
+          },
+          {
+            "id": "F4",
+            "statement": "11월 말 외국인의 국내 채권 보유잔고는 343.9조원으로 전체 발행잔액의 10.6%였다.",
+            "quote": "343.9조원(전체 발행잔액 대비 10.6%)을 기록하였다",
+            "location": "글로벌뉴스통신, 2026-12-10, 본문 외국인 보유잔고 단락, accessed 2026-12-25",
+            "url": "https://www.globalnewsagency.kr/news/articleView.html?idxno=510128",
+            "verification": "primary"
+          },
+          {
+            "id": "F5",
+            "statement": "금투협은 11월 중순 스왑베이시스가 12bp 수준까지 좁혀졌다고 밝혔다.",
+            "quote": "스왑베이시스는 12bp 수준까지 축소되었다",
+            "location": "글로벌뉴스통신, 2026-12-10, 본문 재정거래 유인 단락, accessed 2026-12-25",
+            "url": "https://www.globalnewsagency.kr/news/articleView.html?idxno=510128",
+            "verification": "primary"
+          },
+          {
+            "id": "F6",
+            "statement": "금투협은 기준금리 인상 영향으로 국내 단기금리가 빠르게 올라 재정거래 유인 확대가 제한된 가운데 외국인이 순매도했다고 설명했다.",
+            "quote": "단기금리가 빠르게 상승하며, 재정거래 유인 확대가 제한된",
+            "location": "글로벌뉴스통신, 2026-12-10, 본문 재정거래 유인 단락, accessed 2026-12-25",
+            "url": "https://www.globalnewsagency.kr/news/articleView.html?idxno=510128",
+            "verification": "primary"
+          },
+          {
+            "id": "F7",
+            "statement": "지수 추종 자금은 보통 반영 직전 월말에 매수하므로 WGBI 분할 편입과 관련된 마지막 예정 매수일은 10월 30일이었다.",
+            "quote": "making Oct. 30 the last scheduled buying date",
+            "location": "Aju Press, Foreigners turn bond sellers as WGBI phase-in winds down, 2026-11-30, WGBI phase-in paragraph, accessed 2026-12-25",
+            "url": "https://www.ajupress.com/view/20261130162042643",
+            "verification": "primary"
+          },
+          {
+            "id": "F8",
+            "statement": "금투협 자료를 인용한 보도에 따르면 외국인은 10월에 약 8.5조원을 순매수했다.",
+            "quote": "net buying about 8.5 trillion won in October",
+            "location": "Aju Press, Foreigners turn net sellers of Korean bonds again in November, 2026-12-10, paragraph 2, accessed 2026-12-25",
+            "url": "https://www.ajupress.com/view/20261210162149857",
+            "verification": "primary"
+          },
+          {
+            "id": "F9",
+            "statement": "외국인은 11월 국채를 1조9000억원, 통안채를 2000억원가량 순매도했다.",
+            "quote": "국채를 1조9000억원, 통화안정증권을 2000억원가량 순매도했다",
+            "location": "이투데이, 2026-12-10, 본문 외국인 단락, accessed 2026-12-25",
+            "url": "https://www.etoday.co.kr/news/view/2659535",
+            "verification": "primary"
+          },
+          {
+            "id": "F10",
+            "statement": "외국인은 보통 달러를 원화로 바꾸는 스왑과 함께 국고채를 사므로 국고채 금리와 통화스왑 금리의 차이가 수익을 좌우한다.",
+            "quote": "typically buy Korean bonds while swapping dollars into won",
+            "location": "Aju Press, 2026-12-10, paragraph 4, accessed 2026-12-25",
+            "url": "https://www.ajupress.com/view/20261210162149857",
+            "verification": "primary"
+          },
+          {
+            "id": "F11",
+            "statement": "한국은행의 11월 인상으로 기준금리는 3.25%가 됐다.",
+            "quote": "after the BOK's hike to 3.25 percent",
+            "location": "Aju Press, 2026-12-10, paragraph 10, accessed 2026-12-25",
+            "url": "https://www.ajupress.com/view/20261210162149857",
+            "verification": "primary"
+          },
+          {
+            "id": "F12",
+            "statement": "11월 국고채 1년물과 2년물 금리는 각각 9.7bp, 0.1bp 올랐다.",
+            "quote": "1년물과 2년물은 각각 9.7bp, 0.1bp 상승했다",
+            "location": "이투데이, 2026-12-10, 본문 금리 단락, accessed 2026-12-25",
+            "url": "https://www.etoday.co.kr/news/view/2659535",
+            "verification": "primary"
+          },
+          {
+            "id": "F13",
+            "statement": "11월 말 국고채 10년물은 16.7bp 내린 3.841%, 30년물은 23.7bp 내린 3.887%였다.",
+            "quote": "10년물은 16.7bp 내린 3.841%, 30년물은 23.7bp 하락한 3.887%를 기록했다",
+            "location": "이투데이, 2026-12-10, 본문 금리 단락, accessed 2026-12-25",
+            "url": "https://www.etoday.co.kr/news/view/2659535",
+            "verification": "primary"
+          },
+          {
+            "id": "F14",
+            "statement": "금투협은 글로벌 안전자산 선호 확대로 국고채 금리 하락세가 이어졌다고 설명했다.",
+            "quote": "글로벌 안전자산 선호 확대로",
+            "location": "글로벌뉴스통신, 2026-12-10, 본문 월후반 시황 단락, accessed 2026-12-25",
+            "url": "https://www.globalnewsagency.kr/news/articleView.html?idxno=510128",
+            "verification": "primary"
+          },
+          {
+            "id": "F15",
+            "statement": "거래소 자료로 외국인은 11월 24일까지 다섯 거래일 동안 10년 국채선물을 25,808계약 순매수했다.",
+            "quote": "net 25,808 contracts in 10-year government bond futures over the five sessions through Nov. 24",
+            "location": "Aju Press, 2026-11-30, futures paragraph, accessed 2026-12-25",
+            "url": "https://www.ajupress.com/view/20261130162042643",
+            "verification": "primary"
+          },
+          {
+            "id": "F16",
+            "statement": "개인투자자는 11월 채권을 3조2134억원 순매수했다.",
+            "quote": "개인투자자의 채권 순매수액은 3조2134억원으로",
+            "location": "이투데이, 2026-12-10, 본문 개인 단락, accessed 2026-12-25",
+            "url": "https://www.etoday.co.kr/news/view/2659535",
+            "verification": "primary"
+          }
+        ]
+      }
+    ]
   }
 }

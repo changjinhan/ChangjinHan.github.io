@@ -9,6 +9,7 @@ const {post,article}=Astro.props;
 const notes=article?[article]:post.articles;
 const original=article?bondArticles.find(a=>a.id===article.id):bondData.briefings.find(b=>b.id===post.id);
 const title=article?article.heading:post.title;
+const weekly=post.format==='weekly';
 const noteMd=new MarkdownIt({html:false,breaks:false,linkify:false});
 const render=(s)=>noteMd.renderInline(stripFacts(s).replace(/[^]*/g,''));
 const index=bondPosts.findIndex(p=>p.id===post.id);
@@ -30,12 +31,12 @@ const evidenceNotes=notes.map(note=>({...note, primary:note.facts.filter(f=>f.ve
     <div class="bn-cover-meta"><span>FIXED INCOME / FIELD NOTES</span><time datetime={post.date}>{dateLabel(post.date)}</time></div>
     <h1 lang="ko">{title}</h1>
     <p class="bn-deck" lang="ko" set:html={render(article?article.question:post.intro)}/>
-    <div class="bn-byline"><span>{article?'Research note':`${post.articles.length} notes`}</span><span>{article?Math.max(2,Math.ceil(post.readMinutes/5)):post.readMinutes} min read</span><a href="#evidence">Sources & evidence ↓</a></div>
+    <div class="bn-byline"><span>{article?(weekly?'Desk note':'Research note'):weekly?'Weekly desk note':`${post.articles.length} notes`}</span><span>{article?Math.max(2,Math.ceil(post.readMinutes/5)):post.readMinutes} min read</span><a href="#evidence">Sources & evidence ↓</a></div>
   </header>
   <div class="bn-reader-grid">
     <article class="bn-manuscript">
       {notes.map((note,i)=><section class="bn-note" id={'note-'+note.id}>
-        {!article&&<header class="bn-note-heading"><span class="bn-number">{String(i+1).padStart(2,'0')}</span><div><span class="bn-label">RESEARCH NOTE</span><h2 lang="ko"><a href={articleUrl(note)}>{note.heading}</a></h2></div></header>}
+        {!article&&<header class="bn-note-heading"><span class="bn-number">{String(i+1).padStart(2,'0')}</span><div><span class="bn-label">{weekly?'DESK NOTE':'RESEARCH NOTE'}</span><h2 lang="ko"><a href={articleUrl(note)}>{note.heading}</a></h2></div></header>}
         {!article&&<p class="bn-question" lang="ko">{note.question}</p>}
         <aside class="bn-takeaway"><span class="bn-label">IN BRIEF</span><p lang="ko" set:html={render(note.summary)}/></aside>
         <div class="bn-story" lang="ko">{note.paragraphs.map(part=><p set:html={render(part)}/>)}</div>
@@ -52,11 +53,11 @@ const evidenceNotes=notes.map(note=>({...note, primary:note.facts.filter(f=>f.ve
           <a class="bn-evidence-link" href={'#sources-'+note.id}>Publication links ↑</a>
         </div></details>)}
       </section>
-      <details class="original-details" id="original"><summary>Show the original briefing text</summary><div class="prose" lang="ko" set:html={md.render(original.body.replace(/[^]*/g,''))}/></details>
+      <details class="original-details" id="original"><summary>{weekly?'Show the manuscript and source list':'Show the original briefing text'}</summary><div class="prose" lang="ko" set:html={md.render(original.body.replace(/[^]*/g,''))}/></details>
       <Ad name="article-end"/>
       <nav class="bn-next" aria-label="Other briefings">{article?<a href={bondUrl(post)}>Read the full briefing ↗</a>:<>{older&&<a href={bondUrl(older)}><span>← Previous briefing</span><strong>{dateLabel(older.date)}</strong></a>}{newer&&<a href={bondUrl(newer)}><span>Next briefing →</span><strong>{dateLabel(newer.date)}</strong></a>}</>}</nav>
     </article>
-    {!article&&<aside class="bn-side"><details open data-bn-contents><summary>In this briefing</summary>{notes.map((note,i)=><a href={'#note-'+note.id}><span>{String(i+1).padStart(2,'0')}</span><span lang="ko">{note.heading}</span></a>)}<a href="#closing">After reading</a><a href="#evidence">Sources & evidence</a></details><div class="bn-side-footer">BONDNOTE<br/>A daily reading notebook.</div></aside>}
+    {!article&&<aside class="bn-side"><details open data-bn-contents><summary>In this briefing</summary>{notes.map((note,i)=><a href={'#note-'+note.id}><span>{String(i+1).padStart(2,'0')}</span><span lang="ko">{note.heading}</span></a>)}<a href="#closing">After reading</a><a href="#evidence">Sources & evidence</a></details><div class="bn-side-footer">BONDNOTE<br/>{weekly?'A weekly desk notebook.':'A daily reading notebook.'}</div></aside>}
   </div>
 </div>
 </Shell>
