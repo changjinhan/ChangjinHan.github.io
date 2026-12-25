@@ -86,3 +86,23 @@ test('English month/year anchors support translated dates without allowing a dif
  assert.notEqual(entry.notes[0].parts[1],before);
  assert.throws(()=>validateEditorial(day,entry),/untracked number 6/);
 });
+
+test('weekly desk notes hold one to three notes while daily entries keep five',()=>{
+ const weekly=source.briefings.find(b=>editorial[b.date].styleVersion===3);
+ assert.ok(weekly,'a weekly fixture is required');
+ validateEditorial(weekly,editorial[weekly.date]);
+ const crowded=structuredClone(weekly);
+ crowded.articles=[0,1,2,3].map(i=>({...weekly.articles[0],id:`${weekly.articles[0].id}-${i}`}));
+ assert.throws(()=>validateEditorial(crowded,editorial[weekly.date]),/one to three notes/);
+ const revision=structuredClone(editorial[weekly.date]);revision.editorialRevision=3;
+ assert.throws(()=>validateEditorial(weekly,revision),/weekly editorial revision 4/);
+ const shortDaily=structuredClone(briefing);shortDaily.articles=shortDaily.articles.slice(0,1);
+ assert.throws(()=>validateEditorial(shortDaily,editorial[briefing.date]),/exactly five/);
+});
+
+test('abbreviated month-day anchors support Korean dates without allowing another day',()=>{
+ const weekly=source.briefings.find(b=>editorial[b.date].styleVersion===3);
+ const entry=structuredClone(editorial[weekly.date]);
+ entry.notes[0].parts[0]=entry.notes[0].parts[0].replace('10월 30일','10월 31일');
+ assert.throws(()=>validateEditorial(weekly,entry),/untracked number 31/);
+});

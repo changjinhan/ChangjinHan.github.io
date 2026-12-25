@@ -19,7 +19,7 @@ test('Bondnote preserves every date, article ID, editorial paragraph and source 
   assert.equal(new Set(bondArticles.map(a=>a.id)).size,bondArticles.length);
   for(const p of bondPosts){
     const html=fs.readFileSync(`dist${bondUrl(p)}index.html`,'utf8');
-    assert.ok(html.includes('Show the original briefing text'));
+    assert.ok(html.includes(p.format==='weekly'?'Show the manuscript and source list':'Show the original briefing text'));
     assert.equal(p.articles.length,bondData.briefings.find(b=>b.id===p.id).articles.length);
     for(const a of p.articles){assert.ok(a.paragraphs.length>0);assert.ok(fs.existsSync(`dist${articleUrl(a)}index.html`));for(const l of a.links)assert.ok(html.includes(l.url.replaceAll('&','&amp;')),l.url);}
   }
@@ -34,7 +34,7 @@ test('Markdown source links in a research note lead render as clickable links',(
 test('Bondnote archive shows the redesigned daily and research entries',()=>{
   const html=fs.readFileSync('dist/bondnote/index.html','utf8');
   assert.ok(html.includes(bondPosts[0].title));
-  assert.ok(html.includes('Questions, research, and desk notes.'));
+  assert.ok(html.includes('Korean rates, arbitrage and the research behind them.'));
   assert.ok(!html.includes('<!-- F'));
 });
 test('Sites importer keeps existing articles and brings over the edited new briefing',()=>{

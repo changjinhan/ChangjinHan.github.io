@@ -1,5 +1,10 @@
 export const STYLE_VERSION = 2;
 export const EDITORIAL_REVISION = 3;
+// From December 2026 Bondnote is a weekly desk note: one to three notes per entry,
+// with the same evidence ledger. Daily entries keep the original five-note contract.
+export const WEEKLY_STYLE_VERSION = 3;
+export const WEEKLY_EDITORIAL_REVISION = 4;
+export const isWeekly = entry => entry?.styleVersion === WEEKLY_STYLE_VERSION;
 // The existing archive was restyled on this date; later notes require primary evidence.
 export const ARCHIVE_CUTOFF = '2026-10-04';
 export const stripFacts = text => String(text || '').replace(/<!--\s*F\d+(?:\s+F\d+)*\s*-->/g, '').trim();
@@ -8,9 +13,12 @@ const refs = text => [...String(text).matchAll(/<!--\s*(F\d+(?:\s+F\d+)*)\s*-->/
 
 // English month names in primary passages support the same Korean numeric dates.
 // The 1 in the metric name macro-F1 is an identifier, not a reported magnitude.
+// Abbreviated month-day anchors such as "Oct. 30" likewise support "10월 30일".
 const numericTokens = text => {
  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
- const expanded=String(text).replace(/\bmacro-F1\b/gi,'macro-F').replace(new RegExp('\\b('+months.join('|')+')\\s+(\\d{4})\\b','g'),(_,month,year)=>String(months.indexOf(month)+1)+' '+year);
+ const short=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sept?','Oct','Nov','Dec'];
+ const expanded=String(text).replace(/\bmacro-F1\b/gi,'macro-F').replace(new RegExp('\\b('+months.join('|')+')\\s+(\\d{4})\\b','g'),(_,month,year)=>String(months.indexOf(month)+1)+' '+year)
+  .replace(new RegExp('\\b('+short.join('|')+')\\.\\s+(\\d{1,2})\\b','g'),(_,month,day)=>String(short.findIndex(m=>new RegExp('^'+m+'$').test(month))+1)+' '+day);
  return expanded.match(/\d+(?:[,.]\d+)*/g)||[];
 };
 
@@ -42,9 +50,14 @@ export function sourceLinks(source) {
 // is deliberately distinct from a passage re-read in the primary publication.
 export function validateEditorial(briefing, entry) {
   const fail = message => { throw new Error(`${briefing.date}: ${message}`); };
-  if (briefing.articles.length !== 5) fail('exactly five research notes required');
-  if (entry?.styleVersion !== STYLE_VERSION) fail('paper-report editorial version 2 required');
-  if (entry.editorialRevision !== EDITORIAL_REVISION) fail('clear research editorial revision 3 required');
+  if (isWeekly(entry)) {
+    if (briefing.articles.length < 1 || briefing.articles.length > 3) fail('a weekly entry holds one to three notes');
+    if (entry.editorialRevision !== WEEKLY_EDITORIAL_REVISION) fail('weekly editorial revision 4 required');
+  } else {
+    if (briefing.articles.length !== 5) fail('exactly five research notes required');
+    if (entry?.styleVersion !== STYLE_VERSION) fail('paper-report editorial version 2 required');
+    if (entry.editorialRevision !== EDITORIAL_REVISION) fail('clear research editorial revision 3 required');
+  }
   for (const key of ['title', 'intro', 'closing']) if (!entry[key]?.trim()) fail(`${key} missing`);
   if (!Array.isArray(entry.headings) || entry.headings.length !== briefing.articles.length) fail('heading count mismatch');
   if (!Array.isArray(entry.notes) || entry.notes.length !== briefing.articles.length) fail('note count mismatch');
@@ -102,7 +115,7 @@ export function buildPosts(data, editorial) {
         caveats: [note.caveat], facts: note.facts, links: sourceLinks(source).length ? sourceLinks(source) : [{url: `https://changjinhan.github.io/bondnote/${briefing.date}/#original`, label: 'Archive record · original source URL unavailable'}], tags: source.tags};
     });
     const text = [entry.intro, entry.closing, ...articles.flatMap(a => [a.summary, ...a.paragraphs, ...a.implications, ...a.caveats])].join('');
-    return {id: briefing.id, date: briefing.date, styleVersion: STYLE_VERSION, editorialRevision: EDITORIAL_REVISION, title: entry.title,
+    return {id: briefing.id, date: briefing.date, format: isWeekly(entry) ? 'weekly' : 'daily', styleVersion: entry.styleVersion, editorialRevision: entry.editorialRevision, title: entry.title,
       intro: entry.intro, closing: entry.closing, edited: true, articles,
       sourceIds: articles.map(a => a.id), readMinutes: Math.max(3, Math.ceil(stripFacts(text).length / 550))};
   }).sort((a, b) => b.date.localeCompare(a.date));
