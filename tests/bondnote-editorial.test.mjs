@@ -87,13 +87,16 @@ test('English month/year anchors support translated dates without allowing a dif
  assert.throws(()=>validateEditorial(day,entry),/untracked number 6/);
 });
 
-test('weekly desk notes hold one to three notes while daily entries keep five',()=>{
+test('weekly desk notes cover five to ten topics while daily entries keep five',()=>{
  const weekly=source.briefings.find(b=>editorial[b.date].styleVersion===3);
  assert.ok(weekly,'a weekly fixture is required');
+ assert.ok(weekly.articles.length>=5);
  validateEditorial(weekly,editorial[weekly.date]);
+ const short=structuredClone(weekly);short.articles=short.articles.slice(0,4);
+ assert.throws(()=>validateEditorial(short,editorial[weekly.date]),/5 to 10 notes/);
  const crowded=structuredClone(weekly);
- crowded.articles=[0,1,2,3].map(i=>({...weekly.articles[0],id:`${weekly.articles[0].id}-${i}`}));
- assert.throws(()=>validateEditorial(crowded,editorial[weekly.date]),/one to three notes/);
+ crowded.articles=Array.from({length:11},(_,i)=>({...weekly.articles[0],id:`${weekly.articles[0].id}-t${i}`}));
+ assert.throws(()=>validateEditorial(crowded,editorial[weekly.date]),/5 to 10 notes/);
  const revision=structuredClone(editorial[weekly.date]);revision.editorialRevision=3;
  assert.throws(()=>validateEditorial(weekly,revision),/weekly editorial revision 4/);
  const shortDaily=structuredClone(briefing);shortDaily.articles=shortDaily.articles.slice(0,1);

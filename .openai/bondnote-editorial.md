@@ -83,7 +83,7 @@ During routine daily runs, add the new researched day and leave older editorial 
 
 From December 2026 Bondnote publishes one weekly desk note on Korean rates, relative value and the research behind them, instead of five daily research items. Daily entries up to 2026-11-14 stay as they are under revision 3.
 
-- An entry uses `"styleVersion": 3` and `"editorialRevision": 4` and holds one to three notes. The briefing record keeps the same shape: one article per note, with every cited publication in `links`.
+- An entry uses `"styleVersion": 3` and `"editorialRevision": 4` and covers at least five topics, one note each (at most ten). Each topic has its own sources, because the 25-word quote budget counts per publication across the whole entry. The briefing record keeps the same shape: one article per note, with every cited publication in `links`.
 - Topics rotate between domestic rates events (BOK, issuance, index inclusion, foreign flows, swap basis), arbitrage structure (futures basis, curve, KTB versus MSB, IRS spreads), one research paper read in depth, and a data note built from public statistics.
 - `title` asks the week's question; `intro` frames it in one or two sentences; `summary` and `parts` carry the answer; `idea` is a comparison the desk could run on public data with a stated criterion; `caveat` says what the evidence leaves open; `closing` lists what to watch next.
 - Public sources only. No desk positions, P&L, internal mail or files. Figures taken from a news report of an official release say so, for example "금투협 집계".

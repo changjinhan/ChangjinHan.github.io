@@ -31,7 +31,7 @@ const evidenceNotes=notes.map(note=>({...note, primary:note.facts.filter(f=>f.ve
     <div class="bn-cover-meta"><span>FIXED INCOME / FIELD NOTES</span><time datetime={post.date}>{dateLabel(post.date)}</time></div>
     <h1 lang="ko">{title}</h1>
     <p class="bn-deck" lang="ko" set:html={render(article?article.question:post.intro)}/>
-    <div class="bn-byline"><span>{article?(weekly?'Desk note':'Research note'):weekly?'Weekly desk note':`${post.articles.length} notes`}</span><span>{article?Math.max(2,Math.ceil(post.readMinutes/5)):post.readMinutes} min read</span><a href="#evidence">Sources & evidence ↓</a></div>
+    <div class="bn-byline"><span>{article?(weekly?'Desk note':'Research note'):weekly?(post.articles.length>1?`Weekly desk note · ${post.articles.length} topics`:'Weekly desk note'):`${post.articles.length} notes`}</span><span>{article?Math.max(2,Math.ceil(post.readMinutes/5)):post.readMinutes} min read</span><a href="#evidence">Sources & evidence ↓</a></div>
   </header>
   <div class="bn-reader-grid">
     <article class="bn-manuscript">
