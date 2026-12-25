@@ -1,8 +1,11 @@
 export const STYLE_VERSION = 2;
 export const EDITORIAL_REVISION = 3;
-// From December 2026 Bondnote is a weekly desk note: one to three notes per entry,
-// with the same evidence ledger. Daily entries keep the original five-note contract.
+// From December 2026 Bondnote is a weekly desk note with the same evidence ledger.
+// A weekly entry covers at least five topics, one note each, so a week's note is not
+// thinner than one daily briefing used to be. Daily entries keep the five-note contract.
 export const WEEKLY_STYLE_VERSION = 3;
+export const WEEKLY_MIN_NOTES = 5;
+export const WEEKLY_MAX_NOTES = 10;
 export const WEEKLY_EDITORIAL_REVISION = 4;
 export const isWeekly = entry => entry?.styleVersion === WEEKLY_STYLE_VERSION;
 // The existing archive was restyled on this date; later notes require primary evidence.
@@ -51,7 +54,7 @@ export function sourceLinks(source) {
 export function validateEditorial(briefing, entry) {
   const fail = message => { throw new Error(`${briefing.date}: ${message}`); };
   if (isWeekly(entry)) {
-    if (briefing.articles.length < 1 || briefing.articles.length > 3) fail('a weekly entry holds one to three notes');
+    if (briefing.articles.length < WEEKLY_MIN_NOTES || briefing.articles.length > WEEKLY_MAX_NOTES) fail(`a weekly entry holds ${WEEKLY_MIN_NOTES} to ${WEEKLY_MAX_NOTES} notes`);
     if (entry.editorialRevision !== WEEKLY_EDITORIAL_REVISION) fail('weekly editorial revision 4 required');
   } else {
     if (briefing.articles.length !== 5) fail('exactly five research notes required');
