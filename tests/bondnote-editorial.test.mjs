@@ -104,7 +104,7 @@ test('weekly desk notes cover five to ten topics while daily entries keep five',
 });
 
 test('abbreviated month-day anchors support Korean dates without allowing another day',()=>{
- const weekly=source.briefings.find(b=>editorial[b.date].styleVersion===3);
+ const weekly=source.briefings.find(b=>b.date==='2026-12-26');
  const entry=structuredClone(editorial[weekly.date]);
  entry.notes[0].parts[0]=entry.notes[0].parts[0].replace('10월 30일','10월 31일');
  assert.throws(()=>validateEditorial(weekly,entry),/untracked number 31/);
